@@ -1,0 +1,1749 @@
+/* TEAM 4 도금 기초 교육 — app.js
+ * ① 학습 자료(주간 공유) / ② 시험 응시(응시자별 문제 배정·자동 저장) / ③ 관리자(출제·명단·결과·월별 그래프·출력)
+ * 오프라인 단독 실행 + Google Apps Script(시트) 연동 지원. 외부 라이브러리 없음.
+ */
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------ constants
+  var LESSONS = window.PLATING_LESSONS || [];
+  var META = window.PLATING_META || {};
+  var ALL_Q = LESSONS.reduce(function (acc, l) {
+    l.quiz.forEach(function (q) {
+      acc.push({ id: q.id, day: l.day, question: q.question, options: q.options, answerIndex: q.answerIndex, explanation: q.explanation });
+    });
+    return acc;
+  }, []);
+  var STORE_KEY = 'cotecPlatingEdu_v1';
+  var LINES = ['라인장', '은도금', '무전해', '기타'];
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  var MONTH_COLORS = ['#0f766e', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ef4444', '#14b8a6', '#64748b', '#d946ef'];
+  var CHART_FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  var OPT_MARKS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  var state = {
+    tab: 'study',
+    settings: null,
+    quizCfg: null,
+    roster: [],
+    results: [],
+    remoteResults: [],
+    remoteLoaded: false,
+    remoteStatus: 'none', // none | pending | ok | fail
+    demo: false,
+    sampleResults: [],
+    studyDays: [1, 2, 3, 4, 5],
+    studyOpenDay: null,
+    lineFilter: '전체',
+    rosterFilter: '전체',
+    urlQuizOverride: false,
+    quiz: null
+  };
+
+  // ------------------------------------------------------------------ utils
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function clampInt(v, min, max, dflt) {
+    var n = parseInt(String(v), 10);
+    if (isNaN(n)) return dflt;
+    return Math.max(min, Math.min(max, n));
+  }
+  function normDays(arr) {
+    var out = [];
+    (Array.isArray(arr) ? arr : String(arr || '').split(',')).forEach(function (x) {
+      var n = parseInt(x, 10);
+      if (n >= 1 && n <= 10 && out.indexOf(n) < 0) out.push(n);
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out.length ? out : [1, 2, 3, 4, 5];
+  }
+  function sameArr(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+  function isHttp() { return /^https?:$/.test(location.protocol); }
+  function baseUrl() { return location.href.split('#')[0].split('?')[0]; }
+  function byDay(d) { for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].day === d) return LESSONS[i]; return null; }
+  function fmtMonthDay(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr || '');
+    if (!m) return '';
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return (+m[2]) + '/' + (+m[3]) + ' (' + WEEKDAYS[d.getDay()] + ')';
+  }
+  function fmtDateYMD(dateStr) { return String(dateStr || '').replace(/-/g, '. '); }
+  function localMonth(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
+  function parseTs(ts) { var d = new Date(ts); return isNaN(d.getTime()) ? null : d; }
+  function fmtDateTime(ts) {
+    var d = parseTs(ts); if (!d) return String(ts || '');
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function fmtDateTimeFull(ts) {
+    var d = parseTs(ts); if (!d) return String(ts || '');
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function monthLabel(m) { // '2026-12' -> '2026.12'
+    var p = String(m || '').split('-');
+    return p.length >= 2 ? p[0] + '.' + p[1] : String(m || '');
+  }
+  function monthShort(m) { var p = String(m || '').split('-'); return p.length >= 2 ? (+p[1]) + '월' : String(m || ''); }
+  function monthSpan(months) {
+    if (!months || !months.length) return '-';
+    return months.length === 1 ? monthLabel(months[0]) : monthLabel(months[0]) + ' ~ ' + monthLabel(months[months.length - 1]);
+  }
+  function rangeLabel(days) {
+    var d = normDays(days);
+    if (d.length === 10) return '1~10회차';
+    var contiguous = d.every(function (x, i) { return i === 0 || x === d[i - 1] + 1; });
+    if (contiguous && d.length >= 3) return d[0] + '~' + d[d.length - 1] + '회차';
+    return d.join(', ') + '회차';
+  }
+  function weekLabel(days) {
+    if (sameArr(days, [1, 2, 3, 4, 5])) return '1주차';
+    if (sameArr(days, [6, 7, 8, 9, 10])) return '2주차';
+    if (days.length === 10) return '전체 과정';
+    return '선택 범위';
+  }
+  function normalizeLine(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '기타';
+    if (s.indexOf('라인장') >= 0) return '라인장';
+    if (s.indexOf('은도금') >= 0 || (s.indexOf('은') >= 0 && s.indexOf('도금') >= 0)) return '은도금';
+    if (s.indexOf('무전해') >= 0) return '무전해';
+    return '기타';
+  }
+  function showToast(msg, ms) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { t.classList.remove('show'); }, ms || 2200);
+  }
+  function copyText(text, okMsg) {
+    return new Promise(function (resolve) {
+      function done(ok) {
+        if (ok) { showToast(okMsg || '복사되었습니다'); }
+        resolve(ok);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy'); ta.remove();
+          if (ok) return done(true);
+        } catch (e) {}
+        try { window.prompt('아래 내용을 복사하세요 (Ctrl+C 또는 길게 눌러 복사):', text); } catch (e2) {}
+        done(false);
+      }
+    });
+  }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    if (h <= 0) { ctx.beginPath(); return; }
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+
+  // ------------------------------------------------------------------ storage
+  function defaultSession() {
+    try {
+      var d = new Date();
+      var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      var dayNum = t.getUTCDay() || 7;
+      t.setUTCDate(t.getUTCDate() + 4 - dayNum);
+      var y = t.getUTCFullYear();
+      var yearStart = new Date(Date.UTC(y, 0, 1));
+      var week = Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
+      return y + '-W' + pad2(week);
+    } catch (e) { return '2026-W52'; }
+  }
+  function defaultSettings() {
+    return { days: [1, 2, 3, 4, 5], count: 5, seats: 10, session: defaultSession(), api: '', preventRetake: true };
+  }
+  function normRosterItem(r) {
+    if (!r) return null;
+    var name = String(r.name || '').trim();
+    if (!name) return null;
+    return { id: r.id || uid(), name: name, line: normalizeLine(r.line) };
+  }
+  function saveStore() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        settings: state.settings,
+        roster: state.roster.map(function (r) { return { name: r.name, line: r.line }; }),
+        results: state.results,
+        studyDays: state.studyDays
+      }));
+    } catch (e) {}
+  }
+  function loadStore() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { raw = {}; }
+    var d = defaultSettings();
+    state.settings = Object.assign(d, raw.settings || {});
+    state.settings.days = normDays(state.settings.days);
+    state.settings.count = clampInt(state.settings.count, 1, 50, 5);
+    state.settings.seats = clampInt(state.settings.seats, 1, 500, 10);
+    state.settings.session = String(state.settings.session || '').trim() || d.session;
+    state.settings.api = String(state.settings.api || '').trim();
+    state.settings.preventRetake = state.settings.preventRetake !== false;
+    state.roster = (Array.isArray(raw.roster) ? raw.roster.map(normRosterItem).filter(Boolean) : []);
+    state.results = Array.isArray(raw.results) ? raw.results : [];
+    state.studyDays = normDays(raw.studyDays || state.settings.days);
+  }
+  function applySettingsToQuizCfg() {
+    var s = state.settings;
+    state.quizCfg = { days: s.days.slice(), count: s.count, seats: s.seats, session: s.session, preventRetake: s.preventRetake };
+    state.urlQuizOverride = false;
+  }
+  function resetQuizState() {
+    state.quiz = {
+      started: false, submitted: false, pick: null, manual: false, manualName: '', manualLine: '기타',
+      linePick: '전체', name: '', line: '', rosterId: null, slot: 0, set: '',
+      questions: [], answers: [], idx: 0, result: null, saveStatus: '', overrideRetake: false
+    };
+  }
+
+  // ------------------------------------------------------------------ URL params
+  function parseURLParams() {
+    var p = new URLSearchParams(location.search);
+    if (p.get('api')) { state.settings.api = p.get('api').trim(); saveStore(); }
+    var mode = p.get('mode');
+    if (mode && ['study', 'quiz', 'admin'].indexOf(mode) >= 0) state.tab = mode;
+    if (p.get('days')) {
+      var d = normDays(p.get('days'));
+      if (state.tab === 'study') { state.studyDays = d; saveStore(); }
+      else { state.quizCfg.days = d; state.urlQuizOverride = true; }
+    }
+    if (p.get('count')) { state.quizCfg.count = clampInt(p.get('count'), 1, 50, state.quizCfg.count); state.urlQuizOverride = true; }
+    if (p.get('seats')) { state.quizCfg.seats = clampInt(p.get('seats'), 1, 500, state.quizCfg.seats); state.urlQuizOverride = true; }
+    if (p.get('session')) { state.quizCfg.session = p.get('session').trim().slice(0, 40) || state.quizCfg.session; state.urlQuizOverride = true; }
+    if (p.get('focus')) { state.studyOpenDay = clampInt(p.get('focus'), 1, 10, null); state.focusDay = state.studyOpenDay; }
+  }
+
+  // ------------------------------------------------------------------ links & texts
+  function studyLink(days) { return baseUrl() + '?mode=study&days=' + normDays(days).join(','); }
+  function dayLink(day) { return baseUrl() + '?mode=study&days=' + day + '&focus=' + day; }
+  function quizLinkFrom(cfg) {
+    var u = baseUrl() + '?mode=quiz&days=' + normDays(cfg.days).join(',') + '&count=' + cfg.count + '&seats=' + cfg.seats + '&session=' + encodeURIComponent(cfg.session);
+    if (state.settings.api) u += '&api=' + encodeURIComponent(state.settings.api);
+    return u;
+  }
+  function studyCfgFromDays(days) {
+    var pool = getPool(days);
+    return {
+      days: normDays(days),
+      count: Math.max(1, Math.min(state.settings.count, pool.length || state.settings.count)),
+      seats: state.settings.seats,
+      session: state.settings.session
+    };
+  }
+  function buildWeeklySummaryText() {
+    var days = normDays(state.studyDays);
+    var link = studyLink(days);
+    var qcfg = studyCfgFromDays(days);
+    var lines = [];
+    lines.push('📚 [TEAM 4 도금 기초 교육] ' + weekLabel(days) + ' (' + rangeLabel(days) + ')');
+    lines.push('');
+    days.forEach(function (d) {
+      var l = byDay(d); if (!l) return;
+      lines.push('■ ' + l.roundLabel + ' · ' + fmtMonthDay(l.date) + ' — ' + l.title.replace(/^\d+강:\s*/, ''));
+      lines.push('  ' + l.summary);
+      lines.push('  → ' + dayLink(d));
+      lines.push('');
+    });
+    lines.push('🔗 이번 주 학습 자료(도해 포함): ' + link);
+    lines.push('📝 이번 주 테스트 (' + qcfg.count + '문항): ' + quizLinkFrom(qcfg));
+    return lines.join('\n');
+  }
+  function buildDayShareText(l) {
+    var lines = [];
+    lines.push('📚 [TEAM 4 도금 기초 교육] ' + l.roundLabel + ' · ' + fmtMonthDay(l.date));
+    lines.push(l.title);
+    lines.push('');
+    lines.push(l.summary);
+    lines.push('');
+    l.steps.forEach(function (s, i) { lines.push((i + 1) + '. ' + s.heading); });
+    lines.push('');
+    lines.push('💡 ' + l.tip);
+    lines.push('→ 도해와 함께 보기: ' + dayLink(l.day));
+    return lines.join('\n');
+  }
+  function buildNoticeText() {
+    syncSettingsFromInputs();
+    var days = state.settings.days;
+    var qcfg = { days: days, count: Math.max(1, Math.min(state.settings.count, getPool(days).length || 1)), seats: state.settings.seats, session: state.settings.session };
+    var lines = [];
+    lines.push('📚 [TEAM 4 도금 기초 교육 안내]');
+    lines.push('');
+    lines.push('안녕하세요. 이번 주 도금 기초 교육 자료와 온라인 테스트를 아래 링크로 공유드립니다.');
+    lines.push('');
+    lines.push('■ 이번 주 학습 범위: ' + rangeLabel(days) + ' (' + weekDaysTitle(days) + ')');
+    lines.push('📖 학습 자료: ' + studyLink(days));
+    lines.push('📝 온라인 테스트: ' + quizLinkFrom(qcfg) + ' (' + qcfg.count + '문항 · 정원 ' + qcfg.seats + '명)');
+    lines.push('');
+    lines.push('• 카톡 안에서 링크를 누르면 바로 열립니다.');
+    lines.push('• 이름을 선택하고 풀면 점수와 문항별 해설이 바로 나오며, 결과는 자동 저장됩니다.');
+    if (state.settings.preventRetake) lines.push('• 이번 세션(' + qcfg.session + ')은 1인 1회 응시입니다.');
+    return lines.join('\n');
+  }
+  function weekDaysTitle(days) {
+    var d = normDays(days);
+    var first = byDay(d[0]), last = byDay(d[d.length - 1]);
+    if (!first || !last) return rangeLabel(d);
+    return first.title.replace(/^\d+강:\s*/, '').split(' — ')[0] + ' ~ ' + last.title.replace(/^\d+강:\s*/, '').split(' — ')[0];
+  }
+
+  // ------------------------------------------------------------------ remote helpers (JSONP / POST)
+  function jsonpGet(apiUrl, params, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var cb = 'cotecCb_' + Math.random().toString(36).slice(2, 10);
+      var script = document.createElement('script');
+      var done = false, timer = null;
+      function cleanup() {
+        if (done) return; done = true;
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (timer) clearTimeout(timer);
+      }
+      timer = setTimeout(function () { cleanup(); reject(new Error('timeout')); }, timeoutMs || 10000);
+      window[cb] = function (data) { cleanup(); resolve(data); };
+      script.onerror = function () { cleanup(); reject(new Error('script error')); };
+      try {
+        var u = new URL(apiUrl);
+        Object.keys(params || {}).forEach(function (k) { u.searchParams.set(k, params[k]); });
+        u.searchParams.set('callback', cb);
+        script.src = u.toString();
+        document.head.appendChild(script);
+      } catch (e) { cleanup(); reject(e); }
+    });
+  }
+  function postJson(apiUrl, payload) {
+    return new Promise(function (resolve) {
+      fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      }).then(function (res) {
+        return res.text().then(function (txt) {
+          try { var j = JSON.parse(txt); resolve(j); } catch (e) { resolve({ ok: res.ok, opaque: true }); }
+        });
+      }).catch(function () {
+        // CORS 응답을 못 읽는 경우에도 no-cors로 한 번 더 전송 시도
+        fetch(apiUrl, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function () { resolve({ ok: true, opaque: true }); })
+          .catch(function (e) { resolve({ ok: false, error: String(e) }); });
+      });
+    });
+  }
+  function toISO(v) {
+    if (!v) return '';
+    if (v instanceof Date) return v.toISOString();
+    var s = String(v);
+    var d = new Date(s);
+    return isNaN(d.getTime()) ? s : d.toISOString();
+  }
+  function rosterLineOf(name) {
+    for (var i = 0; i < state.roster.length; i++) if (state.roster[i].name === name) return state.roster[i].line;
+    return '기타';
+  }
+  function toSheetRecord(rec) {
+    return {
+      id: rec.id || '', timestamp: rec.timestamp || new Date().toISOString(), month: rec.month || localMonth(new Date()),
+      name: rec.name, line: rec.line || '기타', days: normDays(rec.days).join(','), count: rec.count,
+      correct: rec.correct, score: rec.score, set: rec.set || '', session: rec.session || ''
+    };
+  }
+  function fromSheetRecord(r) {
+    var daysStr = Array.isArray(r.days) ? r.days.join(',') : String(r.days || '');
+    var days = normDays(daysStr);
+    var ts = toISO(r.timestamp);
+    var d = parseTs(ts);
+    return {
+      id: r.id || '', timestamp: ts, month: r.month || (d ? localMonth(d) : String(ts).slice(0, 7)),
+      name: String(r.name || '').trim(), line: normalizeLine(r.line || rosterLineOf(String(r.name || '').trim())),
+      days: days, count: +r.count || 0, correct: +r.correct || 0, score: +r.score || 0,
+      set: r.set || '', session: r.session || '', source: 'sheet'
+    };
+  }
+
+  // ------------------------------------------------------------------ assignment algorithm
+  function hashStr(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seededShuffle(arr, seed) {
+    var rnd = mulberry32(seed >>> 0);
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function getPool(days) {
+    var ds = normDays(days);
+    return ALL_Q.filter(function (q) { return ds.indexOf(q.day) >= 0; });
+  }
+  // 좌석(응시 인원)별 문제 세트: 풀을 세션 시드로 섞어, 사용 횟수가 가장 적은 문제부터 고르되
+  // 한 좌석 안에서는 문제가 겹치지 않게 배정합니다. (문제 풀이 고르게 분산·중복 최소화)
+  function buildSeatSets(days, seats, count, session) {
+    var pool = getPool(days);
+    var P = pool.length;
+    if (!P) return [];
+    var seatN = Math.max(1, seats | 0);
+    var c = Math.max(1, Math.min(count | 0, P));
+    var seed = hashStr(session + '|' + normDays(days).join(',') + '|pool');
+    var usage = {};
+    pool.forEach(function (q) { usage[q.id] = 0; });
+    var sets = [];
+    for (var s = 0; s < seatN; s++) {
+      var order = seededShuffle(pool, seed ^ hashStr('seat|' + s));
+      var chosen = [], usedIds = {};
+      for (var k = 0; k < c; k++) {
+        var best = null, bestU = Infinity;
+        for (var i = 0; i < order.length; i++) {
+          var q = order[i];
+          if (usedIds[q.id]) continue;
+          if (usage[q.id] < bestU) { bestU = usage[q.id]; best = q; }
+        }
+        if (!best) break;
+        chosen.push(best); usedIds[best.id] = true; usage[best.id]++;
+      }
+      var ord = seededShuffle(chosen, seed ^ hashStr('order|' + s));
+      sets.push({ set: 'S' + pad2(s + 1), questions: ord });
+    }
+    return sets;
+  }
+  function resolveSlot(name, session, seats) {
+    var n = String(name || '').trim().replace(/\s+/g, '').toLowerCase();
+    return hashStr(n + '|' + session) % Math.max(1, seats | 0);
+  }
+  function presentQuestions(seatSet, name, session) {
+    return seatSet.questions.map(function (q) {
+      var shift = hashStr(session + '|' + name + '|' + q.id) % 4;
+      return {
+        qid: q.id, day: q.day, question: q.question,
+        options: q.options.map(function (_, j) { return q.options[(j + shift) % 4]; }),
+        answerIndex: (q.answerIndex - shift + 4) % 4,
+        explanation: q.explanation
+      };
+    });
+  }
+
+  // ------------------------------------------------------------------ actual results
+  function getActualResults() {
+    if (state.settings.api && state.remoteLoaded) return state.remoteResults;
+    return state.results;
+  }
+  function getDisplayResults() {
+    return state.demo ? state.sampleResults : getActualResults();
+  }
+  function getFilteredResults() {
+    var all = getDisplayResults();
+    if (state.lineFilter === '전체') return all.slice();
+    return all.filter(function (r) { return (r.line || '기타') === state.lineFilter; });
+  }
+  function findSubmitted(name, session) {
+    var list = getActualResults();
+    for (var i = list.length - 1; i >= 0; i--) {
+      var r = list[i];
+      if (r.name === name && String(r.session || '') === String(session || '')) return r;
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------ header / tabs / render all
+  function renderTabs() {
+    $$('#tabs .tab').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === state.tab); });
+    ['study', 'quiz', 'admin'].forEach(function (t) {
+      var el = $('#view-' + t);
+      if (el) el.classList.toggle('hidden', state.tab !== t);
+    });
+  }
+  function renderHeader() {
+    var b = $('#connBadge');
+    if (!state.settings.api) { b.textContent = '로컬 모드'; b.className = 'badge badge-local'; }
+    else if (state.remoteStatus === 'ok') { b.textContent = '시트 연결됨'; b.className = 'badge badge-ok'; }
+    else if (state.remoteStatus === 'fail') { b.textContent = '시트 연결 확인 필요'; b.className = 'badge badge-err'; }
+    else { b.textContent = '시트 연동 설정됨'; b.className = 'badge badge-pending'; }
+    updateSheetBadge();
+  }
+  function updateSheetBadge() {
+    var b = $('#sheetStatusBadge'); if (!b) return;
+    if (!state.settings.api) { b.textContent = '미연결'; b.className = 'badge badge-local'; }
+    else if (state.remoteStatus === 'ok') { b.textContent = '연결됨 ✓'; b.className = 'badge badge-ok'; }
+    else if (state.remoteStatus === 'fail') { b.textContent = '연결 실패'; b.className = 'badge badge-err'; }
+    else if (state.remoteStatus === 'pending') { b.textContent = '확인 중…'; b.className = 'badge badge-pending'; }
+    else { b.textContent = '연결 대기'; b.className = 'badge badge-pending'; }
+  }
+  function switchTab(tab) {
+    if (['study', 'quiz', 'admin'].indexOf(tab) < 0) return;
+    state.tab = tab;
+    try {
+      var u = new URL(location.href);
+      u.search = '?mode=' + tab;
+      history.replaceState(null, '', u.toString());
+    } catch (e) {}
+    renderTabs();
+    if (tab === 'study') renderStudy();
+    if (tab === 'quiz') renderQuiz();
+    if (tab === 'admin') renderAdmin();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function renderAll() {
+    renderTabs();
+    renderHeader();
+    renderStudy();
+    renderQuiz();
+    renderAdmin();
+  }
+
+  // ================================================================== STUDY
+  function renderStudy() {
+    var days = normDays(state.studyDays);
+    if (!state.studyOpenDay || days.indexOf(state.studyOpenDay) < 0) state.studyOpenDay = days[0];
+
+    $('#studyMetaChips').innerHTML = '<span class="chip chip-badge">📘 총 ' + LESSONS.length + '회차</span>' +
+      '<span class="chip chip-badge">❓ 문제 ' + ALL_Q.length + '개</span>' +
+      '<span class="chip chip-badge">🧪 도금 이론만</span>';
+
+    $$('#weekPresetChips .chip').forEach(function (c) {
+      var w = c.dataset.week;
+      var set = w === '1' ? [1, 2, 3, 4, 5] : w === '2' ? [6, 7, 8, 9, 10] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      c.classList.toggle('active', sameArr(set, days));
+    });
+
+    $('#studyDayChips').innerHTML = LESSONS.map(function (l) {
+      var on = days.indexOf(l.day) >= 0;
+      var md = fmtMonthDay(l.date).split(' ')[0];
+      return '<button type="button" class="day-chip' + (on ? ' active' : '') + '" data-day="' + l.day + '" aria-pressed="' + on + '">' +
+        '<span>' + l.day + '회차</span><span class="dc-sub">' + md + '</span></button>';
+    }).join('');
+
+    $('#studyRangeLabel').textContent = weekLabel(days) + ' · ' + rangeLabel(days) + ' · ' + days.length + '일';
+
+    $('#studyList').innerHTML = days.map(function (d) {
+      var l = byDay(d); if (!l) return '';
+      var open = state.studyOpenDay === d;
+      var html = '<article class="day-card' + (open ? ' open' : '') + '" data-day="' + l.day + '">' +
+        '<button type="button" class="day-head" data-action="toggle-day" data-day="' + l.day + '" aria-expanded="' + open + '">' +
+        '<span class="day-num">' + l.day + '</span>' +
+        '<span class="day-info"><span class="day-round">' + l.roundLabel + ' · ' + fmtMonthDay(l.date) + '</span>' +
+        '<span class="day-title">' + esc(l.title) + '</span></span>' +
+        '<span class="day-caret">▾</span></button>';
+      if (open) {
+        html += '<div class="day-body">' +
+          '<p class="day-summary">' + esc(l.summary) + '</p>' +
+          '<img class="day-img" src="' + esc(l.image) + '" alt="' + l.roundLabel + ' 도해 이미지" loading="lazy">' +
+          '<ol class="steps">' + l.steps.map(function (s) {
+            return '<li><h4>' + esc(s.heading) + '</h4><p>' + esc(s.body) + '</p></li>';
+          }).join('') + '</ol>' +
+          '<div class="tip-box"><b>현장 팁</b><br>' + esc(l.tip) + '</div>' +
+          '<div class="btn-row">' +
+          '<button type="button" class="btn primary small" data-action="copy-day" data-day="' + l.day + '">💬 이 회차 카톡 복사</button>' +
+          '<button type="button" class="btn ghost small" data-action="copy-day-link" data-day="' + l.day + '">🔗 이 회차 링크 복사</button>' +
+          '</div></div>';
+      }
+      html += '</article>';
+      return html;
+    }).join('');
+
+    $('#studyLinkHint').textContent = isHttp()
+      ? '주간 학습 링크를 카톡에 붙여넣으면 이 범위의 자료가 바로 열립니다.'
+      : '⚠️ 지금은 로컬 파일로 열려 있어 링크가 카톡에서 열리지 않습니다. GitHub Pages 주소로 열면 링크가 그대로 작동합니다.';
+  }
+
+  function onStudyListClick(e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var action = btn.dataset.action;
+    var day = parseInt(btn.dataset.day, 10);
+    if (action === 'toggle-day') {
+      state.studyOpenDay = state.studyOpenDay === day ? null : day;
+      renderStudy();
+    } else if (action === 'copy-day') {
+      var l = byDay(day); if (l) copyText(buildDayShareText(l), l.roundLabel + ' 카톡 공유 텍스트를 복사했습니다');
+    } else if (action === 'copy-day-link') {
+      copyText(dayLink(day), '이 회차 링크를 복사했습니다');
+    }
+  }
+  function onStudyDayChipClick(e) {
+    var btn = e.target.closest('.day-chip'); if (!btn) return;
+    var day = parseInt(btn.dataset.day, 10);
+    var days = state.studyDays.slice();
+    var i = days.indexOf(day);
+    if (i >= 0) { if (days.length === 1) { showToast('최소 1개 회차는 선택해야 합니다'); return; } days.splice(i, 1); }
+    else days.push(day);
+    state.studyDays = normDays(days); saveStore(); renderStudy();
+  }
+  function onWeekPresetClick(e) {
+    var btn = e.target.closest('.chip[data-week]'); if (!btn) return;
+    var w = btn.dataset.week;
+    state.studyDays = w === '1' ? [1, 2, 3, 4, 5] : w === '2' ? [6, 7, 8, 9, 10] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    saveStore(); renderStudy();
+  }
+
+  // ================================================================== QUIZ
+  function getRosterLines() {
+    var present = LINES.filter(function (ln) { return state.roster.some(function (r) { return r.line === ln; }); });
+    return ['전체'].concat(present);
+  }
+  function currentlySelectedPerson() {
+    var q = state.quiz;
+    if (q.manual || !state.roster.length) {
+      var nm = String(q.manualName || '').trim();
+      return nm ? { name: nm, line: q.manualLine || '기타', rosterId: null } : null;
+    }
+    if (q.pick) {
+      for (var i = 0; i < state.roster.length; i++) {
+        if (state.roster[i].id === q.pick) return { name: state.roster[i].name, line: state.roster[i].line, rosterId: state.roster[i].id };
+      }
+    }
+    return null;
+  }
+  function renderQuiz() {
+    var q = state.quiz;
+    $('#quizIntro').classList.toggle('hidden', q.started || q.submitted);
+    $('#quizRun').classList.toggle('hidden', !q.started || q.submitted);
+    $('#quizResult').classList.toggle('hidden', !q.submitted);
+    if (!q.started && !q.submitted) renderQuizIntro();
+    else if (q.started && !q.submitted) renderQuizRun();
+    else renderQuizResult();
+  }
+  function renderQuizIntro() {
+    var cfg = state.quizCfg;
+    var pool = getPool(cfg.days);
+    var effCount = Math.max(1, Math.min(cfg.count, pool.length || 1));
+    var q = state.quiz;
+
+    $('#quizIntroDesc').innerHTML = '이름을 선택하고 시작하세요. 같은 문제가 겹치지 않도록 <b>응시자마다 다른 ' + effCount + '문항</b>이 자동 배정됩니다.';
+    $('#quizInfoChips').innerHTML =
+      '<span class="chip chip-badge">📘 ' + rangeLabel(cfg.days) + '</span>' +
+      '<span class="chip chip-badge">✏️ ' + effCount + '문항</span>' +
+      '<span class="chip chip-badge">👥 정원 ' + cfg.seats + '명</span>' +
+      '<span class="chip chip-badge">🗓️ ' + esc(cfg.session) + '</span>';
+
+    // 라인 필터 칩
+    var lines = getRosterLines();
+    if (lines.indexOf(q.linePick) < 0) q.linePick = '전체';
+    $('#quizLineChips').innerHTML = state.roster.length ? lines.map(function (ln) {
+      return '<button type="button" class="chip small-chip' + (q.linePick === ln ? ' active' : '') + '" data-qline="' + esc(ln) + '">' + esc(ln) + '</button>';
+    }).join('') : '';
+
+    // 명단 선택
+    var rosterArea = $('#quizRosterList');
+    var emptyEl = $('#quizRosterEmpty');
+    $('#quizRosterCount').textContent = state.roster.length ? (state.roster.length + '명 등록') : '';
+    if (state.roster.length) {
+      var list = state.roster.filter(function (r) { return q.linePick === '전체' || r.line === q.linePick; });
+      rosterArea.innerHTML = list.map(function (r) {
+        var done = !!findSubmitted(r.name, cfg.session);
+        var sel = !q.manual && q.pick === r.id;
+        return '<button type="button" class="pick-btn' + (sel ? ' selected' : '') + (done ? ' done' : '') + '" data-pick="' + esc(r.id) + '">' +
+          '<span>' + esc(r.name) + '</span><small>' + esc(r.line) + '</small></button>';
+      }).join('') || '<div class="hint-box">이 라인에 등록된 응시자가 없습니다.</div>';
+      emptyEl.classList.add('hidden');
+    } else {
+      rosterArea.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      emptyEl.innerHTML = '아직 등록된 명단이 없습니다. 아래에 <b>이름을 직접 입력</b>해 주세요.<br><span class="muted">(관리자 → 응시자 명단 관리에서 명단을 추가하면 1탭으로 선택할 수 있습니다.)</span>';
+    }
+
+    var manualVisible = q.manual || !state.roster.length;
+    $('#quizManualArea').classList.toggle('hidden', !manualVisible);
+    $('#btnQuizManualToggle').textContent = q.manual ? '← 명단에서 선택하기' : '✏️ 명단에 없으면 직접 입력';
+    $('#btnQuizManualToggle').classList.toggle('hidden', !state.roster.length);
+
+    updateQuizSelectionUI();
+  }
+  function updateQuizSelectionUI() {
+    var q = state.quiz, cfg = state.quizCfg;
+    var p = currentlySelectedPerson();
+    var selBox = $('#quizSelectedBox');
+    selBox.innerHTML = p
+      ? '선택한 응시자: <b>' + esc(p.name) + '</b> <span class="line-tag line-' + esc(p.line) + '">' + esc(p.line) + '</span>'
+      : '<span class="muted">응시자를 선택하거나 이름을 직접 입력하세요.</span>';
+
+    var prev = p ? findSubmitted(p.name, cfg.session) : null;
+    var warn = $('#quizRetakeWarn');
+    var startBtn = $('#btnQuizStart');
+    if (p && cfg.preventRetake && prev && !q.overrideRetake) {
+      warn.classList.remove('hidden');
+      warn.innerHTML = '⚠️ <b>' + esc(p.name) + '</b> 님은 이번 세션(' + esc(cfg.session) + ')에 이미 응시했습니다. (' + prev.score + '점 · ' + esc(fmtDateTime(prev.timestamp)) + ')<br>' +
+        '<button type="button" class="btn ghost small" data-action="retake-override">그래도 다시 응시하기</button>';
+      startBtn.disabled = true;
+    } else {
+      warn.classList.add('hidden'); warn.innerHTML = '';
+      startBtn.disabled = !p;
+    }
+    var hint = $('#quizRetakeHint');
+    if (cfg.preventRetake) hint.textContent = '※ 같은 세션에서 같은 이름은 1회 응시가 원칙입니다(필요 시 "그래도 다시 응시" 가능).';
+    else hint.textContent = '※ 재응시 제한이 꺼져 있어 같은 이름으로 여러 번 응시할 수 있습니다.';
+  }
+  function startQuiz(p) {
+    var cfg = state.quizCfg;
+    var pool = getPool(cfg.days);
+    if (!pool.length) { showToast('출제 범위에 문제가 없습니다.'); return; }
+    var seats = Math.max(1, cfg.seats | 0);
+    var count = Math.max(1, Math.min(cfg.count | 0, pool.length));
+    var seatSets = buildSeatSets(cfg.days, seats, count, cfg.session);
+    var slot = resolveSlot(p.name, cfg.session, seats);
+    var s = seatSets[slot];
+    var qs = presentQuestions(s, p.name, cfg.session);
+    state.quiz = Object.assign(state.quiz, {
+      started: true, submitted: false, name: p.name, line: p.line || '기타', rosterId: p.rosterId || null,
+      manual: false, slot: slot, set: s.set, questions: qs, answers: new Array(qs.length).fill(null),
+      idx: 0, result: null, saveStatus: '', overrideRetake: false
+    });
+    saveStore();
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function renderQuizRun() {
+    var q = state.quiz;
+    var n = q.questions.length;
+    var cur = q.questions[q.idx];
+    $('#quizRunName').textContent = q.name + ' · ' + q.line;
+    $('#quizRunCount').textContent = (q.idx + 1) + ' / ' + n + '문항';
+    $('#quizProgressBar').style.width = Math.round((q.idx + 1) / n * 100) + '%';
+
+    var answered = q.answers[q.idx];
+    var html = '<div class="q-meta">' + (q.idx + 1) + '번 문제 · ' + cur.day + '회차 범위 · 배정세트 ' + q.set + '</div>' +
+      '<p class="q-text">' + esc(cur.question) + '</p>' +
+      '<div class="opt-list">' + cur.options.map(function (opt, i) {
+        return '<button type="button" class="opt' + (answered === i ? ' selected' : '') + '" data-opt="' + i + '">' +
+          '<span class="opt-mark">' + OPT_MARKS[i] + '</span><span>' + esc(opt) + '</span></button>';
+      }).join('') + '</div>';
+    $('#questionCard').innerHTML = html;
+
+    $('#btnQuizPrev').disabled = q.idx === 0;
+    $('#btnQuizNext').classList.toggle('hidden', q.idx === n - 1);
+    $('#btnQuizSubmit').classList.toggle('hidden', q.idx !== n - 1);
+  }
+  function renderQuizResult() {
+    var q = state.quiz;
+    var res = q.result; if (!res) return;
+    var rec = res.rec, detail = res.detail;
+    var pct = Math.max(0, Math.min(100, rec.score));
+    var saveClass = /실패/.test(q.saveStatus || '') ? 'badge-err' : /전송|전송됨|확인 불가/.test(q.saveStatus || '') ? 'badge-pending' : 'badge-ok';
+    var statusText = q.saveStatus || (state.settings.api ? '전송 중...' : '이 기기에 저장됨');
+    var html = '<div class="card hero result-hero">' +
+      '<div class="result-person">' + esc(rec.name) + ' · ' + esc(rec.line) + ' · ' + esc(fmtDateTime(rec.timestamp)) + '</div>' +
+      '<div class="score-ring" style="--pct:' + pct + '%"><span class="score-num">' + rec.score + '</span><span class="score-unit">점</span></div>' +
+      '<div class="chips" style="justify-content:center">' +
+      '<span class="chip chip-badge">정답 ' + rec.correct + ' / ' + rec.count + '</span>' +
+      '<span class="chip chip-badge">배정세트 ' + esc(rec.set) + '</span>' +
+      '<span class="chip chip-badge">' + esc(rangeLabel(rec.days)) + '</span>' +
+      '<span class="chip chip-badge">세션 ' + esc(rec.session) + '</span>' +
+      '</div>' +
+      '<div class="chips" style="justify-content:center"><span class="badge ' + saveClass + '">💾 ' + esc(statusText) + '</span></div>' +
+      (state.settings.api && /실패/.test(statusText) ? '<div class="btn-row" style="justify-content:center"><button type="button" class="btn ghost small" data-action="resend">시트로 다시 전송</button></div>' : '') +
+      '<div class="btn-row" style="justify-content:center">' +
+      '<button type="button" class="btn primary" data-action="retake">다시 응시</button>' +
+      '<button type="button" class="btn ghost" data-action="go-study">📚 이 범위 학습 보기</button>' +
+      '</div></div>';
+
+    html += '<div class="card review-card"><h3>문항별 해설</h3>' + detail.map(function (d, i) {
+      var opts = d.options.map(function (opt, oi) {
+        var cls = '';
+        if (oi === d.answerIndex) cls = ' correct';
+        else if (oi === d.chosen) cls = ' wrong';
+        var mark = oi === d.answerIndex ? ' ✓ 정답' : (oi === d.chosen ? ' ✗ 내 선택' : '');
+        return '<div class="review-opt' + cls + '">' + OPT_MARKS[oi] + '. ' + esc(opt) + mark + '</div>';
+      }).join('');
+      return '<div class="review-item">' +
+        '<p class="review-q"><span class="rq-badge ' + (d.correct ? 'rq-ok' : 'rq-ng') + '">' + (d.correct ? '정답' : '오답') + '</span>' + (i + 1) + '. ' + esc(d.question) + '</p>' +
+        '<div class="review-opts">' + opts + '</div>' +
+        '<p class="review-exp"><b>해설</b> ' + esc(d.explanation) + '</p></div>';
+    }).join('') + '</div>' +
+      '<div class="btn-row"><button type="button" class="btn primary" data-action="retake">다시 응시</button>' +
+      '<button type="button" class="btn ghost" data-action="go-study">📚 이 범위 학습 보기</button></div>';
+
+    $('#quizResult').innerHTML = html;
+  }
+  function submitQuiz() {
+    var q = state.quiz;
+    var n = q.questions.length;
+    var unanswered = q.answers.filter(function (a) { return a == null; }).length;
+    if (unanswered > 0) {
+      if (!window.confirm('아직 풀지 않은 문제가 ' + unanswered + '개 있습니다. 그래도 제출할까요?')) return;
+    }
+    var correct = 0;
+    var detail = q.questions.map(function (qq, i) {
+      var chosen = q.answers[i];
+      var ok = chosen === qq.answerIndex;
+      if (ok) correct++;
+      return { qid: qq.qid, day: qq.day, question: qq.question, options: qq.options, answerIndex: qq.answerIndex, explanation: qq.explanation, chosen: chosen, correct: ok };
+    });
+    var score = Math.round(correct / n * 100);
+    var now = new Date();
+    var cfg = state.quizCfg;
+    var rec = {
+      id: 'r' + now.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
+      timestamp: now.toISOString(), month: localMonth(now),
+      name: q.name, line: q.line || '기타', days: normDays(cfg.days), count: n, correct: correct, score: score,
+      set: q.set, session: cfg.session,
+      answers: q.answers.map(function (chosen, i) { return { qid: q.questions[i].qid, chosen: chosen, correct: chosen === q.questions[i].answerIndex }; }),
+      source: 'local'
+    };
+    state.results.push(rec);
+    saveStore();
+    state.quiz.started = false; state.quiz.submitted = true;
+    state.quiz.result = { rec: rec, detail: detail };
+    state.quiz.saveStatus = state.settings.api ? '전송 중...' : '이 기기에 저장됨 (시트 미연결)';
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (state.settings.api) sendResultRemote(rec);
+  }
+  function sendResultRemote(rec) {
+    if (!state.settings.api) return;
+    var payload = { action: 'submit', record: toSheetRecord(rec) };
+    state.quiz.saveStatus = '전송 중...';
+    if (state.quiz.result && state.quiz.result.rec.id === rec.id) renderQuizResult();
+    postJson(state.settings.api, payload).then(function (j) {
+      var status;
+      if (j && j.ok === false) status = '시트 전송 실패 — 이 기기에만 저장됨';
+      else if (j && j.ok === true && !j.opaque) status = 'Google 시트에 저장됨 ✓';
+      else status = 'Google 시트로 전송됨 (응답 확인 불가)';
+      if (state.quiz.result && state.quiz.result.rec.id === rec.id) {
+        state.quiz.saveStatus = status;
+        renderQuizResult();
+      }
+      if (/저장됨 ✓/.test(status)) {
+        if (state.remoteLoaded) fetchRemoteResults(true);
+      } else if (/실패/.test(status)) {
+        state.remoteStatus = 'fail'; renderHeader();
+      }
+    });
+  }
+
+  // ================================================================== ADMIN
+  function renderAdmin() {
+    renderAdminSettingsValues();
+    renderRoster();
+    renderApiCard();
+    renderResults();
+  }
+  function renderAdminSettingsValues() {
+    var s = state.settings;
+    $('#adminDayChips').innerHTML = LESSONS.map(function (l) {
+      var on = s.days.indexOf(l.day) >= 0;
+      return '<button type="button" class="day-chip' + (on ? ' active' : '') + '" data-sday="' + l.day + '" aria-pressed="' + on + '">' +
+        '<span>' + l.day + '회차</span><span class="dc-sub">' + monthShort(l.date ? l.date.slice(0, 7) : '') + '</span></button>';
+    }).join('');
+    $('#setCount').value = s.count;
+    $('#setSeats').value = s.seats;
+    $('#setSession').value = s.session;
+    $('#setPreventRetake').checked = !!s.preventRetake;
+    updateAdminSettingsSummary();
+  }
+  function updateAdminSettingsSummary() {
+    var s = state.settings;
+    var eff = Math.max(1, Math.min(s.count, getPool(s.days).length || 1));
+    var el = $('#adminSettingsSummary');
+    if (!el) return;
+    el.innerHTML = '현재 설정: <b>' + rangeLabel(s.days) + '</b> · <b>' + eff + '문항</b> · 정원 <b>' + s.seats + '명</b> · 세션 <b>' + esc(s.session) + '</b>' +
+      (s.preventRetake ? ' · 재응시 방지 ON' : ' · 재응시 방지 OFF');
+  }
+  function syncSettingsFromInputs() {
+    var s = state.settings;
+    s.count = clampInt($('#setCount').value, 1, 50, s.count);
+    s.seats = clampInt($('#setSeats').value, 1, 500, s.seats);
+    s.session = String($('#setSession').value || '').trim().slice(0, 40) || defaultSession();
+    s.preventRetake = $('#setPreventRetake').checked;
+    applySettingsToQuizCfg();
+    saveStore();
+    updateAdminSettingsSummary();
+  }
+  function onAdminDayChipClick(e) {
+    var btn = e.target.closest('[data-sday]'); if (!btn) return;
+    var day = parseInt(btn.dataset.sday, 10);
+    var days = state.settings.days.slice();
+    var i = days.indexOf(day);
+    if (i >= 0) { if (days.length === 1) { showToast('최소 1개 회차는 선택해야 합니다'); return; } days.splice(i, 1); }
+    else days.push(day);
+    state.settings.days = normDays(days);
+    applySettingsToQuizCfg(); saveStore();
+    renderAdminSettingsValues();
+  }
+
+  // ---------- roster ----------
+  function rosterSessionResults() {
+    var sess = state.quizCfg.session;
+    return getActualResults().filter(function (r) { return String(r.session || '') === String(sess || ''); });
+  }
+  function renderRoster() {
+    var roster = state.roster;
+    var sessRes = rosterSessionResults();
+    var doneNames = {};
+    sessRes.forEach(function (r) { doneNames[r.name] = true; });
+    var doneCount = roster.filter(function (r) { return doneNames[r.name]; }).length;
+    $('#rosterSummary').textContent = roster.length ? ('등록 ' + roster.length + '명 · 응시 완료 ' + doneCount + '명 / 미응시 ' + (roster.length - doneCount) + '명 (세션 ' + state.quizCfg.session + ')') : '등록된 응시자가 없습니다';
+
+    var filterLines = ['전체'].concat(LINES.filter(function (ln) { return roster.some(function (r) { return r.line === ln; }); }));
+    if (filterLines.indexOf(state.rosterFilter) < 0) state.rosterFilter = '전체';
+    $('#rosterFilterChips').innerHTML = filterLines.map(function (ln) {
+      return '<button type="button" class="chip small-chip' + (state.rosterFilter === ln ? ' active' : '') + '" data-rfilter="' + esc(ln) + '">' + esc(ln) + '</button>';
+    }).join('');
+
+    var list = roster.filter(function (r) { return state.rosterFilter === '전체' || r.line === state.rosterFilter; });
+    $('#rosterList').innerHTML = list.length ? list.map(function (r) {
+      var done = !!doneNames[r.name];
+      return '<div class="roster-row" data-id="' + esc(r.id) + '">' +
+        '<input type="text" class="rr-name" value="' + esc(r.name) + '" maxlength="30" aria-label="이름">' +
+        '<select class="rr-line" aria-label="라인">' + LINES.map(function (ln) {
+          return '<option value="' + ln + '"' + (r.line === ln ? ' selected' : '') + '>' + ln + '</option>';
+        }).join('') + '</select>' +
+        '<span class="status-badge ' + (done ? 'status-done' : 'status-wait') + '">' + (done ? '응시 완료' : '미응시') + '</span>' +
+        '<button type="button" class="roster-del" data-action="del-roster" title="삭제" aria-label="삭제">🗑</button>' +
+        '</div>';
+    }).join('') : '<div class="hint-box">명단이 없습니다. 위의 빠른 붙여넣기 또는 아래 추가 버튼으로 등록하세요.<br>예) <code>라인장 - 홍길동</code> / <code>은도금 - 김철수 박영희</code></div>';
+
+    $('#rosterHint').textContent = state.settings.api
+      ? '명단을 바꾸면 이 기기에 즉시 저장되고 Google 시트(응시자명단)로 자동 동기화됩니다. 총 응시 인원은 등록 명단 수에 자동으로 맞춰집니다.'
+      : '명단은 이 기기에 저장됩니다. Google 시트 URL을 연결하면 시트로도 자동 동기화됩니다. 총 응시 인원은 등록 명단 수에 자동으로 맞춰집니다.';
+    $('#newRosterLine').value = $('#newRosterLine').value || '은도금';
+  }
+  function afterRosterChange(opt) {
+    opt = opt || {};
+    if (state.roster.length > 0) {
+      state.settings.seats = state.roster.length;
+      state.quizCfg.seats = state.roster.length;
+      var seatsInput = $('#setSeats'); if (seatsInput) seatsInput.value = state.settings.seats;
+      updateAdminSettingsSummary();
+    }
+    saveStore();
+    if (state.settings.api) pushRosterRemote(true);
+    renderRoster();
+    renderQuiz();
+    if (opt.refreshResults !== false) renderResults();
+  }
+  function pushRosterRemote(silent) {
+    if (!state.settings.api) return Promise.resolve({ ok: false });
+    return postJson(state.settings.api, { action: 'saveRoster', roster: state.roster.map(function (r) { return { name: r.name, line: r.line }; }) }).then(function (j) {
+      if (!silent) showToast(j && j.ok !== false ? ('시트에 명단 ' + state.roster.length + '명 동기화됨 ✓') : '명단 동기화 실패 — 시트 URL/권한을 확인하세요');
+      return j;
+    });
+  }
+  function parseRosterPaste(text) {
+    var out = [];
+    String(text || '').split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      var lineName = '기타';
+      var namesPart = line;
+      var m = line.split(/\s*[-–—:：=]\s*/);
+      if (m.length >= 2 && m[0].trim()) {
+        lineName = normalizeLine(m[0]);
+        namesPart = m.slice(1).join(' ');
+      } else {
+        var tokens = line.split(/[\s,，、\/]+/);
+        var first = normalizeLine(tokens[0]);
+        if (tokens.length > 1 && first !== '기타') { lineName = first; namesPart = tokens.slice(1).join(' '); }
+        else if (tokens.length > 1 && /^(라인장|은도금|무전해)$/.test(tokens[0])) { lineName = tokens[0]; namesPart = tokens.slice(1).join(' '); }
+      }
+      // 쉼표가 있으면 쉼표 기준(이름에 공백 허용), 없으면 공백 기준으로 나눕니다.
+      var parts = /[,，、\/]/.test(namesPart)
+        ? namesPart.split(/[,，、\/]+/)
+        : namesPart.split(/\s+/);
+      parts.forEach(function (n) {
+        n = n.trim();
+        if (n) out.push({ name: n, line: lineName });
+      });
+    });
+    return out;
+  }
+  function applyRosterPaste() {
+    var ta = $('#rosterPaste');
+    var items = parseRosterPaste(ta.value);
+    if (!items.length) { showToast('붙여넣은 내용에서 이름을 찾지 못했습니다'); return; }
+    var added = 0, updated = 0;
+    items.forEach(function (it) {
+      var ex = null;
+      for (var i = 0; i < state.roster.length; i++) if (state.roster[i].name === it.name) { ex = state.roster[i]; break; }
+      if (ex) {
+        if (ex.line !== it.line) { ex.line = it.line; updated++; }
+      } else {
+        state.roster.push({ id: uid(), name: it.name, line: it.line });
+        added++;
+      }
+    });
+    ta.value = '';
+    showToast('추가 ' + added + '명 · 갱신 ' + updated + '명 (총 ' + state.roster.length + '명)');
+    afterRosterChange();
+  }
+  function addRosterManual() {
+    var nameInput = $('#newRosterName');
+    var name = String(nameInput.value || '').trim();
+    var line = normalizeLine($('#newRosterLine').value);
+    if (!name) { showToast('이름을 입력하세요'); return; }
+    var ex = state.roster.filter(function (r) { return r.name === name; })[0];
+    if (ex) { ex.line = line; showToast(name + ' 님의 라인을 ' + line + '(으)로 갱신했습니다'); }
+    else { state.roster.push({ id: uid(), name: name, line: line }); showToast(name + ' 님을 명단에 추가했습니다'); }
+    nameInput.value = '';
+    afterRosterChange();
+  }
+  function demoRoster() {
+    var arr = [{ name: '라인장 A', line: '라인장' }];
+    for (var i = 1; i <= 6; i++) arr.push({ name: '은도금 ' + i, line: '은도금' });
+    for (var j = 1; j <= 3; j++) arr.push({ name: '무전해 ' + j, line: '무전해' });
+    return arr;
+  }
+  function onRosterListChange(e) {
+    var row = e.target.closest('.roster-row'); if (!row) return;
+    var id = row.dataset.id;
+    var item = state.roster.filter(function (r) { return r.id === id; })[0]; if (!item) return;
+    if (e.target.classList.contains('rr-name')) {
+      var nm = String(e.target.value || '').trim();
+      if (!nm) { e.target.value = item.name; showToast('이름은 비워둘 수 없습니다'); return; }
+      var dup = state.roster.some(function (r) { return r.id !== id && r.name === nm; });
+      if (dup) { e.target.value = item.name; showToast('이미 명단에 있는 이름입니다'); return; }
+      if (nm !== item.name) { item.name = nm; showToast('이름을 수정했습니다'); afterRosterChange(); }
+    } else if (e.target.classList.contains('rr-line')) {
+      var ln = normalizeLine(e.target.value);
+      if (ln !== item.line) { item.line = ln; showToast(item.name + ' 님 라인 → ' + ln); afterRosterChange(); }
+    }
+  }
+  function onRosterListClick(e) {
+    var btn = e.target.closest('[data-action="del-roster"]'); if (!btn) return;
+    var row = btn.closest('.roster-row'); var id = row && row.dataset.id;
+    var item = state.roster.filter(function (r) { return r.id === id; })[0]; if (!item) return;
+    if (!window.confirm('"' + item.name + '" 님을 명단에서 삭제할까요?')) return;
+    state.roster = state.roster.filter(function (r) { return r.id !== id; });
+    showToast(item.name + ' 님을 삭제했습니다');
+    afterRosterChange();
+  }
+  function syncRosterWithRemote(silent) {
+    if (!state.settings.api) return Promise.resolve();
+    return jsonpGet(state.settings.api, { action: 'roster' }, 10000).then(function (j) {
+      if (!j || !j.ok) return;
+      var remote = (Array.isArray(j.roster) ? j.roster : []).map(normRosterItem).filter(Boolean);
+      if (remote.length > 0) {
+        var changed = remote.length !== state.roster.length || remote.some(function (r, i) { return !state.roster[i] || state.roster[i].name !== r.name || state.roster[i].line !== r.line; });
+        if (changed) {
+          state.roster = remote.map(function (r) { return { id: uid(), name: r.name, line: r.line }; });
+          afterRosterChange({ refreshResults: false });
+          if (!silent) showToast('시트 명단 ' + state.roster.length + '명을 불러왔습니다');
+        }
+      } else if (state.roster.length > 0) {
+        pushRosterRemote(true);
+      }
+    }).catch(function () {});
+  }
+
+  // ---------- API card ----------
+  function renderApiCard() {
+    var input = $('#apiUrlInput');
+    if (document.activeElement !== input) input.value = state.settings.api || '';
+    updateSheetBadge();
+    var hint = $('#apiHint');
+    hint.innerHTML = state.settings.api
+      ? 'URL이 저장되어 있습니다. 응시 제출·명단·설정이 Google 시트로 자동 저장됩니다. <b>연결 테스트</b>로 상태를 확인하세요.'
+      : '아직 연결되지 않았습니다. 지금은 이 기기(브라우저)에만 저장됩니다. <b>apps-script/SETUP_GUIDE.md</b>의 4단계로 무료 Google 시트를 연결하세요.';
+  }
+  function saveApiFromInput() {
+    var v = String($('#apiUrlInput').value || '').trim();
+    if (v && !/^https:\/\/(script\.google\.com|script\.googleusercontent\.com)\//.test(v)) {
+      if (!window.confirm('Google Apps Script 웹 앱 URL(https://script.google.com/...)이 아닌 것 같습니다. 그래도 저장할까요?')) return;
+    }
+    state.settings.api = v;
+    state.remoteStatus = v ? 'pending' : 'none';
+    state.remoteLoaded = false;
+    saveStore(); renderHeader(); renderApiCard(); renderQuiz();
+    showToast(v ? 'Google 시트 URL을 저장했습니다' : 'Google 시트 URL을 비웠습니다');
+    if (v) pingRemote(false);
+  }
+  function pingRemote(silent) {
+    if (!state.settings.api) return Promise.resolve(false);
+    state.remoteStatus = 'pending'; renderHeader();
+    return jsonpGet(state.settings.api, { action: 'ping' }, 10000).then(function (j) {
+      if (j && j.ok) {
+        state.remoteStatus = 'ok';
+        if (!silent) showToast('연결 성공 · 저장된 결과 ' + (j.rows || 0) + '건');
+        renderHeader();
+        syncRosterWithRemote(true);
+        return true;
+      }
+      state.remoteStatus = 'fail';
+      if (!silent) showToast('연결 실패: ' + ((j && j.error) || '응답 오류'));
+      renderHeader();
+      return false;
+    }).catch(function () {
+      state.remoteStatus = 'fail';
+      if (!silent) showToast('연결 실패 — URL과 배포 권한(모든 사용자)을 확인하세요');
+      renderHeader();
+      return false;
+    });
+  }
+  function fetchRemoteResults(silent) {
+    if (!state.settings.api) { if (!silent) showToast('Google 시트 URL을 먼저 저장하세요'); return; }
+    return jsonpGet(state.settings.api, { action: 'list' }, 15000).then(function (j) {
+      if (j && j.ok && Array.isArray(j.results)) {
+        state.remoteResults = j.results.map(fromSheetRecord);
+        state.remoteLoaded = true;
+        state.remoteStatus = 'ok';
+        if (!silent) showToast('시트에서 ' + state.remoteResults.length + '건 불러왔습니다');
+        renderHeader(); renderResults();
+        syncRosterWithRemote(true);
+      } else {
+        if (!silent) showToast('불러오기 실패: ' + ((j && j.error) || '응답 오류'));
+      }
+    }).catch(function () {
+      if (!silent) showToast('시트에서 불러오지 못했습니다 — 연결 상태를 확인하세요');
+    });
+  }
+
+  // ---------- results / stats / table ----------
+  function buildChartData(results) {
+    var months = [];
+    results.forEach(function (r) { if (r.month && months.indexOf(r.month) < 0) months.push(r.month); });
+    months.sort();
+    var avgByMonth = months.map(function (m) {
+      var rs = results.filter(function (r) { return r.month === m; });
+      var sum = rs.reduce(function (a, r) { return a + (+r.score || 0); }, 0);
+      return { month: m, avg: rs.length ? sum / rs.length : 0, n: rs.length };
+    });
+    var nameSet = [], nameMap = {};
+    results.forEach(function (r) { if (!nameMap[r.name]) { nameMap[r.name] = true; nameSet.push(r.name); } });
+    var respondents = nameSet.map(function (name) {
+      var rs = results.filter(function (r) { return r.name === name; });
+      var byM = {};
+      months.forEach(function (m) {
+        var x = rs.filter(function (r) { return r.month === m; });
+        byM[m] = x.length ? x.reduce(function (a, r) { return a + (+r.score || 0); }, 0) / x.length : null;
+      });
+      var sum = rs.reduce(function (a, r) { return a + (+r.score || 0); }, 0);
+      return { name: name, line: rs[rs.length - 1].line || '기타', byM: byM, avg: rs.length ? sum / rs.length : 0 };
+    });
+    respondents.sort(function (a, b) {
+      var la = LINES.indexOf(a.line), lb = LINES.indexOf(b.line);
+      if (la !== lb) return la - lb;
+      return a.name.localeCompare(b.name, 'ko');
+    });
+    return { months: months, avgByMonth: avgByMonth, respondents: respondents };
+  }
+  function renderResults() {
+    var all = getDisplayResults();
+    var filtered = getFilteredResults();
+    var data = buildChartData(filtered);
+
+    // source label
+    var src = state.demo ? '🧪 샘플 데모 데이터 (체험용)' : (state.settings.api && state.remoteLoaded ? ('☁️ Google 시트 ' + state.remoteResults.length + '건') : ('💾 이 기기 로컬 ' + state.results.length + '건'));
+    $('#resultSourceLabel').textContent = src;
+    var banner = $('#demoBanner');
+    if (state.demo) {
+      banner.classList.remove('hidden');
+      banner.innerHTML = '샘플 데모 데이터를 표시 중입니다(실제 결과 아님 · 그래프·CSV·PNG·인쇄 체험용). 실제 결과를 보려면 <b>📋 실제 응시 결과 보기</b>를 누르세요.';
+    } else banner.classList.add('hidden');
+    $('#btnDemoOn').classList.toggle('active', state.demo);
+    $('#btnDemoOff').classList.toggle('active', !state.demo);
+
+    // line filter chips
+    $('#adminLineFilter').innerHTML = ['전체'].concat(LINES).map(function (ln) {
+      return '<button type="button" class="chip small-chip' + (state.lineFilter === ln ? ' active' : '') + '" data-afilter="' + esc(ln) + '">' + esc(ln) + '</button>';
+    }).join('');
+
+    // summary stats
+    var n = filtered.length;
+    var names = {};
+    filtered.forEach(function (r) { names[r.name] = true; });
+    var uniq = Object.keys(names).length;
+    var avg = n ? filtered.reduce(function (a, r) { return a + (+r.score || 0); }, 0) / n : 0;
+    var top = n ? Math.max.apply(null, filtered.map(function (r) { return +r.score || 0; })) : 0;
+    var lastMonth = data.months.length ? data.months[data.months.length - 1] : null;
+    var lastAvg = lastMonth ? data.avgByMonth[data.avgByMonth.length - 1].avg : 0;
+    $('#summaryStats').innerHTML =
+      '<div class="stat-card"><div class="st-label">응시 건수</div><div class="st-value">' + n + '건</div><div class="st-sub">' + esc(state.lineFilter) + ' 필터</div></div>' +
+      '<div class="stat-card"><div class="st-label">전체 평균</div><div class="st-value">' + (n ? avg.toFixed(1) : '-') + '점</div><div class="st-sub">응시 인원 ' + uniq + '명</div></div>' +
+      '<div class="stat-card"><div class="st-label">최고 점수</div><div class="st-value">' + (n ? top : '-') + '점</div><div class="st-sub">100점 만점</div></div>' +
+      '<div class="stat-card"><div class="st-label">' + (lastMonth ? monthLabel(lastMonth) + ' 평균' : '최근 월 평균') + '</div><div class="st-value">' + (lastMonth ? lastAvg.toFixed(1) : '-') + '점</div><div class="st-sub">' + (lastMonth ? data.avgByMonth[data.avgByMonth.length - 1].n + '명 응시' : '데이터 없음') + '</div></div>';
+
+    // table (newest first)
+    var rows = filtered.slice().sort(function (a, b) { return String(b.timestamp || '').localeCompare(String(a.timestamp || '')); });
+    var tbody = $('#resultTbody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="8">표시할 응시 결과가 없습니다. 응시자가 시험을 제출하면 여기에 나타납니다.<br>결과 화면을 미리 보려면 <b>🧪 샘플 데모 데이터 보기</b>를 눌러 보세요.</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map(function (r) {
+        return '<tr>' +
+          '<td>' + esc(fmtDateTime(r.timestamp)) + '</td>' +
+          '<td>' + esc(r.month || '') + '</td>' +
+          '<td>' + esc(r.name) + '</td>' +
+          '<td><span class="line-tag line-' + esc(r.line || '기타') + '">' + esc(r.line || '기타') + '</span></td>' +
+          '<td>' + esc(rangeLabel(r.days)) + '</td>' +
+          '<td>' + (+r.correct) + ' / ' + (+r.count) + '</td>' +
+          '<td><span class="score-pill">' + (+r.score) + '점</span></td>' +
+          '<td>' + esc(r.set || '-') + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+
+    updatePrintHead();
+    renderCharts();
+  }
+  function updatePrintHead() {
+    var card = $('#resultTable').closest('.card');
+    var head = card.querySelector('.print-report-head');
+    if (!head) {
+      head = document.createElement('div');
+      head.className = 'print-report-head';
+      card.insertBefore(head, card.firstChild);
+    }
+    var n = getFilteredResults().length;
+    head.innerHTML = '<h1>TEAM 4 도금 기초 교육 — 시험 결과 보고</h1>' +
+      '<p>출력일 ' + new Date().toLocaleDateString('ko-KR') + ' · 라인 필터: ' + esc(state.lineFilter) + ' · 응시 ' + n + '건' +
+      (state.demo ? ' · [샘플 데모 데이터]' : '') + '</p>';
+  }
+
+  // ---------- charts (canvas) ----------
+  function prepCanvas(canvas, cssW, cssH, scale) {
+    canvas.width = Math.round(cssW * scale);
+    canvas.height = Math.round(cssH * scale);
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    return ctx;
+  }
+  function drawNoData(ctx, W, H, msg) {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#8a9aa0'; ctx.font = '600 13px ' + CHART_FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(msg || '표시할 데이터가 없습니다', W / 2, H / 2);
+  }
+  function drawChart1(ctx, W, H, data, o) {
+    o = o || {};
+    var padL = o.padL || 44, padR = o.padR || 16, padT = o.padT || 42, padB = o.padB || 44;
+    var titleSize = o.titleSize || 14, subSize = o.subSize || 11, axisSize = o.axisSize || 11, valSize = o.valSize || 12;
+    var barMaxW = o.barMaxW || 56;
+    ctx.save();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    if (o.title) {
+      ctx.fillStyle = '#17262d'; ctx.font = '800 ' + titleSize + 'px ' + CHART_FONT;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(o.title, padL, o.titleY || 22);
+    }
+    if (o.subtitle) {
+      ctx.fillStyle = '#5f737b'; ctx.font = '500 ' + subSize + 'px ' + CHART_FONT;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(o.subtitle, padL, (o.titleY || 22) + subSize + 8);
+    }
+    if (!data.avgByMonth.length) { ctx.restore(); drawNoData(ctx, W, H, '월별 평균 데이터가 없습니다'); return; }
+    var x0 = padL, y0 = padT, pw = W - padL - padR, ph = H - padT - padB;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '500 ' + axisSize + 'px ' + CHART_FONT;
+    for (var v = 0; v <= 100; v += 20) {
+      var gy = y0 + ph - (v / 100) * ph;
+      ctx.strokeStyle = v === 0 ? '#9bb3ad' : '#e4eeeb'; ctx.lineWidth = v === 0 ? 1.2 : 1;
+      ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0 + pw, gy); ctx.stroke();
+      ctx.fillStyle = '#6b7f86'; ctx.fillText(String(v), x0 - 7, gy);
+    }
+    var n = data.avgByMonth.length;
+    var slot = pw / n;
+    var barW = Math.min(barMaxW, slot * 0.46);
+    data.avgByMonth.forEach(function (d, i) {
+      var cx = x0 + slot * (i + 0.5);
+      var h = Math.max(0, (d.avg / 100) * ph);
+      var bx = cx - barW / 2, by = y0 + ph - h;
+      var g = ctx.createLinearGradient(0, by, 0, y0 + ph);
+      g.addColorStop(0, '#14b8a6'); g.addColorStop(1, '#0f766e');
+      ctx.fillStyle = g;
+      roundRect(ctx, bx, by, barW, h, Math.min(8, barW / 2)); ctx.fill();
+      ctx.fillStyle = '#0b5e58'; ctx.font = '700 ' + valSize + 'px ' + CHART_FONT;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText(d.avg.toFixed(1) + '점', cx, by - 4);
+      ctx.fillStyle = '#33474f'; ctx.font = '600 ' + axisSize + 'px ' + CHART_FONT;
+      ctx.textBaseline = 'top';
+      ctx.fillText(monthLabel(d.month), cx, y0 + ph + 8);
+      ctx.fillStyle = '#7b8e94'; ctx.font = '500 ' + Math.max(9, axisSize - 1) + 'px ' + CHART_FONT;
+      ctx.fillText(d.n + '명', cx, y0 + ph + 8 + axisSize + 5);
+    });
+    // 추이선
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    data.avgByMonth.forEach(function (d, i) {
+      var cx = x0 + slot * (i + 0.5), cy = y0 + ph - (d.avg / 100) * ph;
+      if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+    });
+    ctx.stroke();
+    data.avgByMonth.forEach(function (d, i) {
+      var cx = x0 + slot * (i + 0.5), cy = y0 + ph - (d.avg / 100) * ph;
+      ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.stroke();
+    });
+    ctx.restore();
+  }
+  function drawChart2(ctx, W, H, data, o) {
+    o = o || {};
+    var padL = o.padL || 44, padR = o.padR || 16, padT = o.padT || 62, padB = o.padB || 50;
+    var titleSize = o.titleSize || 14, subSize = o.subSize || 11, axisSize = o.axisSize || 11;
+    var barMaxW = o.barMaxW || 18;
+    ctx.save();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    if (o.title) {
+      ctx.fillStyle = '#17262d'; ctx.font = '800 ' + titleSize + 'px ' + CHART_FONT;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(o.title, padL, o.titleY || 22);
+    }
+    if (o.subtitle) {
+      ctx.fillStyle = '#5f737b'; ctx.font = '500 ' + subSize + 'px ' + CHART_FONT;
+      ctx.fillText(o.subtitle, padL, (o.titleY || 22) + subSize + 8);
+    }
+    if (!data.respondents.length) { ctx.restore(); drawNoData(ctx, W, H, '응시자별 데이터가 없습니다'); return; }
+    // 범례
+    var legendX = padL, legendY = padT - 16;
+    if (!o.noLegend) {
+      ctx.font = '600 ' + axisSize + 'px ' + CHART_FONT; ctx.textBaseline = 'middle';
+      data.months.forEach(function (m, i) {
+        ctx.fillStyle = MONTH_COLORS[i % MONTH_COLORS.length];
+        roundRect(ctx, legendX, legendY - 5, 11, 11, 3); ctx.fill();
+        ctx.fillStyle = '#4b5f66';
+        var label = monthLabel(m);
+        ctx.fillText(label, legendX + 16, legendY + 1);
+        legendX += 16 + ctx.measureText(label).width + 16;
+      });
+    }
+    var x0 = padL, y0 = padT, pw = W - padL - padR, ph = H - padT - padB;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '500 ' + axisSize + 'px ' + CHART_FONT;
+    for (var v = 0; v <= 100; v += 20) {
+      var gy = y0 + ph - (v / 100) * ph;
+      ctx.strokeStyle = v === 0 ? '#9bb3ad' : '#e4eeeb'; ctx.lineWidth = v === 0 ? 1.2 : 1;
+      ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0 + pw, gy); ctx.stroke();
+      ctx.fillStyle = '#6b7f86'; ctx.fillText(String(v), x0 - 7, gy);
+    }
+    var rn = data.respondents.length;
+    var mn = Math.max(1, data.months.length);
+    var groupW = pw / rn;
+    var gap = 2;
+    var bw = Math.min(barMaxW, Math.max(4, (groupW * 0.82 - gap * (mn - 1)) / mn));
+    data.respondents.forEach(function (resp, ri) {
+      var gx = x0 + ri * groupW;
+      var center = gx + groupW / 2;
+      var totalW = mn * bw + (mn - 1) * gap;
+      var startX = center - totalW / 2;
+      data.months.forEach(function (m, mi) {
+        var val = resp.byM[m];
+        if (val == null) return;
+        var h = Math.max(0, (val / 100) * ph);
+        var bx = startX + mi * (bw + gap);
+        var by = y0 + ph - h;
+        ctx.fillStyle = MONTH_COLORS[mi % MONTH_COLORS.length];
+        roundRect(ctx, bx, by, bw, h, Math.min(4, bw / 2)); ctx.fill();
+        if (bw >= 14 && o.showValues) {
+          ctx.fillStyle = '#33474f'; ctx.font = '600 ' + Math.max(9, valSizeOf(o) - 3) + 'px ' + CHART_FONT;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+          ctx.fillText(Math.round(val) + '', bx + bw / 2, by - 2);
+        }
+      });
+      // 이름 + 라인
+      ctx.fillStyle = '#33474f'; ctx.font = '700 ' + (o.nameSize || 11) + 'px ' + CHART_FONT;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      var nm = resp.name;
+      var maxChars = Math.max(3, Math.floor(groupW / (o.nameSize || 11)) - 1);
+      if (nm.length > maxChars) nm = nm.slice(0, maxChars) + '…';
+      ctx.fillText(nm, center, y0 + ph + 7);
+      if (o.showLine !== false) {
+        ctx.fillStyle = '#8a9aa0'; ctx.font = '500 ' + Math.max(8, (o.nameSize || 11) - 2) + 'px ' + CHART_FONT;
+        ctx.fillText(resp.line, center, y0 + ph + 7 + (o.nameSize || 11) + 4);
+      }
+    });
+    ctx.restore();
+  }
+  function valSizeOf(o) { return o.valSize || 11; }
+
+  function renderCharts() {
+    var data = buildChartData(getFilteredResults());
+    // chart 1
+    var wrap1 = $('#chart1Wrap'), c1 = $('#chart1');
+    var w1 = Math.max(300, wrap1.clientWidth - 2);
+    var ctx1 = prepCanvas(c1, w1, 300, 2);
+    drawChart1(ctx1, w1, 300, data, { padT: 44, padB: 46 });
+
+    // chart 2
+    var wrap2 = $('#chart2Wrap'), c2 = $('#chart2');
+    var avail = Math.max(300, wrap2.clientWidth - 2);
+    var mn = Math.max(1, data.months.length);
+    var perResp = mn * 18 + 26;
+    var need = 70 + data.respondents.length * perResp;
+    var w2 = Math.max(avail, need);
+    var ctx2 = prepCanvas(c2, w2, 320, 2);
+    drawChart2(ctx2, w2, 320, data, { padT: 66, padB: 54, nameSize: 11 });
+  }
+
+  // ---------- exports ----------
+  function csvEscape(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function exportCSV() {
+    var rows = getFilteredResults().slice().sort(function (a, b) { return String(a.timestamp || '').localeCompare(String(b.timestamp || '')); });
+    var header = ['날짜', '월', '이름', '라인', '출제범위', '문항수', '정답수', '점수', '배정세트', '세션'];
+    var lines = [header.map(csvEscape).join(',')];
+    rows.forEach(function (r) {
+      lines.push([fmtDateTimeFull(r.timestamp), r.month || '', r.name, r.line || '기타', rangeLabel(r.days), r.count, r.correct, r.score, r.set || '', r.session || ''].map(csvEscape).join(','));
+    });
+    var csv = '\uFEFF' + lines.join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var d = new Date();
+    var fn = 'COTEC_plating_edu_results_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.csv';
+    downloadBlob(blob, fn);
+    showToast('CSV ' + rows.length + '건을 내려받았습니다 (엑셀에서 바로 열림)');
+  }
+  function exportSingleChartPNG(which) {
+    var data = buildChartData(getFilteredResults());
+    var W = 1400, H = which === 1 ? 480 : 560;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    var d = new Date();
+    var stamp = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    var sub = monthSpan(data.months) + ' · 응시 ' + getFilteredResults().length + '건 · 라인: ' + state.lineFilter;
+    if (which === 1) drawChart1(ctx, W, H, data, { title: '① 월별 전체 평균 점수 추이', subtitle: sub, padL: 70, padT: 84, titleY: 34, titleSize: 22, subSize: 14, axisSize: 14, valSize: 16, barMaxW: 110 });
+    else drawChart2(ctx, W, H, data, { title: '② 응시자별 월별 점수 비교', subtitle: sub, padL: 70, padT: 112, padB: 62, titleY: 34, titleSize: 22, subSize: 14, axisSize: 14, nameSize: 15, barMaxW: 34, showValues: true });
+    c.toBlob(function (blob) {
+      if (!blob) { showToast('이미지 생성 실패'); return; }
+      downloadBlob(blob, 'COTEC_plating_edu_chart' + which + '_' + stamp + '.png');
+      showToast('그래프 PNG 이미지를 저장했습니다 (PPT에 바로 붙여넣기)');
+    }, 'image/png');
+  }
+  function exportCombinedPNG() {
+    var results = getFilteredResults();
+    var data = buildChartData(results);
+    var W = 1600, H = 1180;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#0f766e'; ctx.fillRect(0, 0, W, 12);
+    ctx.fillStyle = '#17262d'; ctx.font = '800 36px ' + CHART_FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('TEAM 4 도금 기초 교육 — 시험 결과 보고', 64, 82);
+    ctx.fillStyle = '#5f737b'; ctx.font = '500 19px ' + CHART_FONT;
+    ctx.fillText('기간 ' + monthSpan(data.months) + ' · 응시 ' + results.length + '건 · ' + data.respondents.length + '명 · 라인 필터: ' + state.lineFilter + ' · 생성일 ' + new Date().toLocaleDateString('ko-KR'), 64, 120);
+    ctx.strokeStyle = '#d8e5e1'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(64, 142); ctx.lineTo(W - 64, 142); ctx.stroke();
+
+    var c1 = document.createElement('canvas'); c1.width = W; c1.height = 420;
+    drawChart1(c1.getContext('2d'), W, 420, data, { title: '① 월별 전체 평균 점수 추이', subtitle: '막대 = 월 평균 점수 · 선 = 추이', padL: 92, padT: 112, padB: 52, titleY: 46, titleSize: 24, subSize: 16, axisSize: 15, valSize: 18, barMaxW: 140 });
+    ctx.drawImage(c1, 0, 150);
+
+    var c2 = document.createElement('canvas'); c2.width = W; c2.height = 560;
+    drawChart2(c2.getContext('2d'), W, 560, data, { title: '② 응시자별 월별 점수 비교', subtitle: '각 막대 = 응시자별 월 평균 점수(100점 만점)', padL: 92, padT: 128, padB: 70, titleY: 46, titleSize: 24, subSize: 16, axisSize: 15, nameSize: 17, barMaxW: 40, showValues: true });
+    ctx.drawImage(c2, 0, 580);
+
+    c.toBlob(function (blob) {
+      if (!blob) { showToast('이미지 생성 실패'); return; }
+      var d = new Date();
+      downloadBlob(blob, 'COTEC_plating_edu_report_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.png');
+      showToast('보고용 그래프 PNG를 저장했습니다 (1600×1180, PPT용)');
+    }, 'image/png');
+  }
+  function printReport() {
+    updatePrintHead();
+    setTimeout(function () { window.print(); }, 80);
+  }
+
+  // ---------- sample demo data ----------
+  function makeSampleResults() {
+    var people = [{ name: '라인장 A', line: '라인장' }];
+    for (var i = 1; i <= 6; i++) people.push({ name: '은도금 ' + i, line: '은도금' });
+    for (var j = 1; j <= 3; j++) people.push({ name: '무전해 ' + j, line: '무전해' });
+    var offsets = [4, 2, -2, 6, -4, 0, 8, -2, 4, -6];
+    var months = [
+      { m: '2026-10', base: 60, days: [1, 2, 3, 4, 5], session: '2026-W41' },
+      { m: '2026-11', base: 72, days: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], session: '2026-W45' },
+      { m: '2026-12', base: 82, days: [6, 7, 8, 9, 10], session: '2026-W50' }
+    ];
+    var out = [];
+    months.forEach(function (mo, mi) {
+      people.forEach(function (p, pi) {
+        var jitter = ((pi * 7 + mi * 5) % 5 - 2) * 4;
+        var raw = mo.base + offsets[pi] + jitter;
+        var correct = Math.max(1, Math.min(5, Math.round(raw / 20)));
+        var score = correct * 20;
+        var day = 8 + ((pi * 3 + mi * 5) % 16);
+        var hh = 8 + (pi % 8);
+        var mm = (pi * 7 + mi * 11) % 60;
+        var ts = mo.m + '-' + pad2(day) + 'T' + pad2(hh) + ':' + pad2(mm) + ':00+09:00';
+        out.push({
+          id: 'demo-' + mi + '-' + pi, timestamp: new Date(ts).toISOString(), month: mo.m,
+          name: p.name, line: p.line, days: mo.days.slice(), count: 5, correct: correct, score: score,
+          set: 'S' + pad2((pi % 10) + 1), session: mo.session, source: 'demo'
+        });
+      });
+    });
+    return out;
+  }
+
+  // ================================================================== events
+  function bindEvents() {
+    // tabs
+    $('#tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('.tab'); if (b) switchTab(b.dataset.tab);
+    });
+
+    // study
+    $('#weekPresetChips').addEventListener('click', onWeekPresetClick);
+    $('#studyDayChips').addEventListener('click', onStudyDayChipClick);
+    $('#studyList').addEventListener('click', onStudyListClick);
+    $('#btnCopyWeeklySummary').addEventListener('click', function () { copyText(buildWeeklySummaryText(), weekLabel(normDays(state.studyDays)) + ' 카톡 요약을 복사했습니다'); });
+    $('#btnCopyWeeklyLink').addEventListener('click', function () { copyText(studyLink(state.studyDays), '주간 학습 링크를 복사했습니다'); });
+
+    // quiz intro (static inputs)
+    var lineSel = $('#quizLineSelect');
+    LINES.forEach(function (ln) {
+      var o = document.createElement('option'); o.value = ln; o.textContent = ln; lineSel.appendChild(o);
+    });
+    var newLineSel = $('#newRosterLine');
+    LINES.forEach(function (ln) {
+      var o = document.createElement('option'); o.value = ln; o.textContent = ln; newLineSel.appendChild(o);
+    });
+    newLineSel.value = '은도금';
+
+    $('#quizLineChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-qline]'); if (!b) return;
+      state.quiz.linePick = b.dataset.qline;
+      renderQuizIntro();
+    });
+    $('#quizRosterList').addEventListener('click', function (e) {
+      var b = e.target.closest('.pick-btn'); if (!b) return;
+      state.quiz.pick = b.dataset.pick;
+      state.quiz.manual = false;
+      state.quiz.overrideRetake = false;
+      renderQuizIntro();
+    });
+    $('#btnQuizManualToggle').addEventListener('click', function () {
+      var q = state.quiz;
+      q.manual = !q.manual;
+      if (q.manual && !$('#quizNameInput').value) {
+        var p = null;
+        if (q.pick) for (var i = 0; i < state.roster.length; i++) if (state.roster[i].id === q.pick) p = state.roster[i];
+        if (p) { $('#quizNameInput').value = ''; }
+      }
+      q.overrideRetake = false;
+      renderQuizIntro();
+    });
+    $('#quizNameInput').addEventListener('input', function (e) {
+      state.quiz.manualName = e.target.value;
+      state.quiz.manual = true;
+      state.quiz.overrideRetake = false;
+      updateQuizSelectionUI();
+    });
+    $('#quizLineSelect').addEventListener('change', function (e) {
+      state.quiz.manualLine = normalizeLine(e.target.value);
+      updateQuizSelectionUI();
+    });
+    $('#quizRetakeWarn').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-action="retake-override"]'); if (!b) return;
+      state.quiz.overrideRetake = true;
+      updateQuizSelectionUI();
+    });
+    $('#btnQuizStart').addEventListener('click', function () {
+      var p = currentlySelectedPerson(); if (!p) return;
+      var cfg = state.quizCfg;
+      var prev = findSubmitted(p.name, cfg.session);
+      if (cfg.preventRetake && prev && !state.quiz.overrideRetake) { updateQuizSelectionUI(); return; }
+      startQuiz(p);
+    });
+
+    // quiz run
+    $('#questionCard').addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      var q = state.quiz; if (!q.started || q.submitted) return;
+      q.answers[q.idx] = parseInt(b.dataset.opt, 10);
+      renderQuizRun();
+    });
+    $('#btnQuizPrev').addEventListener('click', function () {
+      if (state.quiz.idx > 0) { state.quiz.idx--; renderQuizRun(); }
+    });
+    $('#btnQuizNext').addEventListener('click', function () {
+      var q = state.quiz;
+      if (q.idx < q.questions.length - 1) { q.idx++; renderQuizRun(); }
+    });
+    $('#btnQuizSubmit').addEventListener('click', submitQuiz);
+
+    // quiz result
+    $('#quizResult').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-action]'); if (!b) return;
+      var action = b.dataset.action;
+      if (action === 'retake') {
+        resetQuizState();
+        var prevPick = null;
+        renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'go-study') {
+        var days = state.quizCfg.days.slice();
+        state.studyDays = days; state.studyOpenDay = days[0]; saveStore();
+        switchTab('study');
+      } else if (action === 'resend') {
+        if (state.quiz.result) sendResultRemote(state.quiz.result.rec);
+      }
+    });
+
+    // admin settings
+    $('#adminDayChips').addEventListener('click', onAdminDayChipClick);
+    ['setCount', 'setSeats', 'setSession'].forEach(function (id) {
+      $('#' + id).addEventListener('change', function () { syncSettingsFromInputs(); });
+    });
+    $('#setPreventRetake').addEventListener('change', function () { syncSettingsFromInputs(); });
+    $('#btnSaveSettings').addEventListener('click', function () {
+      syncSettingsFromInputs();
+      showToast('출제 설정을 저장했습니다');
+      if (state.settings.api) postJson(state.settings.api, { action: 'saveConfig', config: state.quizCfg });
+    });
+    $('#btnSeatsFromRoster').addEventListener('click', function () {
+      if (!state.roster.length) { showToast('먼저 명단을 등록하세요'); return; }
+      state.settings.seats = state.roster.length;
+      $('#setSeats').value = state.roster.length;
+      syncSettingsFromInputs();
+      showToast('총 응시 인원을 명단 인원(' + state.roster.length + '명)에 맞췄습니다');
+    });
+    $('#btnCopyQuizLink').addEventListener('click', function () {
+      syncSettingsFromInputs();
+      var cfg = state.quizCfg;
+      copyText(quizLinkFrom(cfg), '카톡 시험 링크를 복사했습니다');
+    });
+    $('#btnCopyNotice').addEventListener('click', function () {
+      copyText(buildNoticeText(), '카톡 공지문(학습+시험)을 복사했습니다');
+    });
+
+    // roster
+    $('#btnRosterPaste').addEventListener('click', applyRosterPaste);
+    $('#btnRosterAdd').addEventListener('click', addRosterManual);
+    $('#newRosterName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addRosterManual(); } });
+    $('#btnRosterDemo').addEventListener('click', function () {
+      if (state.roster.length && !window.confirm('현재 명단을 데모 명단(10명)으로 바꿀까요?')) return;
+      state.roster = demoRoster().map(function (r) { return { id: uid(), name: r.name, line: r.line }; });
+      showToast('데모 명단 10명을 채웠습니다');
+      afterRosterChange();
+    });
+    $('#btnRosterClear').addEventListener('click', function () {
+      if (!state.roster.length) { showToast('비울 명단이 없습니다'); return; }
+      if (!window.confirm('응시자 명단 ' + state.roster.length + '명을 모두 비울까요? (기존 응시 결과는 남습니다)')) return;
+      state.roster = [];
+      showToast('명단을 비웠습니다');
+      afterRosterChange();
+    });
+    $('#btnRosterSync').addEventListener('click', function () {
+      if (!state.settings.api) { showToast('Google 시트 URL을 먼저 저장하세요'); return; }
+      syncRosterWithRemote(false).then(function () { pushRosterRemote(false); });
+    });
+    $('#rosterFilterChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-rfilter]'); if (!b) return;
+      state.rosterFilter = b.dataset.rfilter; renderRoster();
+    });
+    $('#rosterList').addEventListener('change', onRosterListChange);
+    $('#rosterList').addEventListener('click', onRosterListClick);
+
+    // api
+    $('#btnSaveApi').addEventListener('click', saveApiFromInput);
+    $('#btnTestApi').addEventListener('click', function () {
+      var v = String($('#apiUrlInput').value || '').trim();
+      if (v !== state.settings.api) { state.settings.api = v; saveStore(); }
+      if (!state.settings.api) { showToast('Google 시트 URL을 입력하세요'); return; }
+      pingRemote(false);
+    });
+    $('#btnFetchRemote').addEventListener('click', function () { fetchRemoteResults(false); });
+
+    // results controls
+    $('#adminLineFilter').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-afilter]'); if (!b) return;
+      state.lineFilter = b.dataset.afilter; renderResults();
+    });
+    $('#btnDemoOn').addEventListener('click', function () { state.demo = true; renderResults(); });
+    $('#btnDemoOff').addEventListener('click', function () { state.demo = false; renderResults(); });
+    $('#btnCsv').addEventListener('click', exportCSV);
+    $('#btnPng').addEventListener('click', exportCombinedPNG);
+    $('#btnPrint').addEventListener('click', printReport);
+    $$('[data-chart-dl]').forEach(function (b) {
+      b.addEventListener('click', function () { exportSingleChartPNG(parseInt(b.dataset.chartDl, 10)); });
+    });
+
+    // resize charts
+    var rTimer = null;
+    window.addEventListener('resize', function () {
+      if (state.tab !== 'admin') return;
+      clearTimeout(rTimer);
+      rTimer = setTimeout(function () { renderCharts(); }, 180);
+    });
+    window.addEventListener('beforeprint', updatePrintHead);
+  }
+
+  // ================================================================== init
+  function fetchSharedConfig() {
+    if (!state.settings.api) return;
+    jsonpGet(state.settings.api, { action: 'config' }, 8000).then(function (j) {
+      if (!j || !j.ok || !j.config) return;
+      var c = j.config;
+      if (state.quiz.started || state.quiz.submitted) return;
+      if (c.days) state.quizCfg.days = normDays(c.days);
+      if (c.count) state.quizCfg.count = clampInt(c.count, 1, 50, state.quizCfg.count);
+      if (c.seats) state.quizCfg.seats = clampInt(c.seats, 1, 500, state.quizCfg.seats);
+      if (c.session) state.quizCfg.session = String(c.session).slice(0, 40);
+      if (state.tab === 'quiz') renderQuiz();
+    }).catch(function () {});
+  }
+
+  function init() {
+    loadStore();
+    applySettingsToQuizCfg();
+    resetQuizState();
+    parseURLParams();
+    state.sampleResults = makeSampleResults();
+    if (META.version) $('#footVersion').textContent = 'v' + META.version + ' · ' + (META.built || '');
+    bindEvents();
+    renderAll();
+
+    if (state.focusDay) {
+      setTimeout(function () {
+        var el = document.querySelector('.day-card[data-day="' + state.focusDay + '"]');
+        if (el) el.scrollIntoView({ block: 'start' });
+      }, 150);
+    }
+    if (state.settings.api) {
+      pingRemote(true).then(function (ok) {
+        if (ok && state.tab === 'admin') fetchRemoteResults(true);
+      });
+      if (!state.urlQuizOverride && state.tab === 'quiz') fetchSharedConfig();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // expose for tests/debug
+  window.__cotecEdu = { state: state, buildSeatSets: buildSeatSets, resolveSlot: resolveSlot, presentQuestions: presentQuestions, getPool: getPool, parseRosterPaste: parseRosterPaste, makeSampleResults: makeSampleResults, renderAll: renderAll };
+})();
