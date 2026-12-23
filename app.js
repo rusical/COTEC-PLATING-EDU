@@ -15,6 +15,10 @@
     return acc;
   }, []);
   var STORE_KEY = 'cotecPlatingEdu_v1';
+  var ADMIN_SESSION_KEY = 'cotecPlatingEdu_admin_v11';
+  var ADMIN_PIN_SALT = 'cotec-t4:';
+  // 관리자 PIN은 SHA-256 해시로만 비교합니다. (평문 PIN은 소스에 두지 않습니다)
+  var ADMIN_PIN_HASH = '8ff6f600f32179c16f0a27abfffe1d65efc221929a1a706ed5b74d7708fa2b6d';
   var LINES = ['라인장', '은도금', '무전해', '기타'];
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var MONTH_COLORS = ['#0f766e', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ef4444', '#14b8a6', '#64748b', '#d946ef'];
@@ -32,11 +36,20 @@
     remoteStatus: 'none', // none | pending | ok | fail
     demo: false,
     sampleResults: [],
-    studyDays: [1, 2, 3, 4, 5],
+    studyDays: [],            // 지금 학습 화면에 표시 중인 회차 (허용 범위 안에서 선택)
     studyOpenDay: null,
     lineFilter: '전체',
     rosterFilter: '전체',
     urlQuizOverride: false,
+    urlOverrides: { days: false, count: false, seats: false, session: false },
+    urlStudyDays: null,       // ?mode=study&days=... 로 고정된 범위
+    remoteStudyDays: null,    // Google 시트에서 불러온 공개 회차 (null = 미로드)
+    studyAdminAll: false,     // 관리자 전체 1~10회차 보기
+    adminUnlocked: false,
+    publishDraft: null,
+    qbank: null,
+    qbankFilter: '전체',
+    qbankEditing: null,
     quiz: null
   };
 
@@ -63,6 +76,73 @@
     });
     out.sort(function (a, b) { return a - b; });
     return out.length ? out : [1, 2, 3, 4, 5];
+  }
+  // 공개 회차처럼 '없음'을 허용하는 목록 정리 (빈 배열 허용)
+  function normDayList(arr) {
+    var out = [];
+    (Array.isArray(arr) ? arr : String(arr == null ? '' : arr).split(',')).forEach(function (x) {
+      var n = parseInt(x, 10);
+      if (n >= 1 && n <= 10 && out.indexOf(n) < 0) out.push(n);
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+  function rotr32(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+  // 외부 라이브러리 없이 쓰는 동기 SHA-256 (UTF-8 -> hex)
+  function sha256Hex(str) {
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var bytes = [];
+    var s = String(str);
+    for (var ci = 0; ci < s.length; ci++) {
+      var c = s.charCodeAt(ci);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff && ci + 1 < s.length) {
+        var c2 = s.charCodeAt(++ci);
+        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0, (bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      var i;
+      for (i = 0; i < 16; i++) {
+        w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+      }
+      for (i = 16; i < 64; i++) {
+        var s0 = (rotr32(w[i - 15], 7) ^ rotr32(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+        var s1 = (rotr32(w[i - 2], 17) ^ rotr32(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = (rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)) >>> 0;
+        var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        var t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        var S0 = (rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)) >>> 0;
+        var maj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function (x) { return ('00000000' + x.toString(16)).slice(-8); }).join('');
   }
   function sameArr(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
   function isHttp() { return /^https?:$/.test(location.protocol); }
@@ -178,7 +258,56 @@
     } catch (e) { return '2026-W52'; }
   }
   function defaultSettings() {
-    return { days: [1, 2, 3, 4, 5], count: 5, seats: 10, session: defaultSession(), api: '', preventRetake: true };
+    return { days: [1, 2, 3, 4, 5], count: 5, seats: 10, session: defaultSession(), api: '', preventRetake: true, studyDays: [] };
+  }
+  function defaultQbank() {
+    return { customQuestions: [], editedQuestions: {}, disabledQuestionIds: [] };
+  }
+  function normBankQuestion(q, opts) {
+    if (!q || typeof q !== 'object') return null;
+    var id = String(q.id || '').trim();
+    if (!id && !(opts && opts.allowNewId)) return null;
+    if (!id) id = 'cq' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var day = clampInt(q.day, 1, 10, 1);
+    var question = String(q.question == null ? '' : q.question).trim();
+    if (!question) return null;
+    var opts4 = (Array.isArray(q.options) ? q.options : []).slice(0, 4).map(function (o) { return String(o == null ? '' : o).trim(); });
+    while (opts4.length < 4) opts4.push('');
+    if (opts4.some(function (o) { return !o; })) return null;
+    var answerIndex = clampInt(q.answerIndex, 0, 3, 0);
+    var explanation = String(q.explanation == null ? '' : q.explanation).trim();
+    return { id: id, day: day, question: question, options: opts4, answerIndex: answerIndex, explanation: explanation };
+  }
+  function normQbank(raw) {
+    var out = defaultQbank();
+    if (!raw || typeof raw !== 'object') return out;
+    var seen = {};
+    (Array.isArray(raw.customQuestions) ? raw.customQuestions : []).forEach(function (q) {
+      var n = normBankQuestion(q, { allowNewId: true });
+      if (n && !seen[n.id]) { out.customQuestions.push(n); seen[n.id] = true; }
+    });
+    var eq = raw.editedQuestions && typeof raw.editedQuestions === 'object' ? raw.editedQuestions : {};
+    Object.keys(eq).forEach(function (id) {
+      var e = eq[id];
+      if (!e || typeof e !== 'object') return;
+      var diff = {};
+      if (e.day !== undefined) diff.day = clampInt(e.day, 1, 10, 1);
+      if (e.question !== undefined) { var qq = String(e.question || '').trim(); if (qq) diff.question = qq; }
+      if (Array.isArray(e.options) && e.options.length === 4) {
+        var oo = e.options.map(function (o) { return String(o == null ? '' : o).trim(); });
+        if (oo.every(function (o) { return !!o; })) diff.options = oo;
+      }
+      if (e.answerIndex !== undefined) diff.answerIndex = clampInt(e.answerIndex, 0, 3, 0);
+      if (e.explanation !== undefined) diff.explanation = String(e.explanation == null ? '' : e.explanation).trim();
+      if (Object.keys(diff).length) out.editedQuestions[String(id)] = diff;
+    });
+    var dis = [];
+    (Array.isArray(raw.disabledQuestionIds) ? raw.disabledQuestionIds : []).forEach(function (id) {
+      id = String(id || '').trim();
+      if (id && dis.indexOf(id) < 0) dis.push(id);
+    });
+    out.disabledQuestionIds = dis;
+    return out;
   }
   function normRosterItem(r) {
     if (!r) return null;
@@ -192,7 +321,7 @@
         settings: state.settings,
         roster: state.roster.map(function (r) { return { name: r.name, line: r.line }; }),
         results: state.results,
-        studyDays: state.studyDays
+        qbank: state.qbank
       }));
     } catch (e) {}
   }
@@ -207,14 +336,34 @@
     state.settings.session = String(state.settings.session || '').trim() || d.session;
     state.settings.api = String(state.settings.api || '').trim();
     state.settings.preventRetake = state.settings.preventRetake !== false;
+    state.settings.studyDays = normDayList(state.settings.studyDays);
     state.roster = (Array.isArray(raw.roster) ? raw.roster.map(normRosterItem).filter(Boolean) : []);
     state.results = Array.isArray(raw.results) ? raw.results : [];
-    state.studyDays = normDays(raw.studyDays || state.settings.days);
+    state.qbank = normQbank(raw.qbank);
   }
   function applySettingsToQuizCfg() {
     var s = state.settings;
     state.quizCfg = { days: s.days.slice(), count: s.count, seats: s.seats, session: s.session, preventRetake: s.preventRetake };
     state.urlQuizOverride = false;
+    state.urlOverrides = { days: false, count: false, seats: false, session: false };
+  }
+
+  // ------------------------------------------------------------------ admin PIN lock
+  function adminToken() { return 'ok:' + ADMIN_PIN_HASH.slice(0, 24); }
+  function readAdminSession() {
+    try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === adminToken(); } catch (e) { return false; }
+  }
+  function writeAdminSession(on) {
+    state.adminUnlocked = !!on;
+    try {
+      if (on) sessionStorage.setItem(ADMIN_SESSION_KEY, adminToken());
+      else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch (e) {}
+  }
+  function verifyAdminPin(pin) {
+    var v = String(pin == null ? '' : pin).replace(/\D/g, '');
+    if (v.length !== 4) return false;
+    return sha256Hex(ADMIN_PIN_SALT + v) === ADMIN_PIN_HASH;
   }
   function resetQuizState() {
     state.quiz = {
@@ -232,12 +381,12 @@
     if (mode && ['study', 'quiz', 'admin'].indexOf(mode) >= 0) state.tab = mode;
     if (p.get('days')) {
       var d = normDays(p.get('days'));
-      if (state.tab === 'study') { state.studyDays = d; saveStore(); }
-      else { state.quizCfg.days = d; state.urlQuizOverride = true; }
+      if (state.tab === 'study') { state.urlStudyDays = d; state.studyDays = d.slice(); }
+      else { state.quizCfg.days = d; state.urlOverrides.days = true; state.urlQuizOverride = true; }
     }
-    if (p.get('count')) { state.quizCfg.count = clampInt(p.get('count'), 1, 50, state.quizCfg.count); state.urlQuizOverride = true; }
-    if (p.get('seats')) { state.quizCfg.seats = clampInt(p.get('seats'), 1, 500, state.quizCfg.seats); state.urlQuizOverride = true; }
-    if (p.get('session')) { state.quizCfg.session = p.get('session').trim().slice(0, 40) || state.quizCfg.session; state.urlQuizOverride = true; }
+    if (p.get('count')) { state.quizCfg.count = clampInt(p.get('count'), 1, 50, state.quizCfg.count); state.urlOverrides.count = true; state.urlQuizOverride = true; }
+    if (p.get('seats')) { state.quizCfg.seats = clampInt(p.get('seats'), 1, 500, state.quizCfg.seats); state.urlOverrides.seats = true; state.urlQuizOverride = true; }
+    if (p.get('session')) { state.quizCfg.session = p.get('session').trim().slice(0, 40) || state.quizCfg.session; state.urlOverrides.session = true; state.urlQuizOverride = true; }
     if (p.get('focus')) { state.studyOpenDay = clampInt(p.get('focus'), 1, 10, null); state.focusDay = state.studyOpenDay; }
   }
 
@@ -248,6 +397,22 @@
     var u = baseUrl() + '?mode=quiz&days=' + normDays(cfg.days).join(',') + '&count=' + cfg.count + '&seats=' + cfg.seats + '&session=' + encodeURIComponent(cfg.session);
     if (state.settings.api) u += '&api=' + encodeURIComponent(state.settings.api);
     return u;
+  }
+  function getPublicStudyDays() {
+    if (state.settings.api && state.remoteStudyDays !== null) return normDayList(state.remoteStudyDays);
+    return normDayList(state.settings.studyDays);
+  }
+  function studyAllowedDays() {
+    if (state.studyAdminAll && state.adminUnlocked) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    if (state.urlStudyDays) return normDayList(state.urlStudyDays);
+    return getPublicStudyDays();
+  }
+  function ensureStudySelection() {
+    var allowed = studyAllowedDays();
+    var sel = normDayList(state.studyDays).filter(function (d) { return allowed.indexOf(d) >= 0; });
+    if (!sel.length) sel = allowed.slice();
+    state.studyDays = sel;
+    return allowed;
   }
   function studyCfgFromDays(days) {
     var pool = getPool(days);
@@ -292,14 +457,15 @@
   function buildNoticeText() {
     syncSettingsFromInputs();
     var days = state.settings.days;
+    var sdays = normDayList(state.settings.studyDays).length ? normDayList(state.settings.studyDays) : days;
     var qcfg = { days: days, count: Math.max(1, Math.min(state.settings.count, getPool(days).length || 1)), seats: state.settings.seats, session: state.settings.session };
     var lines = [];
     lines.push('📚 [TEAM 4 도금 기초 교육 안내]');
     lines.push('');
     lines.push('안녕하세요. 이번 주 도금 기초 교육 자료와 온라인 테스트를 아래 링크로 공유드립니다.');
     lines.push('');
-    lines.push('■ 이번 주 학습 범위: ' + rangeLabel(days) + ' (' + weekDaysTitle(days) + ')');
-    lines.push('📖 학습 자료: ' + studyLink(days));
+    lines.push('■ 이번 주 학습 범위: ' + rangeLabel(sdays) + ' (' + weekDaysTitle(sdays) + ')');
+    lines.push('📖 학습 자료: ' + studyLink(sdays));
     lines.push('📝 온라인 테스트: ' + quizLinkFrom(qcfg) + ' (' + qcfg.count + '문항 · 정원 ' + qcfg.seats + '명)');
     lines.push('');
     lines.push('• 카톡 안에서 링크를 누르면 바로 열립니다.');
@@ -414,9 +580,40 @@
     }
     return a;
   }
+  function baseQById(id) {
+    for (var i = 0; i < ALL_Q.length; i++) if (ALL_Q[i].id === id) return ALL_Q[i];
+    return null;
+  }
+  // 기본 50문항 + 직접 추가/수정(diff)/비활성 설정을 합친 실제 출제 문제은행
+  function effectiveQuestions() {
+    var qb = state.qbank || defaultQbank();
+    var out = [];
+    ALL_Q.forEach(function (q) {
+      var diff = qb.editedQuestions && qb.editedQuestions[q.id];
+      var m = {
+        id: q.id, day: q.day, question: q.question, options: q.options.slice(), answerIndex: q.answerIndex, explanation: q.explanation,
+        custom: false, edited: !!diff, active: qb.disabledQuestionIds.indexOf(q.id) < 0
+      };
+      if (diff) {
+        if (diff.day !== undefined) m.day = diff.day;
+        if (diff.question !== undefined) m.question = diff.question;
+        if (diff.options !== undefined) m.options = diff.options.slice();
+        if (diff.answerIndex !== undefined) m.answerIndex = diff.answerIndex;
+        if (diff.explanation !== undefined) m.explanation = diff.explanation;
+      }
+      out.push(m);
+    });
+    (qb.customQuestions || []).forEach(function (q) {
+      out.push({
+        id: q.id, day: q.day, question: q.question, options: q.options.slice(), answerIndex: q.answerIndex, explanation: q.explanation,
+        custom: true, edited: false, active: qb.disabledQuestionIds.indexOf(q.id) < 0
+      });
+    });
+    return out;
+  }
   function getPool(days) {
     var ds = normDays(days);
-    return ALL_Q.filter(function (q) { return ds.indexOf(q.day) >= 0; });
+    return effectiveQuestions().filter(function (q) { return q.active && ds.indexOf(q.day) >= 0; });
   }
   // 좌석(응시 인원)별 문제 세트: 풀을 세션 시드로 섞어, 사용 횟수가 가장 적은 문제부터 고르되
   // 한 좌석 안에서는 문제가 겹치지 않게 배정합니다. (문제 풀이 고르게 분산·중복 최소화)
@@ -488,7 +685,16 @@
 
   // ------------------------------------------------------------------ header / tabs / render all
   function renderTabs() {
-    $$('#tabs .tab').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === state.tab); });
+    var showAdmin = !!state.adminUnlocked;
+    $$('#tabs .tab').forEach(function (b) {
+      var isAdmin = b.dataset.tab === 'admin';
+      if (isAdmin) b.classList.toggle('hidden', !showAdmin);
+      b.classList.toggle('active', b.dataset.tab === state.tab);
+    });
+    var tabsEl = $('#tabs');
+    if (tabsEl) tabsEl.classList.toggle('two-col', !showAdmin);
+    var link = $('#quietAdminLink');
+    if (link) link.classList.toggle('hidden', showAdmin || state.tab === 'admin');
     ['study', 'quiz', 'admin'].forEach(function (t) {
       var el = $('#view-' + t);
       if (el) el.classList.toggle('hidden', state.tab !== t);
@@ -521,7 +727,15 @@
     renderTabs();
     if (tab === 'study') renderStudy();
     if (tab === 'quiz') renderQuiz();
-    if (tab === 'admin') renderAdmin();
+    if (tab === 'admin') {
+      renderAdmin();
+      if (!state.adminUnlocked) {
+        setTimeout(function () {
+          var pi = $('#pinInput');
+          if (pi && !$('#view-admin').classList.contains('hidden')) { try { pi.focus(); } catch (e) {} }
+        }, 30);
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function renderAll() {
@@ -534,20 +748,42 @@
 
   // ================================================================== STUDY
   function renderStudy() {
-    var days = normDays(state.studyDays);
+    var allowed = ensureStudySelection();
+    var days = state.studyDays.slice();
+    var adminAll = !!(state.studyAdminAll && state.adminUnlocked);
+    var banner = $('#studyAdminBanner');
+    if (banner) banner.classList.toggle('hidden', !adminAll);
+
+    if (!allowed.length) {
+      // 아직 공개된 회차가 없을 때
+      $('#studyEmpty').classList.remove('hidden');
+      $('#studySelectorCard').classList.add('hidden');
+      $('#studyMetaChips').innerHTML = '';
+      $('#studyList').innerHTML = '';
+      $('#studyRangeLabel').textContent = '';
+      return;
+    }
+    $('#studyEmpty').classList.add('hidden');
+    $('#studySelectorCard').classList.remove('hidden');
+
     if (!state.studyOpenDay || days.indexOf(state.studyOpenDay) < 0) state.studyOpenDay = days[0];
 
-    $('#studyMetaChips').innerHTML = '<span class="chip chip-badge">📘 총 ' + LESSONS.length + '회차</span>' +
-      '<span class="chip chip-badge">❓ 문제 ' + ALL_Q.length + '개</span>' +
+    var activeCount = effectiveQuestions().filter(function (q) { return q.active; }).length;
+    $('#studyMetaChips').innerHTML = '<span class="chip chip-badge">📘 공개 ' + allowed.length + '회차</span>' +
+      '<span class="chip chip-badge">❓ 문제 ' + activeCount + '개</span>' +
       '<span class="chip chip-badge">🧪 도금 이론만</span>';
 
-    $$('#weekPresetChips .chip').forEach(function (c) {
-      var w = c.dataset.week;
-      var set = w === '1' ? [1, 2, 3, 4, 5] : w === '2' ? [6, 7, 8, 9, 10] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      c.classList.toggle('active', sameArr(set, days));
-    });
+    // 주차 프리셋: 허용된(공개된) 회차만 표시하고, 버튼 범위도 공개 회차로 한정
+    var w1 = allowed.filter(function (d) { return d <= 5; });
+    var w2 = allowed.filter(function (d) { return d >= 6; });
+    var presetHtml = '';
+    if (w1.length) presetHtml += '<button type="button" class="chip' + (sameArr(w1, days) ? ' active' : '') + '" data-week="1">1주차 · ' + rangeLabel(w1) + '</button>';
+    if (w2.length) presetHtml += '<button type="button" class="chip' + (sameArr(w2, days) ? ' active' : '') + '" data-week="2">2주차 · ' + rangeLabel(w2) + '</button>';
+    if (allowed.length > 1) presetHtml += '<button type="button" class="chip' + (sameArr(allowed, days) ? ' active' : '') + '" data-week="all">전체 · ' + rangeLabel(allowed) + '</button>';
+    $('#weekPresetChips').innerHTML = presetHtml;
 
-    $('#studyDayChips').innerHTML = LESSONS.map(function (l) {
+    // 회차 칩: 공개(허용)된 회차만 표시
+    $('#studyDayChips').innerHTML = LESSONS.filter(function (l) { return allowed.indexOf(l.day) >= 0; }).map(function (l) {
       var on = days.indexOf(l.day) >= 0;
       var md = fmtMonthDay(l.date).split(' ')[0];
       return '<button type="button" class="day-chip' + (on ? ' active' : '') + '" data-day="' + l.day + '" aria-pressed="' + on + '">' +
@@ -582,9 +818,11 @@
       return html;
     }).join('');
 
-    $('#studyLinkHint').textContent = isHttp()
+    var hint = isHttp()
       ? '주간 학습 링크를 카톡에 붙여넣으면 이 범위의 자료가 바로 열립니다.'
       : '⚠️ 지금은 로컬 파일로 열려 있어 링크가 카톡에서 열리지 않습니다. GitHub Pages 주소로 열면 링크가 그대로 작동합니다.';
+    if (adminAll) hint += ' (관리자 전체 보기 중 — 팀원에게는 공개 범위만 보입니다)';else if (state.urlStudyDays) hint += ' (링크로 받은 범위만 표시 중)';else hint += ' (관리자가 공개한 회차만 표시됩니다)'; 
+    $('#studyLinkHint').textContent = hint;
   }
 
   function onStudyListClick(e) {
@@ -604,17 +842,23 @@
   function onStudyDayChipClick(e) {
     var btn = e.target.closest('.day-chip'); if (!btn) return;
     var day = parseInt(btn.dataset.day, 10);
+    var allowed = studyAllowedDays();
+    if (allowed.indexOf(day) < 0) return;
     var days = state.studyDays.slice();
     var i = days.indexOf(day);
     if (i >= 0) { if (days.length === 1) { showToast('최소 1개 회차는 선택해야 합니다'); return; } days.splice(i, 1); }
     else days.push(day);
-    state.studyDays = normDays(days); saveStore(); renderStudy();
+    state.studyDays = normDayList(days); renderStudy();
   }
   function onWeekPresetClick(e) {
     var btn = e.target.closest('.chip[data-week]'); if (!btn) return;
+    var allowed = studyAllowedDays();
     var w = btn.dataset.week;
-    state.studyDays = w === '1' ? [1, 2, 3, 4, 5] : w === '2' ? [6, 7, 8, 9, 10] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    saveStore(); renderStudy();
+    var group = w === '1' ? allowed.filter(function (d) { return d <= 5; })
+      : w === '2' ? allowed.filter(function (d) { return d >= 6; }) : allowed.slice();
+    if (!group.length) return;
+    state.studyDays = normDayList(group);
+    renderStudy();
   }
 
   // ================================================================== QUIZ
@@ -795,6 +1039,19 @@
 
     $('#quizResult').innerHTML = html;
   }
+  function cancelQuizRun() {
+    var q = state.quiz;
+    if (!q || !q.started) return;
+    var answered = (q.answers || []).filter(function (a) { return a != null; }).length;
+    if (answered > 0) {
+      if (!window.confirm('진행 중인 시험을 취소하고 이름 선택 화면으로 돌아갈까요?')) return;
+    }
+    resetQuizState();
+    state.quiz.linePick = '전체';
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('시험 응시를 취소했습니다');
+  }
   function submitQuiz() {
     var q = state.quiz;
     var n = q.questions.length;
@@ -853,11 +1110,333 @@
 
   // ================================================================== ADMIN
   function renderAdmin() {
+    var locked = !state.adminUnlocked;
+    var lockEl = $('#adminLock');
+    var contentEl = $('#adminContent');
+    if (lockEl) lockEl.classList.toggle('hidden', !locked);
+    if (contentEl) contentEl.classList.toggle('hidden', locked);
+    if (locked) {
+      var modalEl = $('#qbModal');
+      if (modalEl) modalEl.classList.add('hidden');
+      return;
+    }
+    renderStudyPublish();
     renderAdminSettingsValues();
+    renderQbank();
     renderRoster();
     renderApiCard();
     renderResults();
   }
+
+  // ---------- admin PIN lock ----------
+  function tryUnlockAdminPin() {
+    var input = $('#pinInput');
+    var raw = String(input.value || '').replace(/\D/g, '').slice(0, 4);
+    input.value = raw;
+    var err = $('#pinError');
+    if (raw.length !== 4) { err.textContent = '4자리 숫자를 입력하세요.'; return; }
+    if (verifyAdminPin(raw)) {
+      writeAdminSession(true);
+      input.value = '';
+      err.textContent = '';
+      state.publishDraft = null;
+      renderTabs(); renderHeader(); renderStudy(); renderAdmin(); renderQuiz();
+      showToast('관리자 잠금을 해제했습니다');
+    } else {
+      err.textContent = 'PIN이 올바르지 않습니다. 다시 입력하세요.';
+      input.value = '';
+      var card = $('#adminLock');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+    }
+  }
+  function lockAdmin() {
+    writeAdminSession(false);
+    state.studyAdminAll = false;
+    state.publishDraft = null;
+    var err = $('#pinError'); if (err) err.textContent = '';
+    var input = $('#pinInput'); if (input) input.value = '';
+    closeQbankEditor();
+    renderTabs(); renderHeader(); renderStudy(); renderAdmin();
+    showToast('관리자를 잠갔습니다');
+  }
+
+  // ---------- study publish (팀원 공개 교육 회차) ----------
+  function buildSheetConfig() {
+    var s = state.settings;
+    var qb = state.qbank || defaultQbank();
+    return {
+      days: s.days.slice(), count: s.count, seats: s.seats, session: s.session, preventRetake: s.preventRetake,
+      studyDays: normDayList(s.studyDays),
+      customQuestions: qb.customQuestions,
+      editedQuestions: qb.editedQuestions,
+      disabledQuestionIds: qb.disabledQuestionIds
+    };
+  }
+  function pushSheetConfig(onDone) {
+    if (!state.settings.api) { if (onDone) onDone(null); return Promise.resolve(null); }
+    return postJson(state.settings.api, { action: 'saveConfig', config: buildSheetConfig() }).then(function (j) {
+      if (onDone) onDone(j);
+      return j;
+    });
+  }
+  function renderStudyPublish() {
+    if (!state.publishDraft) state.publishDraft = normDayList(state.settings.studyDays);
+    var draft = normDayList(state.publishDraft);
+    var saved = normDayList(state.settings.studyDays);
+
+    $('#studyPublishSummary').textContent = saved.length
+      ? ('현재 공개: ' + rangeLabel(saved) + ' (' + saved.length + '회차)')
+      : '현재 공개 없음';
+
+    var presets = [
+      { key: '1', label: '1주차 · 1~5회차', days: [1, 2, 3, 4, 5] },
+      { key: '2', label: '2주차 · 6~10회차', days: [6, 7, 8, 9, 10] },
+      { key: 'all', label: '전체 · 1~10회차', days: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      { key: 'none', label: '공개 안 함', days: [] }
+    ];
+    $('#publishPresets').innerHTML = presets.map(function (p) {
+      return '<button type="button" class="chip' + (sameArr(p.days, draft) ? ' active' : '') + '" data-pub="' + p.key + '">' + p.label + '</button>';
+    }).join('');
+
+    $('#publishDayChips').innerHTML = LESSONS.map(function (l) {
+      var on = draft.indexOf(l.day) >= 0;
+      return '<button type="button" class="day-chip' + (on ? ' active' : '') + '" data-pday="' + l.day + '" aria-pressed="' + on + '">' +
+        '<span>' + l.day + '회차</span><span class="dc-sub">' + fmtMonthDay(l.date).split(' ')[0] + '</span></button>';
+    }).join('');
+
+    var hint = '팀원 학습 화면에는 공개한 ' + (draft.length ? rangeLabel(draft) : '회차 없음') + '만 표시됩니다.';
+    hint += state.settings.api
+      ? ' 저장하면 Google 시트 설정 탭에도 반영되어 팀원 링크에 적용됩니다.'
+      : ' 지금은 이 기기에만 저장됩니다(시트 미연결).';
+    $('#studyPublishHint').textContent = hint;
+  }
+  function onPublishPresetClick(e) {
+    var btn = e.target.closest('[data-pub]'); if (!btn) return;
+    var k = btn.dataset.pub;
+    state.publishDraft = k === '1' ? [1, 2, 3, 4, 5] : k === '2' ? [6, 7, 8, 9, 10] : k === 'all' ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : [];
+    renderStudyPublish();
+  }
+  function onPublishDayChipClick(e) {
+    var btn = e.target.closest('[data-pday]'); if (!btn) return;
+    var day = parseInt(btn.dataset.pday, 10);
+    var draft = normDayList(state.publishDraft);
+    var i = draft.indexOf(day);
+    if (i >= 0) draft.splice(i, 1); else draft.push(day);
+    state.publishDraft = normDayList(draft);
+    renderStudyPublish();
+  }
+  function saveStudyPublish() {
+    var draft = normDayList(state.publishDraft);
+    state.settings.studyDays = draft.slice();
+    state.remoteStudyDays = state.settings.api ? draft.slice() : null;
+    saveStore();
+    renderStudyPublish();
+    renderStudy();
+    if (!state.settings.api) {
+      showToast(draft.length ? '공개 범위를 저장했습니다 (이 기기에만 저장)' : '공개 회차를 모두 해제했습니다 (이 기기에만 저장)');
+      return;
+    }
+    pushSheetConfig(function (j) {
+      if (j && j.ok === false) showToast('이 기기에 저장됨 · 시트 반영 실패');
+      else if (j && j.ok && j.opaque) showToast('공개 범위 저장 · 시트로 전송됨 (응답 확인 불가)');
+      else showToast(draft.length ? '공개 범위를 저장하고 시트에 반영했습니다 ✓' : '공개 회차를 모두 해제하고 시트에 반영했습니다 ✓');
+    });
+  }
+  function copyPublicStudyLink() {
+    var days = normDayList(state.settings.studyDays);
+    if (!days.length) { showToast('공개된 회차가 없습니다. 먼저 공개 범위를 저장하세요'); return; }
+    copyText(studyLink(days), '공개 학습 링크(' + rangeLabel(days) + ')를 복사했습니다');
+  }
+  function copyPublicQuizLink() {
+    syncSettingsFromInputs();
+    copyText(quizLinkFrom(state.quizCfg), '카톡 시험 링크를 복사했습니다');
+  }
+  function viewAllStudyAsAdmin() {
+    if (!state.adminUnlocked) return;
+    state.studyAdminAll = true;
+    state.studyDays = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    switchTab('study');
+  }
+  function exitStudyAdminAll() {
+    state.studyAdminAll = false;
+    state.urlStudyDays = null;
+    state.studyDays = getPublicStudyDays();
+    renderStudy();
+  }
+
+  // ---------- question bank management ----------
+  function qbankCounts() {
+    var eff = effectiveQuestions();
+    var active = eff.filter(function (q) { return q.active; });
+    var custom = eff.filter(function (q) { return q.custom; }).length;
+    var edited = eff.filter(function (q) { return q.edited; }).length;
+    return { total: eff.length, active: active.length, custom: custom, edited: edited, off: eff.length - active.length };
+  }
+  function effById(id) {
+    var eff = effectiveQuestions();
+    for (var i = 0; i < eff.length; i++) if (eff[i].id === id) return eff[i];
+    return null;
+  }
+  function renderQbank() {
+    var eff = effectiveQuestions();
+    var c = qbankCounts();
+    $('#qbankSummary').textContent = '출제 가능 ' + c.active + '문항 · 비활성 ' + c.off + ' · 직접 추가 ' + c.custom + ' · 수정 ' + c.edited;
+
+    var filter = state.qbankFilter;
+    if (filter !== '전체' && !LESSONS.some(function (l) { return l.day === filter; })) filter = '전체';
+    state.qbankFilter = filter;
+
+    var countsByDay = {};
+    eff.forEach(function (q) { var k = 'd' + q.day; var v = countsByDay[k] || { total: 0, active: 0 }; v.total++; if (q.active) v.active++; countsByDay[k] = v; });
+
+    $('#qbankDayFilter').innerHTML = '<button type="button" class="chip small-chip' + (filter === '전체' ? ' active' : '') + '" data-qbf="all">전체 ' + eff.length + '</button>' +
+      LESSONS.map(function (l) {
+        var v = countsByDay['d' + l.day] || { total: 0, active: 0 };
+        return '<button type="button" class="chip small-chip' + (filter === l.day ? ' active' : '') + '" data-qbf="' + l.day + '">' + l.day + '회차 ' + v.active + '/' + v.total + '</button>';
+      }).join('');
+
+    var list = filter === '전체' ? eff : eff.filter(function (q) { return q.day === filter; });
+    $('#qbankList').innerHTML = list.map(function (q) {
+      var flags = '';
+      if (q.custom) flags += '<span class="qb-flag qb-flag-custom">직접 추가</span>';
+      if (q.edited) flags += '<span class="qb-flag qb-flag-edited">수정됨</span>';
+      if (!q.active) flags += '<span class="qb-flag qb-flag-off">비활성</span>';
+      var opts = q.options.map(function (o, i) {
+        return '<span class="qb-opt' + (i === q.answerIndex ? ' correct' : '') + '">' + OPT_MARKS[i] + '. ' + esc(o) + (i === q.answerIndex ? ' ✓' : '') + '</span>';
+      }).join('');
+      return '<div class="qbank-item' + (q.active ? '' : ' off') + '" data-qid="' + esc(q.id) + '">' +
+        '<div class="qb-head">' +
+        '<span class="qb-day">' + q.day + '회차</span>' + flags +
+        '<label class="qb-toggle"><input type="checkbox" data-qb-toggle="' + esc(q.id) + '"' + (q.active ? ' checked' : '') + '> 출제 포함</label>' +
+        '<button type="button" class="qb-btn" data-qb-edit="' + esc(q.id) + '">✏️ 수정</button>' +
+        '<button type="button" class="qb-btn danger" data-qb-del="' + esc(q.id) + '">🗑 ' + (q.custom ? '삭제' : '비활성') + '</button>' +
+        '</div>' +
+        '<p class="qb-q">' + esc(q.question) + '</p>' +
+        '<div class="qb-opts">' + opts + '</div>' +
+        (q.explanation ? '<p class="qb-exp"><b>해설</b> ' + esc(q.explanation) + '</p>' : '') +
+        '</div>';
+    }).join('') || '<div class="hint-box">이 회차에 등록된 문제가 없습니다. <b>＋ 새 문제 추가</b>로 만들어 보세요.</div>';
+
+    $('#qbankHint').textContent = state.settings.api
+      ? '변경 사항은 이 기기에 즉시 저장되고 Google 시트 설정 탭에 함께 반영됩니다(추가·수정·비활성 diff만 저장).'
+      : '변경 사항은 이 기기에 저장됩니다. 시트를 연결하면 팀원 시험에도 자동 반영됩니다.';
+  }
+  function persistQbank(msg) {
+    saveStore();
+    renderQbank();
+    renderAdminSettingsValues();
+    renderStudy();
+    if (state.quiz && !state.quiz.started && !state.quiz.submitted) renderQuiz();
+    if (!state.settings.api) { showToast(msg + ' (이 기기에 저장)'); return; }
+    pushSheetConfig(function (j) {
+      if (j && j.ok === false) showToast(msg + ' · 시트 반영 실패');
+      else if (j && j.ok && j.opaque) showToast(msg + ' · 시트로 전송됨(응답 확인 불가)');
+      else showToast(msg + ' ✓ 시트 반영');
+    });
+  }
+  function onQbankFilterClick(e) {
+    var btn = e.target.closest('[data-qbf]'); if (!btn) return;
+    var v = btn.dataset.qbf;
+    state.qbankFilter = v === 'all' ? '전체' : parseInt(v, 10);
+    renderQbank();
+  }
+  function onQbankToggle(id, on) {
+    var qb = state.qbank;
+    var idx = qb.disabledQuestionIds.indexOf(id);
+    if (on) { if (idx >= 0) qb.disabledQuestionIds.splice(idx, 1); }
+    else if (idx < 0) qb.disabledQuestionIds.push(id);
+    persistQbank(on ? '문제를 출제에 포함했습니다' : '문제를 출제에서 제외했습니다');
+  }
+  function onQbankDelete(id) {
+    var q = effById(id);
+    if (!q) return;
+    if (q.custom) {
+      if (!window.confirm('직접 추가한 문제를 삭제할까요?')) return;
+      state.qbank.customQuestions = state.qbank.customQuestions.filter(function (x) { return x.id !== id; });
+      state.qbank.disabledQuestionIds = state.qbank.disabledQuestionIds.filter(function (x) { return x !== id; });
+      persistQbank('문제를 삭제했습니다');
+    } else {
+      if (state.qbank.disabledQuestionIds.indexOf(id) >= 0) { showToast('이미 비활성 상태입니다'); return; }
+      if (!window.confirm('기본 문제는 삭제할 수 없어 출제에서 제외(비활성)합니다. 계속할까요?')) return;
+      state.qbank.disabledQuestionIds.push(id);
+      persistQbank('기본 문제를 비활성으로 전환했습니다');
+    }
+  }
+  function openQbankEditor(id) {
+    var modal = $('#qbModal');
+    var editing = id ? effById(id) : null;
+    state.qbankEditing = id ? id : '__new__';
+    $('#qbModalTitle').textContent = editing ? '문제 수정 · ' + editing.day + '회차' : '새 문제 추가';
+    var daySel = $('#qbDay');
+    if (!daySel.options.length) {
+      LESSONS.forEach(function (l) {
+        var o = document.createElement('option'); o.value = String(l.day); o.textContent = l.day + '회차'; daySel.appendChild(o);
+      });
+    }
+    daySel.value = String(editing ? editing.day : (state.qbankFilter === '전체' ? 1 : state.qbankFilter));
+    $('#qbQuestion').value = editing ? editing.question : '';
+    for (var i = 0; i < 4; i++) $('#qbOpt' + i).value = editing ? editing.options[i] : '';
+    $('#qbAnswer').value = String(editing ? editing.answerIndex : 0);
+    $('#qbExplanation').value = editing ? editing.explanation : '';
+    $('#qbError').textContent = '';
+    modal.classList.remove('hidden');
+    setTimeout(function () { try { $('#qbQuestion').focus(); } catch (e) {} }, 30);
+  }
+  function closeQbankEditor() {
+    state.qbankEditing = null;
+    var modal = $('#qbModal');
+    if (modal) modal.classList.add('hidden');
+  }
+  function saveQbankEditor() {
+    var day = clampInt($('#qbDay').value, 1, 10, 1);
+    var question = String($('#qbQuestion').value || '').trim();
+    var opts = [0, 1, 2, 3].map(function (i) { return String($('#qbOpt' + i).value || '').trim(); });
+    var answerIndex = clampInt($('#qbAnswer').value, 0, 3, 0);
+    var explanation = String($('#qbExplanation').value || '').trim();
+    if (!question) { $('#qbError').textContent = '질문을 입력하세요.'; return; }
+    if (opts.some(function (o) { return !o; })) { $('#qbError').textContent = '보기 A~D 4개를 모두 입력하세요.'; return; }
+    var id = state.qbankEditing;
+    if (!id) return;
+    if (id === '__new__') {
+      var nid = 'cq' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      state.qbank.customQuestions.push({ id: nid, day: day, question: question, options: opts, answerIndex: answerIndex, explanation: explanation });
+      closeQbankEditor();
+      persistQbank('새 문제를 추가했습니다');
+      return;
+    }
+    var custom = null;
+    for (var i = 0; i < state.qbank.customQuestions.length; i++) if (state.qbank.customQuestions[i].id === id) custom = state.qbank.customQuestions[i];
+    if (custom) {
+      custom.day = day; custom.question = question; custom.options = opts; custom.answerIndex = answerIndex; custom.explanation = explanation;
+      closeQbankEditor();
+      persistQbank('문제를 수정했습니다');
+      return;
+    }
+    var base = baseQById(id);
+    if (!base) { closeQbankEditor(); return; }
+    var diff = {};
+    if (day !== base.day) diff.day = day;
+    if (question !== base.question) diff.question = question;
+    if (!sameArr(opts, base.options)) diff.options = opts;
+    if (answerIndex !== base.answerIndex) diff.answerIndex = answerIndex;
+    if (explanation !== base.explanation) diff.explanation = explanation;
+    if (Object.keys(diff).length) state.qbank.editedQuestions[id] = diff;
+    else delete state.qbank.editedQuestions[id];
+    closeQbankEditor();
+    persistQbank(Object.keys(diff).length ? '문제 수정을 저장했습니다' : '기본 문제와 같아 수정을 해제했습니다');
+  }
+  function restoreDefaultQbank() {
+    var c = qbankCounts();
+    if (!c.custom && !c.edited && !c.off) { showToast('이미 기본 문제은행 그대로입니다'); return; }
+    if (!window.confirm('직접 추가한 문제와 수정·비활성 설정을 모두 지우고 기본 50문항으로 되돌릴까요?')) return;
+    state.qbank = defaultQbank();
+    state.qbankFilter = '전체';
+    persistQbank('기본 문제은행으로 복원했습니다');
+  }
+
   function renderAdminSettingsValues() {
     var s = state.settings;
     $('#adminDayChips').innerHTML = LESSONS.map(function (l) {
@@ -1515,11 +2094,40 @@
     $('#tabs').addEventListener('click', function (e) {
       var b = e.target.closest('.tab'); if (b) switchTab(b.dataset.tab);
     });
+    var qAdmin = $('#quietAdminLink');
+    if (qAdmin) qAdmin.addEventListener('click', function () { switchTab('admin'); });
+
+    // admin PIN lock
+    $('#btnAdminLock').addEventListener('click', lockAdmin);
+    $('#btnPinBack').addEventListener('click', function () { switchTab('study'); });
+    $('#pinKeypad').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pin]'); if (!b) return;
+      var k = b.dataset.pin;
+      var input = $('#pinInput');
+      if (k === 'del') { input.value = String(input.value || '').slice(0, -1); $('#pinError').textContent = ''; return; }
+      if (k === 'ok') { tryUnlockAdminPin(); return; }
+      if (/^\d$/.test(k)) {
+        var v = String(input.value || '').replace(/\D/g, '');
+        if (v.length >= 4) return;
+        input.value = (v + k).slice(0, 4);
+        $('#pinError').textContent = '';
+        if (input.value.length === 4) tryUnlockAdminPin();
+      }
+    });
+    $('#pinInput').addEventListener('input', function (e) {
+      var v = String(e.target.value || '').replace(/\D/g, '').slice(0, 4);
+      if (v !== e.target.value) e.target.value = v;
+      if (v.length === 4) tryUnlockAdminPin();
+    });
+    $('#pinInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); tryUnlockAdminPin(); }
+    });
 
     // study
     $('#weekPresetChips').addEventListener('click', onWeekPresetClick);
     $('#studyDayChips').addEventListener('click', onStudyDayChipClick);
     $('#studyList').addEventListener('click', onStudyListClick);
+    $('#btnStudyAdminExit').addEventListener('click', exitStudyAdminAll);
     $('#btnCopyWeeklySummary').addEventListener('click', function () { copyText(buildWeeklySummaryText(), weekLabel(normDays(state.studyDays)) + ' 카톡 요약을 복사했습니다'); });
     $('#btnCopyWeeklyLink').addEventListener('click', function () { copyText(studyLink(state.studyDays), '주간 학습 링크를 복사했습니다'); });
 
@@ -1595,6 +2203,7 @@
       if (q.idx < q.questions.length - 1) { q.idx++; renderQuizRun(); }
     });
     $('#btnQuizSubmit').addEventListener('click', submitQuiz);
+    $('#btnQuizCancel').addEventListener('click', cancelQuizRun);
 
     // quiz result
     $('#quizResult').addEventListener('click', function (e) {
@@ -1606,7 +2215,10 @@
         renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (action === 'go-study') {
         var days = state.quizCfg.days.slice();
-        state.studyDays = days; state.studyOpenDay = days[0]; saveStore();
+        state.studyAdminAll = false;
+        state.urlStudyDays = null;
+        state.studyDays = normDayList(days);
+        state.studyOpenDay = null;
         switchTab('study');
       } else if (action === 'resend') {
         if (state.quiz.result) sendResultRemote(state.quiz.result.rec);
@@ -1621,8 +2233,9 @@
     $('#setPreventRetake').addEventListener('change', function () { syncSettingsFromInputs(); });
     $('#btnSaveSettings').addEventListener('click', function () {
       syncSettingsFromInputs();
+      renderStudyPublish();
       showToast('출제 설정을 저장했습니다');
-      if (state.settings.api) postJson(state.settings.api, { action: 'saveConfig', config: state.quizCfg });
+      if (state.settings.api) pushSheetConfig();
     });
     $('#btnSeatsFromRoster').addEventListener('click', function () {
       if (!state.roster.length) { showToast('먼저 명단을 등록하세요'); return; }
@@ -1639,6 +2252,33 @@
     $('#btnCopyNotice').addEventListener('click', function () {
       copyText(buildNoticeText(), '카톡 공지문(학습+시험)을 복사했습니다');
     });
+
+    // study publish (팀원 공개 교육 회차)
+    $('#publishPresets').addEventListener('click', onPublishPresetClick);
+    $('#publishDayChips').addEventListener('click', onPublishDayChipClick);
+    $('#btnSaveStudyPublish').addEventListener('click', saveStudyPublish);
+    $('#btnCopyPublicStudyLink').addEventListener('click', copyPublicStudyLink);
+    $('#btnCopyPublicQuizLink').addEventListener('click', copyPublicQuizLink);
+    $('#btnViewAllStudy').addEventListener('click', viewAllStudyAsAdmin);
+
+    // question bank management
+    $('#qbankDayFilter').addEventListener('click', onQbankFilterClick);
+    $('#qbankList').addEventListener('change', function (e) {
+      var cb = e.target.closest('[data-qb-toggle]');
+      if (cb) onQbankToggle(cb.dataset.qbToggle, !!cb.checked);
+    });
+    $('#qbankList').addEventListener('click', function (e) {
+      var ed = e.target.closest('[data-qb-edit]');
+      if (ed) { openQbankEditor(ed.dataset.qbEdit); return; }
+      var del = e.target.closest('[data-qb-del]');
+      if (del) { onQbankDelete(del.dataset.qbDel); return; }
+    });
+    $('#btnQbankAdd').addEventListener('click', function () { openQbankEditor(null); });
+    $('#btnQbankRestore').addEventListener('click', restoreDefaultQbank);
+    $('#btnQbSave').addEventListener('click', saveQbankEditor);
+    $('#btnQbCancel').addEventListener('click', closeQbankEditor);
+    $('#btnQbClose').addEventListener('click', closeQbankEditor);
+    $('#qbModal').addEventListener('click', function (e) { if (e.target === this) closeQbankEditor(); });
 
     // roster
     $('#btnRosterPaste').addEventListener('click', applyRosterPaste);
@@ -1704,21 +2344,59 @@
 
   // ================================================================== init
   function fetchSharedConfig() {
-    if (!state.settings.api) return;
-    jsonpGet(state.settings.api, { action: 'config' }, 8000).then(function (j) {
+    if (!state.settings.api) return Promise.resolve();
+    return jsonpGet(state.settings.api, { action: 'config' }, 8000).then(function (j) {
       if (!j || !j.ok || !j.config) return;
       var c = j.config;
-      if (state.quiz.started || state.quiz.submitted) return;
-      if (c.days) state.quizCfg.days = normDays(c.days);
-      if (c.count) state.quizCfg.count = clampInt(c.count, 1, 50, state.quizCfg.count);
-      if (c.seats) state.quizCfg.seats = clampInt(c.seats, 1, 500, state.quizCfg.seats);
-      if (c.session) state.quizCfg.session = String(c.session).slice(0, 40);
+      // 1) 팀원 공개 교육 회차 (studyDays) — 시트가 기준
+      var hasStudy = c.studyDays !== undefined && c.studyDays !== null && c.studyDays !== '';
+      if (hasStudy) {
+        state.remoteStudyDays = normDayList(c.studyDays);
+        if (!sameArr(normDayList(state.settings.studyDays), state.remoteStudyDays)) {
+          state.settings.studyDays = state.remoteStudyDays.slice();
+          state.publishDraft = null;
+          saveStore();
+        }
+      }
+      // 2) 시험 출제 설정 — URL에 명시된 항목은 URL 우선, 나머지는 시트 최신값
+      if (!state.quiz.started && !state.quiz.submitted) {
+        if (c.days && !state.urlOverrides.days) state.quizCfg.days = normDays(c.days);
+        if (c.count && !state.urlOverrides.count) state.quizCfg.count = clampInt(c.count, 1, 50, state.quizCfg.count);
+        if (c.seats && !state.urlOverrides.seats) state.quizCfg.seats = clampInt(c.seats, 1, 500, state.quizCfg.seats);
+        if (c.session && !state.urlOverrides.session) state.quizCfg.session = String(c.session).slice(0, 40);
+      }
+      // 2b) 관리자 기본 설정도 시트 최신값과 맞춥니다 (새 기기에서 저장한 값이 시트를 덮어쓰지 않도록)
+      var s = state.settings;
+      var sChanged = false;
+      if (c.days) { var sd = normDays(c.days); if (!sameArr(s.days, sd)) { s.days = sd; sChanged = true; } }
+      if (c.count) { var sc = clampInt(c.count, 1, 50, s.count); if (s.count !== sc) { s.count = sc; sChanged = true; } }
+      if (c.seats) { var sseat = clampInt(c.seats, 1, 500, s.seats); if (s.seats !== sseat) { s.seats = sseat; sChanged = true; } }
+      if (c.session) { var ssess = String(c.session).slice(0, 40); if (s.session !== ssess) { s.session = ssess; sChanged = true; } }
+      if (c.preventRetake !== undefined && c.preventRetake !== null && c.preventRetake !== '') {
+        var spr = (c.preventRetake === true || c.preventRetake === 'true');
+        if (s.preventRetake !== spr) { s.preventRetake = spr; sChanged = true; }
+      }
+      if (sChanged) saveStore();
+      // 3) 문제은행 커스텀(diff) — 시트가 기준
+      var hasQbank = c.customQuestions !== undefined || c.editedQuestions !== undefined || c.disabledQuestionIds !== undefined;
+      if (hasQbank) {
+        var remoteQb = normQbank({ customQuestions: c.customQuestions, editedQuestions: c.editedQuestions, disabledQuestionIds: c.disabledQuestionIds });
+        if (JSON.stringify(remoteQb) !== JSON.stringify(state.qbank)) {
+          state.qbank = remoteQb;
+          saveStore();
+        }
+      }
+      // 화면 갱신
+      ensureStudySelection();
+      renderStudy();
       if (state.tab === 'quiz') renderQuiz();
+      if (state.tab === 'admin' && state.adminUnlocked) { renderStudyPublish(); renderAdminSettingsValues(); renderQbank(); }
     }).catch(function () {});
   }
 
   function init() {
     loadStore();
+    state.adminUnlocked = readAdminSession();
     applySettingsToQuizCfg();
     resetQuizState();
     parseURLParams();
@@ -1733,11 +2411,14 @@
         if (el) el.scrollIntoView({ block: 'start' });
       }, 150);
     }
+    if (state.tab === 'admin' && !state.adminUnlocked) {
+      setTimeout(function () { try { $('#pinInput').focus(); } catch (e) {} }, 80);
+    }
     if (state.settings.api) {
       pingRemote(true).then(function (ok) {
-        if (ok && state.tab === 'admin') fetchRemoteResults(true);
+        if (ok && state.tab === 'admin' && state.adminUnlocked) fetchRemoteResults(true);
       });
-      if (!state.urlQuizOverride && state.tab === 'quiz') fetchSharedConfig();
+      fetchSharedConfig();
     }
   }
 
@@ -1745,5 +2426,10 @@
   else init();
 
   // expose for tests/debug
-  window.__cotecEdu = { state: state, buildSeatSets: buildSeatSets, resolveSlot: resolveSlot, presentQuestions: presentQuestions, getPool: getPool, parseRosterPaste: parseRosterPaste, makeSampleResults: makeSampleResults, renderAll: renderAll };
+  window.__cotecEdu = {
+    state: state, buildSeatSets: buildSeatSets, resolveSlot: resolveSlot, presentQuestions: presentQuestions, getPool: getPool,
+    parseRosterPaste: parseRosterPaste, makeSampleResults: makeSampleResults, renderAll: renderAll,
+    sha256Hex: sha256Hex, verifyAdminPin: verifyAdminPin, effectiveQuestions: effectiveQuestions, normDayList: normDayList,
+    getPublicStudyDays: getPublicStudyDays, fetchSharedConfig: fetchSharedConfig, cancelQuizRun: cancelQuizRun
+  };
 })();

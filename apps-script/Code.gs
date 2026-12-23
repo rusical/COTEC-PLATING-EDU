@@ -4,7 +4,7 @@
  * 사용 시트 탭(자동 생성)
  *  - 응시결과 : timestamp, month, name, line, days, count, correct, score, set, session, id
  *  - 응시자명단 : name, line, updatedAt
- *  - 설정 : key, value (days, count, seats, session, updatedAt)
+ *  - 설정 : key, value (days, count, seats, session, preventRetake, studyDays, customQuestions, editedQuestions, disabledQuestionIds, updatedAt)
  *
  * 지원 API
  *  GET  ?action=ping[&callback=fn]                 연결 확인
@@ -130,14 +130,17 @@ function doGet(e) {
   try {
     ensureAll_();
     if (action === 'ping') {
-      out = { ok: true, app: 'COTEC_PLATING_EDU', version: '1.0', rows: getResults_().length, roster: getRoster_().length, time: new Date().toISOString() };
+      out = { ok: true, app: 'COTEC_PLATING_EDU', version: '1.1', rows: getResults_().length, roster: getRoster_().length, time: new Date().toISOString() };
     } else if (action === 'list') {
       out = { ok: true, results: getResults_() };
     } else if (action === 'roster') {
       out = { ok: true, roster: getRoster_() };
     } else if (action === 'config') {
       var c = getConfig_();
-      if (c.days) { try { c.days = JSON.parse(c.days); } catch (err) {} }
+      // 배열/객체로 저장된 설정값은 JSON으로 되돌려 응답합니다.
+      ['days', 'studyDays', 'customQuestions', 'editedQuestions', 'disabledQuestionIds'].forEach(function (k) {
+        if (c[k] != null && c[k] !== '') { try { c[k] = JSON.parse(c[k]); } catch (err) {} }
+      });
       ['count', 'seats'].forEach(function (k) { if (c[k] != null && c[k] !== '') c[k] = Number(c[k]) || undefined; });
       out = { ok: true, config: c };
     } else {
@@ -200,7 +203,7 @@ function doPost(e) {
       var csh = ensureSheet_(SHEET_CONFIG, ['key', 'value']);
       var clast = csh.getLastRow();
       if (clast >= 2) csh.getRange(2, 1, clast - 1, 2).clearContent();
-      var keys = ['days', 'count', 'seats', 'session', 'preventRetake', 'updatedAt'];
+      var keys = ['days', 'count', 'seats', 'session', 'preventRetake', 'studyDays', 'customQuestions', 'editedQuestions', 'disabledQuestionIds', 'updatedAt'];
       var crows = [];
       keys.forEach(function (k) {
         if (k === 'updatedAt') { crows.push([k, new Date().toISOString()]); return; }

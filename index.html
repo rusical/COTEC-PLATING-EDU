@@ -18,34 +18,43 @@
           <p id="headerSub">학습 자료 · 온라인 시험 · 결과 관리</p>
         </div>
       </div>
-      <span id="connBadge" class="badge badge-local" title="저장 방식">로컬 모드</span>
+      <div class="topbar-right">
+        <button type="button" id="quietAdminLink" class="quiet-admin-link hidden" title="관리자 화면 열기">🔒 관리자</button>
+        <span id="connBadge" class="badge badge-local" title="저장 방식">로컬 모드</span>
+      </div>
     </header>
 
     <nav class="tabs no-print" id="tabs" aria-label="화면 전환">
       <button type="button" class="tab" data-tab="study">📚 <span>학습 자료</span></button>
       <button type="button" class="tab" data-tab="quiz">📝 <span>시험 응시</span></button>
-      <button type="button" class="tab" data-tab="admin">📊 <span>관리자</span></button>
+      <button type="button" class="tab" data-tab="admin" id="tabAdmin">📊 <span>관리자</span></button>
     </nav>
 
     <main>
       <!-- ===================== ① 학습 자료 ===================== -->
       <section id="view-study" class="view" aria-label="학습 자료">
+        <div id="studyAdminBanner" class="admin-bar hidden">
+          <span>🔓 관리자 전체 보기 중 · 1~10회차</span>
+          <button type="button" class="btn ghost small" id="btnStudyAdminExit">팀원 공개 범위로 보기</button>
+        </div>
         <div class="card hero">
           <h2>📚 주간 도금 교육 자료</h2>
           <p class="hero-desc">아침 3분 공부의 <b>도금 이론(1~10회차)</b>만 모았습니다. 주차를 골라 카톡으로 바로 공유하세요.</p>
           <div id="studyMetaChips" class="chips"></div>
         </div>
 
-        <div class="card">
+        <div id="studyEmpty" class="card empty-card hidden">
+          <div class="empty-icon" aria-hidden="true">📭</div>
+          <h3>현재 공개된 교육 자료가 없습니다.</h3>
+          <p class="hero-desc">교육 배포 시 자동으로 열립니다.</p>
+        </div>
+
+        <div class="card" id="studySelectorCard">
           <div class="section-head">
             <h3>주차 · 범위 선택</h3>
             <span id="studyRangeLabel" class="muted small"></span>
           </div>
-          <div id="weekPresetChips" class="chips">
-            <button type="button" class="chip" data-week="1">1주차 · 1~5회차</button>
-            <button type="button" class="chip" data-week="2">2주차 · 6~10회차</button>
-            <button type="button" class="chip" data-week="all">전체 · 1~10회차</button>
-          </div>
+          <div id="weekPresetChips" class="chips"></div>
           <div id="studyDayChips" class="day-grid" role="group" aria-label="회차 선택"></div>
           <div class="btn-row">
             <button type="button" class="btn primary" id="btnCopyWeeklySummary">💬 카톡 요약 텍스트 복사</button>
@@ -99,7 +108,10 @@
           <div class="card quiz-top">
             <div class="quiz-progress-head">
               <span id="quizRunName" class="quiz-run-name"></span>
-              <span id="quizRunCount" class="muted small"></span>
+              <div class="quiz-progress-right">
+                <span id="quizRunCount" class="muted small"></span>
+                <button type="button" class="btn ghost small quiz-cancel-btn" id="btnQuizCancel">응시 취소</button>
+              </div>
             </div>
             <div class="progress"><div class="progress-bar" id="quizProgressBar"></div></div>
           </div>
@@ -116,6 +128,55 @@
 
       <!-- ===================== ③ 관리자 ===================== -->
       <section id="view-admin" class="view" aria-label="관리자">
+        <div class="card lock-card" id="adminLock">
+          <div class="lock-icon" aria-hidden="true">🔒</div>
+          <h2>관리자 잠금</h2>
+          <p class="lock-desc">관리자 화면은 4자리 PIN으로 잠겨 있습니다.<br>PIN을 입력하면 열립니다.</p>
+          <input type="password" id="pinInput" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="관리자 PIN 4자리" />
+          <div id="pinKeypad" class="pin-keypad" role="group" aria-label="숫자 패드">
+            <button type="button" class="pin-key" data-pin="1">1</button>
+            <button type="button" class="pin-key" data-pin="2">2</button>
+            <button type="button" class="pin-key" data-pin="3">3</button>
+            <button type="button" class="pin-key" data-pin="4">4</button>
+            <button type="button" class="pin-key" data-pin="5">5</button>
+            <button type="button" class="pin-key" data-pin="6">6</button>
+            <button type="button" class="pin-key" data-pin="7">7</button>
+            <button type="button" class="pin-key" data-pin="8">8</button>
+            <button type="button" class="pin-key" data-pin="9">9</button>
+            <button type="button" class="pin-key pin-key-fn" data-pin="del" aria-label="한 자리 지우기">⌫</button>
+            <button type="button" class="pin-key" data-pin="0">0</button>
+            <button type="button" class="pin-key pin-key-ok" data-pin="ok">확인</button>
+          </div>
+          <p id="pinError" class="pin-error" role="alert" aria-live="assertive"></p>
+          <button type="button" class="btn ghost small" id="btnPinBack">← 학습 자료로 돌아가기</button>
+          <p class="hint">보안을 위해 이 창을 닫으면 다시 잠깁니다.</p>
+        </div>
+
+        <div id="adminContent" class="hidden">
+        <div class="admin-bar no-print">
+          <span>🔓 관리자 인증됨</span>
+          <button type="button" class="btn ghost small" id="btnAdminLock">🔒 잠금</button>
+        </div>
+
+        <div class="card" id="studyPublishCard">
+          <div class="section-head">
+            <h2>📚 팀원 공개 교육 회차 설정</h2>
+            <span class="muted small" id="studyPublishSummary"></span>
+          </div>
+          <p class="hero-desc">팀원이 <b>📚 학습 자료</b> 탭을 열면 여기서 공개한 회차만 보입니다. <b>시험 출제 범위</b>와는 따로 동작합니다.</p>
+          <label class="field-label">빠른 선택</label>
+          <div id="publishPresets" class="chips"></div>
+          <label class="field-label">공개할 회차 (1~10회차)</label>
+          <div id="publishDayChips" class="day-grid" role="group" aria-label="공개할 회차"></div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="btnSaveStudyPublish">💾 공개 범위 저장</button>
+            <button type="button" class="btn teal-soft" id="btnCopyPublicStudyLink">🔗 학습 링크 복사</button>
+            <button type="button" class="btn teal-soft" id="btnCopyPublicQuizLink">📝 시험 링크 복사</button>
+            <button type="button" class="btn ghost" id="btnViewAllStudy">📖 전체 1~10회차 보기</button>
+          </div>
+          <p class="hint" id="studyPublishHint"></p>
+        </div>
+
         <div class="card">
           <div class="section-head">
             <h2>📊 관리자 — 출제 설정</h2>
@@ -148,6 +209,21 @@
             <button type="button" class="btn teal-soft" id="btnCopyNotice">📣 카톡 공지문(학습+시험) 복사</button>
           </div>
           <p class="hint" id="adminSettingsSummary"></p>
+        </div>
+
+        <div class="card" id="qbankCard">
+          <div class="section-head">
+            <h2>📝 문제은행 관리</h2>
+            <span class="muted small" id="qbankSummary"></span>
+          </div>
+          <p class="hero-desc">문제를 추가·수정하거나 출제에서 빼고 넣을 수 있습니다. 저장하면 이 기기와 Google 시트에 바로 반영되어 팀원 시험에도 적용됩니다.</p>
+          <div id="qbankDayFilter" class="chips line-filter"></div>
+          <div class="btn-row">
+            <button type="button" class="btn primary small" id="btnQbankAdd">＋ 새 문제 추가</button>
+            <button type="button" class="btn ghost small" id="btnQbankRestore">↩️ 기본 문제로 복원</button>
+          </div>
+          <div id="qbankList" class="qbank-list"></div>
+          <p class="hint" id="qbankHint"></p>
         </div>
 
         <div class="card" id="rosterCard">
@@ -241,6 +317,50 @@
               </thead>
               <tbody id="resultTbody"></tbody>
             </table>
+          </div>
+        </div>
+        </div>
+
+        <div id="qbModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qbModalTitle">
+          <div class="modal-card">
+            <div class="section-head">
+              <h3 id="qbModalTitle">새 문제 추가</h3>
+              <button type="button" class="mini-btn" id="btnQbClose" aria-label="닫기">✕</button>
+            </div>
+            <div class="form-grid qb-form-top">
+              <label class="field">
+                <span>회차</span>
+                <select id="qbDay"></select>
+              </label>
+              <label class="field">
+                <span>정답</span>
+                <select id="qbAnswer">
+                  <option value="0">A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                  <option value="3">D</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>질문</span>
+              <textarea id="qbQuestion" rows="2" maxlength="400"></textarea>
+            </label>
+            <div class="qb-opt-grid">
+              <label class="field"><span>보기 A</span><input type="text" id="qbOpt0" maxlength="200" /></label>
+              <label class="field"><span>보기 B</span><input type="text" id="qbOpt1" maxlength="200" /></label>
+              <label class="field"><span>보기 C</span><input type="text" id="qbOpt2" maxlength="200" /></label>
+              <label class="field"><span>보기 D</span><input type="text" id="qbOpt3" maxlength="200" /></label>
+            </div>
+            <label class="field">
+              <span>해설</span>
+              <textarea id="qbExplanation" rows="2" maxlength="500"></textarea>
+            </label>
+            <p id="qbError" class="pin-error" role="alert"></p>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="btnQbSave">💾 저장</button>
+              <button type="button" class="btn ghost" id="btnQbCancel">취소</button>
+            </div>
           </div>
         </div>
       </section>
