@@ -53,7 +53,7 @@
           </div>
           <div id="weekPresetChips" class="chips"></div>
           <div id="studyDayChips" class="day-grid" role="group" aria-label="회차 선택"></div>
-          <div class="btn-row">
+          <div class="btn-row hidden" id="studyShareRow">
             <button type="button" class="btn primary" id="btnCopyWeeklySummary">💬 카톡 요약 텍스트 복사</button>
             <button type="button" class="btn ghost" id="btnCopyWeeklyLink">🔗 주간 학습 링크 복사</button>
           </div>
@@ -66,6 +66,15 @@
       <!-- ===================== ② 시험 응시 ===================== -->
       <section id="view-quiz" class="view" aria-label="시험 응시">
         <div id="quizIntro">
+          <div id="quizClosedCard" class="card empty-card hidden">
+            <div class="empty-icon" aria-hidden="true">🗓️</div>
+            <h3 id="quizClosedTitle">현재 진행 중인 시험이 없습니다.</h3>
+            <p class="hint" id="quizClosedDesc"></p>
+          </div>
+          <div id="quizPreviewBanner" class="admin-bar hidden">
+            <span id="quizPreviewText">👀 관리자 미리보기 (팀원 차단됨)</span>
+          </div>
+          <div id="quizOpenArea">
           <div class="card hero">
             <h2>📝 도금 기초 시험</h2>
             <div id="quizInfoChips" class="chips"></div>
@@ -93,6 +102,7 @@
             <div class="btn-row">
               <button type="button" class="btn primary big" id="btnQuizStart" disabled>시험 시작</button>
             </div>
+          </div>
           </div>
         </div>
 
@@ -169,6 +179,31 @@
         <div class="card">
           <div class="section-head">
             <h2>📊 관리자 — 출제 설정</h2>
+          </div>
+          <div class="quiz-period-box" id="quizPeriodBox">
+            <div class="section-head">
+              <h3>🕒 시험 진행 상태</h3>
+              <span class="badge badge-local" id="quizPeriodBadge">대기 중</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn ghost" id="btnQuizOpenToggle" aria-pressed="false">⚪ 시험 대기 중 (닫힘)</button>
+            </div>
+            <label class="field-label">시험 기간 (비워 두면 제한 없음)</label>
+            <div class="form-grid quiz-period-grid">
+              <label class="field">
+                <span>시작 일시</span>
+                <input type="datetime-local" id="setQuizOpenAt" />
+              </label>
+              <label class="field">
+                <span>종료 일시</span>
+                <input type="datetime-local" id="setQuizCloseAt" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="btnSaveQuizPeriod">💾 시험 기간 저장</button>
+              <button type="button" class="btn ghost small" id="btnClearQuizPeriod">기간 비우기</button>
+            </div>
+            <p class="hint" id="quizPeriodSummary"></p>
           </div>
           <label class="field-label">출제 범위 (회차 선택)</label>
           <div id="adminDayChips" class="day-grid" role="group" aria-label="출제 범위"></div>

@@ -455,3 +455,13 @@ h3 { font-size: 1rem; margin: 0 0 8px; }
 @media print {
   .print-report-head { display: block !important; }
 }
+
+/* ---------- 시험 진행 상태 · 기간 (v1.3) ---------- */
+.quiz-period-box { background: var(--surface-3); border: 1px solid var(--border); border-radius: 14px; padding: 12px 12px 6px; margin-bottom: 12px; }
+.quiz-period-box .section-head { margin-bottom: 4px; }
+.form-grid.quiz-period-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid.quiz-period-grid .field:last-child { grid-column: auto; }
+.quiz-period-box .hint { margin-top: 6px; }
+@media (max-width: 640px) {
+  .form-grid.quiz-period-grid { grid-template-columns: 1fr; }
+}

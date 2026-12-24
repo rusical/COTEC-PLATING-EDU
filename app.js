@@ -87,6 +87,34 @@
     out.sort(function (a, b) { return a - b; });
     return out;
   }
+  // 시험 기간 일시: 'YYYY-MM-DD' 또는 'YYYY-MM-DDTHH:MM' 로 정규화 (빈 값 허용)
+  function normQuizDateTime(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+    if (!m) return '';
+    return m[1] + '-' + m[2] + '-' + m[3] + (m[4] ? 'T' + m[4] + ':' + m[5] : '');
+  }
+  // 날짜만이면 시작은 00:00:00, 종료는 23:59:59까지로 해석
+  function parseQuizDateTime(v, isClose) {
+    var s = normQuizDateTime(v);
+    if (!s) return null;
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/);
+    if (!m) return null;
+    var hasTime = !!m[4];
+    var y = +m[1], mo = +m[2] - 1, d = +m[3];
+    var hh = hasTime ? +m[4] : (isClose ? 23 : 0);
+    var mm = hasTime ? +m[5] : (isClose ? 59 : 0);
+    var ss = isClose ? 59 : 0;
+    var dt = new Date(y, mo, d, hh, mm, ss, isClose ? 999 : 0);
+    return isNaN(dt.getTime()) ? null : dt;
+  }
+  function fmtQuizDateTime(v, isClose) {
+    var s = normQuizDateTime(v);
+    if (!s) return '';
+    if (s.indexOf('T') >= 0) return s.replace('T', ' ');
+    return s + (isClose ? ' 23:59' : ' 00:00');
+  }
   function rotr32(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
   // 외부 라이브러리 없이 쓰는 동기 SHA-256 (UTF-8 -> hex)
   function sha256Hex(str) {
@@ -258,7 +286,7 @@
     } catch (e) { return '2026-W52'; }
   }
   function defaultSettings() {
-    return { days: [1, 2, 3, 4, 5], count: 10, seats: 10, session: defaultSession(), api: '', preventRetake: true, studyDays: [] };
+    return { days: [1, 2, 3, 4, 5], count: 10, seats: 10, session: defaultSession(), api: '', preventRetake: true, studyDays: [], quizOpen: false, quizOpenAt: '', quizCloseAt: '' };
   }
   function defaultQbank() {
     return { customQuestions: [], editedQuestions: {}, disabledQuestionIds: [] };
@@ -337,6 +365,9 @@
     state.settings.api = String(state.settings.api || '').trim();
     state.settings.preventRetake = state.settings.preventRetake !== false;
     state.settings.studyDays = normDayList(state.settings.studyDays);
+    state.settings.quizOpen = state.settings.quizOpen === true || state.settings.quizOpen === 'true';
+    state.settings.quizOpenAt = normQuizDateTime(state.settings.quizOpenAt);
+    state.settings.quizCloseAt = normQuizDateTime(state.settings.quizCloseAt);
     state.roster = (Array.isArray(raw.roster) ? raw.roster.map(normRosterItem).filter(Boolean) : []);
     state.results = Array.isArray(raw.results) ? raw.results : [];
     state.qbank = normQbank(raw.qbank);
@@ -751,8 +782,12 @@
     var allowed = ensureStudySelection();
     var days = state.studyDays.slice();
     var adminAll = !!(state.studyAdminAll && state.adminUnlocked);
+    var isAdmin = !!state.adminUnlocked;
     var banner = $('#studyAdminBanner');
     if (banner) banner.classList.toggle('hidden', !adminAll);
+    // 공유/복사 버튼은 관리자 PIN 해제 상태에서만 표시
+    var shareRow = $('#studyShareRow');
+    if (shareRow) shareRow.classList.toggle('hidden', !isAdmin);
 
     if (!allowed.length) {
       // 아직 공개된 회차가 없을 때
@@ -808,10 +843,10 @@
             return '<li><h4>' + esc(s.heading) + '</h4><p>' + esc(s.body) + '</p></li>';
           }).join('') + '</ol>' +
           '<div class="tip-box"><b>현장 팁</b><br>' + esc(l.tip) + '</div>' +
-          '<div class="btn-row">' +
+          (isAdmin ? '<div class="btn-row">' +
           '<button type="button" class="btn primary small" data-action="copy-day" data-day="' + l.day + '">💬 이 회차 카톡 복사</button>' +
           '<button type="button" class="btn ghost small" data-action="copy-day-link" data-day="' + l.day + '">🔗 이 회차 링크 복사</button>' +
-          '</div></div>';
+          '</div>' : '') + '</div>';
       }
       html += '</article>';
       return html;
@@ -836,8 +871,10 @@
       state.studyOpenDay = state.studyOpenDay === day ? null : day;
       renderStudy();
     } else if (action === 'copy-day') {
+      if (!state.adminUnlocked) return;
       var l = byDay(day); if (l) copyText(buildDayShareText(l), l.roundLabel + ' 카톡 공유 텍스트를 복사했습니다');
     } else if (action === 'copy-day-link') {
+      if (!state.adminUnlocked) return;
       copyText(dayLink(day), '이 회차 링크를 복사했습니다');
     }
   }
@@ -877,6 +914,33 @@
     }
     return null;
   }
+  // 시험 진행 가능 여부: 관리자 열림(quizOpen) + 시작/종료 기간(quizOpenAt ~ quizCloseAt)
+  function getQuizAvailability(nowMs) {
+    var s = state.settings || {};
+    var now = (nowMs == null ? Date.now() : nowMs);
+    var openAt = parseQuizDateTime(s.quizOpenAt, false);
+    var closeAt = parseQuizDateTime(s.quizCloseAt, true);
+    var base = { open: false, openAt: openAt, closeAt: closeAt, openAtText: fmtQuizDateTime(s.quizOpenAt, false), closeAtText: fmtQuizDateTime(s.quizCloseAt, true) };
+    if (s.quizOpen !== true) return Object.assign(base, { state: 'idle', title: '현재 진행 중인 시험이 없습니다.', desc: '' });
+    if (openAt && now < openAt.getTime()) return Object.assign(base, { state: 'before', title: '시험 기간 전입니다.', desc: '(시작: ' + base.openAtText + ')' });
+    if (closeAt && now > closeAt.getTime()) return Object.assign(base, { state: 'expired', title: '시험 기간이 마감되었습니다.', desc: '' });
+    return Object.assign(base, { open: true, state: 'open', title: '', desc: '' });
+  }
+  var quizAutoTimer = null;
+  function scheduleQuizAutoClose(avail) {
+    if (quizAutoTimer) { clearTimeout(quizAutoTimer); quizAutoTimer = null; }
+    if (!avail || !avail.closeAt) return;
+    if (avail.state === 'open') {
+      var ms = avail.closeAt.getTime() - Date.now() + 400;
+      if (ms > 0 && ms < 2147483000) {
+        quizAutoTimer = setTimeout(function () {
+          quizAutoTimer = null;
+          if (state.tab === 'quiz') renderQuiz();
+          if (state.tab === 'admin' && state.adminUnlocked) renderQuizPeriodUI();
+        }, ms);
+      }
+    }
+  }
   function renderQuiz() {
     var q = state.quiz;
     $('#quizIntro').classList.toggle('hidden', q.started || q.submitted);
@@ -892,11 +956,36 @@
     var effCount = Math.max(1, Math.min(cfg.count, pool.length || 1));
     var q = state.quiz;
 
+    // 시험 열림/기간 판정 — 관리자 PIN 해제 상태에서는 닫혀 있어도 미리보기 가능
+    var avail = getQuizAvailability();
+    scheduleQuizAutoClose(avail);
+    var adminPreview = !!state.adminUnlocked;
+    var canTake = avail.open || adminPreview;
+    var closedCard = $('#quizClosedCard');
+    var openArea = $('#quizOpenArea');
+    var previewBanner = $('#quizPreviewBanner');
+    if (closedCard) closedCard.classList.toggle('hidden', canTake);
+    if (openArea) openArea.classList.toggle('hidden', !canTake);
+    if (previewBanner) previewBanner.classList.toggle('hidden', !(adminPreview && !avail.open));
+    if (adminPreview && !avail.open) {
+      var label = avail.state === 'before' ? '시작 전' : avail.state === 'expired' ? '마감됨' : '대기 중';
+      var pv = $('#quizPreviewText');
+      if (pv) pv.textContent = '👀 관리자 미리보기 (팀원 차단됨 · 현재 상태: ' + label + ')'; 
+    }
+    if (!canTake) {
+      var ct = $('#quizClosedTitle'); if (ct) ct.textContent = avail.title;
+      var cd = $('#quizClosedDesc'); if (cd) cd.textContent = avail.desc || '';
+      var sb0 = $('#btnQuizStart'); if (sb0) sb0.disabled = true;
+      return;
+    }
+
     $('#quizInfoChips').innerHTML =
       '<span class="chip chip-badge">📘 ' + rangeLabel(cfg.days) + '</span>' +
       '<span class="chip chip-badge">✏️ ' + effCount + '문항</span>' +
       '<span class="chip chip-badge">👥 정원 ' + cfg.seats + '명</span>' +
-      '<span class="chip chip-badge">🗓️ ' + esc(cfg.session) + '</span>';
+      '<span class="chip chip-badge">🗓️ ' + esc(cfg.session) + '</span>' +
+      (avail.open && avail.closeAt ? '<span class="chip chip-badge">🕒 마감 ' + esc(avail.closeAtText) + '</span>' : '') +
+      (!avail.open ? '<span class="chip chip-badge">👀 관리자 미리보기 (팀원 차단됨)</span>' : '');
 
     // 응시자 명단 → 라인별 optgroup 드롭다운
     var hasRoster = state.roster.length > 0;
@@ -944,6 +1033,12 @@
     var prev = p ? findSubmitted(p.name, cfg.session) : null;
     var warn = $('#quizRetakeWarn');
     var startBtn = $('#btnQuizStart');
+    var allowedNow = getQuizAvailability().open || !!state.adminUnlocked;
+    if (!allowedNow) {
+      warn.classList.add('hidden'); warn.innerHTML = '';
+      startBtn.disabled = true;
+      return;
+    }
     if (p && cfg.preventRetake && prev && !q.overrideRetake) {
       warn.classList.remove('hidden');
       warn.innerHTML = '⚠️ <b>' + esc(p.name) + '</b> 님은 이미 응시했습니다 (' + prev.score + '점 · ' + esc(fmtDateTime(prev.timestamp)) + ')<br>' +
@@ -955,6 +1050,7 @@
     }
   }
   function startQuiz(p) {
+    if (!getQuizAvailability().open && !state.adminUnlocked) { renderQuiz(); return; }
     var cfg = state.quizCfg;
     var pool = getPool(cfg.days);
     if (!pool.length) { showToast('출제 범위에 문제가 없습니다.'); return; }
@@ -1155,7 +1251,7 @@
     var err = $('#pinError'); if (err) err.textContent = '';
     var input = $('#pinInput'); if (input) input.value = '';
     closeQbankEditor();
-    renderTabs(); renderHeader(); renderStudy(); renderAdmin();
+    renderTabs(); renderHeader(); renderStudy(); renderAdmin(); renderQuiz();
     showToast('관리자를 잠갔습니다');
   }
 
@@ -1166,6 +1262,7 @@
     return {
       days: s.days.slice(), count: s.count, seats: s.seats, session: s.session, preventRetake: s.preventRetake,
       studyDays: normDayList(s.studyDays),
+      quizOpen: s.quizOpen === true, quizOpenAt: s.quizOpenAt || '', quizCloseAt: s.quizCloseAt || '',
       customQuestions: qb.customQuestions,
       editedQuestions: qb.editedQuestions,
       disabledQuestionIds: qb.disabledQuestionIds
@@ -1435,7 +1532,90 @@
     $('#setSession').value = s.session;
     $('#setPreventRetake').checked = !!s.preventRetake;
     renderCountPresets();
+    renderQuizPeriodUI();
     updateAdminSettingsSummary();
+  }
+  // ---------- 시험 진행 상태 · 시험 기간 ----------
+  function renderQuizPeriodUI() {
+    var s = state.settings || {};
+    var avail = getQuizAvailability();
+    var toggle = $('#btnQuizOpenToggle');
+    if (toggle) {
+      var on = s.quizOpen === true;
+      toggle.textContent = on ? '🟢 시험 진행 중 (열림)' : '⚪ 시험 대기 중 (닫힘)';
+      toggle.classList.toggle('primary', on);
+      toggle.classList.toggle('ghost', !on);
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var oa = $('#setQuizOpenAt'); if (oa && document.activeElement !== oa) oa.value = s.quizOpenAt || '';
+    var ca = $('#setQuizCloseAt'); if (ca && document.activeElement !== ca) ca.value = s.quizCloseAt || '';
+    var badge = $('#quizPeriodBadge');
+    if (badge) {
+      if (avail.state === 'open') { badge.textContent = '🟢 진행 중'; badge.className = 'badge badge-ok'; }
+      else if (avail.state === 'before') { badge.textContent = '⏳ 시작 전 (' + avail.openAtText + ' 시작)'; badge.className = 'badge badge-pending'; }
+      else if (avail.state === 'expired') { badge.textContent = '🔴 마감됨 (' + avail.closeAtText + ' 경과)'; badge.className = 'badge badge-err'; }
+      else { badge.textContent = '⚪ 대기 중 (닫힘)'; badge.className = 'badge badge-local'; }
+    }
+    var sum = $('#quizPeriodSummary');
+    if (sum) {
+      sum.textContent = '시험 기간: ' + (avail.openAtText || '제한 없음') + ' ~ ' + (avail.closeAtText || '제한 없음');
+    }
+  }
+  function toggleQuizOpen() {
+    if (!state.adminUnlocked) return;
+    state.settings.quizOpen = state.settings.quizOpen !== true;
+    saveStore();
+    renderQuizPeriodUI();
+    renderQuiz();
+    if (state.settings.api) {
+      pushSheetConfig(function (j) {
+        if (j && j.ok === false) showToast('시트 반영 실패 · 이 기기에만 저장됨');
+        else showToast(state.settings.quizOpen ? '시험을 열었습니다' : '시험을 닫았습니다');
+      });
+    } else {
+      showToast(state.settings.quizOpen ? '시험을 열었습니다 (이 기기에만 저장)' : '시험을 닫았습니다 (이 기기에만 저장)');
+    }
+  }
+  function saveQuizPeriod() {
+    if (!state.adminUnlocked) return;
+    var s = state.settings;
+    var oaRaw = normQuizDateTime($('#setQuizOpenAt').value);
+    var caRaw = normQuizDateTime($('#setQuizCloseAt').value);
+    var oa = parseQuizDateTime(oaRaw, false), ca = parseQuizDateTime(caRaw, true);
+    if (oa && ca && oa.getTime() > ca.getTime()) {
+      showToast('시작 일시가 종료 일시보다 늦습니다');
+      renderQuizPeriodUI();
+      return;
+    }
+    s.quizOpenAt = oaRaw;
+    s.quizCloseAt = caRaw;
+    saveStore();
+    renderQuizPeriodUI();
+    renderQuiz();
+    if (state.settings.api) {
+      pushSheetConfig(function (j) {
+        if (j && j.ok === false) showToast('시험 기간 저장 · 시트 반영 실패');
+        else showToast('시험 기간을 저장했습니다');
+      });
+    } else {
+      showToast('시험 기간을 저장했습니다 (이 기기에만 저장)');
+    }
+  }
+  function clearQuizPeriod() {
+    if (!state.adminUnlocked) return;
+    state.settings.quizOpenAt = '';
+    state.settings.quizCloseAt = '';
+    saveStore();
+    renderQuizPeriodUI();
+    renderQuiz();
+    if (state.settings.api) {
+      pushSheetConfig(function (j) {
+        if (j && j.ok === false) showToast('기간 비우기 · 시트 반영 실패');
+        else showToast('시험 기간을 비웠습니다');
+      });
+    } else {
+      showToast('시험 기간을 비웠습니다 (이 기기에만 저장)');
+    }
   }
   function renderCountPresets() {
     var el = $('#countPresets');
@@ -2131,8 +2311,8 @@
     $('#studyDayChips').addEventListener('click', onStudyDayChipClick);
     $('#studyList').addEventListener('click', onStudyListClick);
     $('#btnStudyAdminExit').addEventListener('click', exitStudyAdminAll);
-    $('#btnCopyWeeklySummary').addEventListener('click', function () { copyText(buildWeeklySummaryText(), weekLabel(normDays(state.studyDays)) + ' 카톡 요약을 복사했습니다'); });
-    $('#btnCopyWeeklyLink').addEventListener('click', function () { copyText(studyLink(state.studyDays), '주간 학습 링크를 복사했습니다'); });
+    $('#btnCopyWeeklySummary').addEventListener('click', function () { if (!state.adminUnlocked) return; copyText(buildWeeklySummaryText(), weekLabel(normDays(state.studyDays)) + ' 카톡 요약을 복사했습니다'); });
+    $('#btnCopyWeeklyLink').addEventListener('click', function () { if (!state.adminUnlocked) return; copyText(studyLink(state.studyDays), '주간 학습 링크를 복사했습니다'); });
 
     // quiz intro (static inputs)
     var lineSel = $('#quizLineSelect');
@@ -2170,6 +2350,7 @@
       updateQuizSelectionUI();
     });
     $('#btnQuizStart').addEventListener('click', function () {
+      if (!getQuizAvailability().open && !state.adminUnlocked) { renderQuiz(); return; }
       var p = currentlySelectedPerson(); if (!p) return;
       var cfg = state.quizCfg;
       var prev = findSubmitted(p.name, cfg.session);
@@ -2227,6 +2408,9 @@
       });
     });
     $('#setPreventRetake').addEventListener('change', function () { syncSettingsFromInputs(); });
+    $('#btnQuizOpenToggle').addEventListener('click', toggleQuizOpen);
+    $('#btnSaveQuizPeriod').addEventListener('click', saveQuizPeriod);
+    $('#btnClearQuizPeriod').addEventListener('click', clearQuizPeriod);
     $('#btnSaveSettings').addEventListener('click', function () {
       syncSettingsFromInputs();
       renderStudyPublish();
@@ -2372,6 +2556,19 @@
         var spr = (c.preventRetake === true || c.preventRetake === 'true');
         if (s.preventRetake !== spr) { s.preventRetake = spr; sChanged = true; }
       }
+      // 시험 진행 상태 · 기간 — 시트가 기준
+      if (c.quizOpen !== undefined && c.quizOpen !== null && c.quizOpen !== '') {
+        var sqo = (c.quizOpen === true || c.quizOpen === 'true');
+        if (s.quizOpen !== sqo) { s.quizOpen = sqo; sChanged = true; }
+      }
+      if (c.quizOpenAt !== undefined && c.quizOpenAt !== null) {
+        var sqa = normQuizDateTime(c.quizOpenAt);
+        if (s.quizOpenAt !== sqa) { s.quizOpenAt = sqa; sChanged = true; }
+      }
+      if (c.quizCloseAt !== undefined && c.quizCloseAt !== null) {
+        var sqc = normQuizDateTime(c.quizCloseAt);
+        if (s.quizCloseAt !== sqc) { s.quizCloseAt = sqc; sChanged = true; }
+      }
       if (sChanged) saveStore();
       // 3) 문제은행 커스텀(diff) — 시트가 기준
       var hasQbank = c.customQuestions !== undefined || c.editedQuestions !== undefined || c.disabledQuestionIds !== undefined;
@@ -2387,6 +2584,7 @@
       renderStudy();
       if (state.tab === 'quiz') renderQuiz();
       if (state.tab === 'admin' && state.adminUnlocked) { renderStudyPublish(); renderAdminSettingsValues(); renderQbank(); }
+      if (state.tab !== 'quiz' && !state.quiz.started && !state.quiz.submitted) renderQuiz();
     }).catch(function () {});
   }
 
