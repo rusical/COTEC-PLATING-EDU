@@ -1,4 +1,4 @@
-/* 생산4팀 도금교육 (TEAM 4 도금 기초 교육) — 밝고 눈이 편한 틸 테마 (모바일 카톡 인앱 최적화) · v1.4 하단 고정 탭바 */
+/* 생산4팀 도금교육 (TEAM 4 도금 기초 교육) — 밝고 눈이 편한 틸 테마 (모바일 카톡 인앱 최적화) · v1.4 하단 고정 탭바 · v1.4.1 스케줄 문구 */
 :root {
   --bg: #f3f7f6;
   --surface: #ffffff;
@@ -468,7 +468,7 @@ h3 { font-size: 1rem; margin: 0 0 8px; }
   .form-grid.quiz-period-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- 자동 오픈 스케줄 (v1.4) ---------- */
+/* ---------- 자동 오픈 스케줄 (v1.4 / v1.4.1) ---------- */
 .auto-box {
   background: var(--surface-3); border: 1px solid var(--border); border-radius: 12px;
   padding: 10px 12px; margin: 4px 0 12px;
@@ -506,3 +506,6 @@ h3 { font-size: 1rem; margin: 0 0 8px; }
 .auto-scope-note { margin: 2px 0 4px; font-weight: 700; color: var(--primary-dark); }
 .day-grid.auto-locked { opacity: 0.72; pointer-events: none; }
 .study-auto-chip { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary-dark); }
+
+/* ---------- v1.4.1 스케줄 규칙 안내 줄 ---------- */
+.auto-rule-line { font-size: 0.74rem; color: var(--muted); }

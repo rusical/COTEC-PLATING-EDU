@@ -1,5 +1,6 @@
-/* 생산4팀 도금교육 — app.js (v1.4)
+/* 생산4팀 도금교육 — app.js (v1.4.1)
  * ① 학습 자료(주간 공유) / ② 시험 응시(응시자별 문제 배정·자동 저장) / ③ 관리자(출제·명단·결과·월별 그래프·출력)
+ * v1.4.1: 자동 오픈 스케줄 규칙 변경 — 매월 1·2주 월요일 06:00 교육 누적 · 3주 월요일 06:00 시험(기본 2일) · 4·5주 없음 · 기본 시작일 2027-01-04
  * v1.4: 하단 고정 탭바 · 매월 1·2·3주 월요일 06:00 교육 누적 자동 오픈 · 4주 월요일 06:00 시험 자동 오픈(기본 2일)
  * 오프라인 단독 실행 + Google Apps Script(시트) 연동 지원. 외부 라이브러리 없음.
  */
@@ -26,10 +27,11 @@
   var CHART_FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
   var OPT_MARKS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-  // ---- v1.4 자동 오픈 스케줄 상수 (한국 시간 KST = UTC+9 기준) ----
+  // ---- v1.4.1 자동 오픈 스케줄 상수 (한국 시간 KST = UTC+9 기준) ----
   var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
-  var AUTO_OPEN_HOUR = 6;                        // 매월 1·2·3주(교육)·4주(시험) 월요일 06:00 KST
-  var AUTO_STUDY_START_DEFAULT = '2026-12-07';   // 12월 1주차 월요일 — 12/28 4주차 시험이 1~3회차로 열리도록
+  var AUTO_OPEN_HOUR = 6;                        // 매월 1·2주(교육)·3주(시험) 월요일 06:00 KST
+  var AUTO_STUDY_START_DEFAULT = '2027-01-04';   // 2027년 1월 1주차 월요일 — 2026년 12월은 오픈 전(공개 0회차)
+  var LEGACY_STUDY_START = '2026-12-07';         // v1.4 옛 기본값 → v1.4.1 새 기본값으로 자동 이전
 
   var state = {
     tab: 'study',
@@ -122,10 +124,10 @@
     return s + (isClose ? ' 23:59' : ' 00:00');
   }
 
-  // ------------------------------------------------------------------ 자동 오픈 스케줄 (v1.4, KST 기준)
-  //  · 매월 1·2·3번째 월요일 06:00 → 교육 자료 1회차씩 누적 오픈
-  //  · 매월 4번째 월요일 06:00 → 시험 자동 오픈, quizDurationDays일(기본 2일) 후 자동 마감
-  //  · 매월 5번째 월요일 → 생략 (교육·시험 오픈 없음)
+  // ------------------------------------------------------------------ 자동 오픈 스케줄 (v1.4.1, KST 기준)
+  //  · 매월 1·2번째 월요일 06:00 → 교육 자료 1회차씩 누적 오픈 (최대 10회차)
+  //  · 매월 3번째 월요일 06:00 → 시험 자동 오픈, quizDurationDays일(기본 2일) 후 자동 마감
+  //  · 매월 4·5번째 월요일 → 없음 (교육·시험 오픈 없음)
   function truthyBool(v, dflt) {
     if (v === true || v === 'true' || v === 1 || v === '1') return true;
     if (v === false || v === 'false' || v === 0 || v === '0') return false;
@@ -170,13 +172,17 @@
     }
     return out;
   }
-  function weekRole(nth) { return nth <= 3 ? 'edu' : (nth === 4 ? 'exam' : 'skip'); }
+  function weekRole(nth) { return nth <= 2 ? 'edu' : (nth === 3 ? 'exam' : 'skip'); }
+  function resolveStudyStart(startDate) {
+    var s = normDateOnly(startDate) || normDateOnly(state.settings && state.settings.autoStudyStart) || AUTO_STUDY_START_DEFAULT;
+    return s === LEGACY_STUDY_START ? AUTO_STUDY_START_DEFAULT : s;
+  }
   function lessonDayList() {
     return LESSONS.map(function (l) { return l.day; }).sort(function (a, b) { return a - b; });
   }
-  // 기준 시작일 포함, now(ms)까지 06:00 KST가 지난 '유효 교육 오픈 월요일'(1·2·3주차) 목록
+  // 기준 시작일 포함, now(ms)까지 06:00 KST가 지난 '유효 교육 오픈 월요일'(1·2주차) 목록
   function eduOpenMondaysUntil(nowMs, startDate) {
-    var start = normDateOnly(startDate) || AUTO_STUDY_START_DEFAULT;
+    var start = resolveStudyStart(startDate);
     var sy = +start.slice(0, 4), sm = +start.slice(5, 7);
     var nk = new Date(nowMs + KST_OFFSET_MS);
     var ny = nk.getUTCFullYear(), nm = nk.getUTCMonth() + 1;
@@ -202,7 +208,7 @@
   // 다음 교육 오픈일 (06:00 KST) — { date, nth, openMs, nextLesson, openedCount }
   function nextEduOpen(nowMs, startDate) {
     var now = (nowMs == null ? Date.now() : nowMs);
-    var start = normDateOnly(startDate) || AUTO_STUDY_START_DEFAULT;
+    var start = resolveStudyStart(startDate);
     var opened = eduOpenMondaysUntil(now, start).length;
     var all = lessonDayList();
     var nk = new Date(now + KST_OFFSET_MS);
@@ -222,12 +228,14 @@
     }
     return null;
   }
-  // 그 달의 시험 기간: 4주 월요일 06:00 KST ~ +quizDurationDays일 06:00 KST (종료 시각 exclusive)
-  function examPeriodOfMonth(y, mo, durationDays) {
+  // 그 달의 시험 기간: 3주 월요일 06:00 KST ~ +quizDurationDays일 06:00 KST (종료 시각 exclusive)
+  //  기준 시작일보다 앞선 달(예: 2026년 12월)은 시험 없음 → null
+  function examPeriodOfMonth(y, mo, durationDays, startDate) {
     var mons = kstMonthMondays(y, mo);
     var exam = null;
-    for (var i = 0; i < mons.length; i++) if (mons[i].nth === 4) exam = mons[i];
+    for (var i = 0; i < mons.length; i++) if (mons[i].nth === 3) exam = mons[i];
     if (!exam) return null;
+    if (exam.date < resolveStudyStart(startDate)) return null;
     var days = Math.max(1, Math.min(14, parseInt(durationDays, 10) || 2));
     var openMs = kstMs(exam.y, exam.m, exam.d, AUTO_OPEN_HOUR, 0, 0);
     var closeMs = openMs + days * 86400000;
@@ -245,14 +253,15 @@
   function getAutoQuizInfo(nowMs) {
     var now = (nowMs == null ? Date.now() : nowMs);
     var dur = clampInt(state.settings && state.settings.quizDurationDays, 1, 14, 2);
+    var start = resolveStudyStart();
     var nk = new Date(now + KST_OFFSET_MS);
     var y = nk.getUTCFullYear(), m = nk.getUTCMonth() + 1;
     var active = null, next = null, last = null;
-    for (var i = -1; i <= 2; i++) {
+    for (var i = -12; i <= 24; i++) {
       var yy = y, mm = m + i;
       while (mm < 1) { mm += 12; yy--; }
       while (mm > 12) { mm -= 12; yy++; }
-      var p = examPeriodOfMonth(yy, mm, dur);
+      var p = examPeriodOfMonth(yy, mm, dur, start);
       if (!p) continue;
       if (p.openMs <= now && now < p.closeMs) active = p;
       else if (p.openMs > now && (!next || p.openMs < next.openMs)) next = p;
@@ -268,21 +277,28 @@
     var s = state.settings || {};
     return s.autoQuizSchedule === true && s.quizManualOverride !== true;
   }
-  // 자동 모드 출제 범위 = 그 시점까지 누적 공개된 교육 회차 (없으면 수동 설정값으로 안전 폴백)
+  // 자동 모드 출제 범위 = 시험 시점(진행 중/다음 시험)까지 누적 공개된 교육 회차 (없으면 수동 설정값으로 안전 폴백)
   function getAutoExamDays(nowMs) {
-    var days = computeAutoStudyDays(nowMs, state.settings && state.settings.autoStudyStart);
+    var now = (nowMs == null ? Date.now() : nowMs);
+    var s = state.settings || {};
+    var start = resolveStudyStart();
+    var info = getAutoQuizInfo(now);
+    var p = info.active || info.next;
+    var days = computeAutoStudyDays(p ? p.openMs : now, start);
     if (days.length) return days;
-    return normDays(state.settings && state.settings.days ? state.settings.days : [1, 2, 3, 4, 5]);
+    return normDays(s.days ? s.days : [1, 2, 3, 4, 5]);
   }
-  // 이번 달(KST) 일정 항목: 1·2·3주=교육, 4주=시험, 5주=생략
+  // 이번 달(KST) 일정 항목: 1·2주=교육, 3주=시험, 4·5주=없음(skip). 시작일 이전 주는 pre=true
   function monthScheduleItems(nowMs) {
     var now = (nowMs == null ? Date.now() : nowMs);
+    var start = resolveStudyStart();
     var nk = new Date(now + KST_OFFSET_MS);
     var y = nk.getUTCFullYear(), m = nk.getUTCMonth() + 1;
     return kstMonthMondays(y, m).map(function (mo) {
       var role = weekRole(mo.nth);
       var openMs = kstMs(mo.y, mo.m, mo.d, AUTO_OPEN_HOUR, 0, 0);
-      return { nth: mo.nth, date: mo.date, role: role, openMs: openMs, done: (role !== 'skip' && openMs <= now) };
+      var pre = mo.date < start;
+      return { nth: mo.nth, date: mo.date, role: role, openMs: openMs, pre: pre, done: (role !== 'skip' && !pre && openMs <= now) };
     });
   }
   function rotr32(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
@@ -376,7 +392,7 @@
     var d = normDays(days);
     if (d.length === 10) return '1~10회차';
     var contiguous = d.every(function (x, i) { return i === 0 || x === d[i - 1] + 1; });
-    if (contiguous && d.length >= 3) return d[0] + '~' + d[d.length - 1] + '회차';
+    if (contiguous && d.length >= 2) return d[0] + '~' + d[d.length - 1] + '회차';
     return d.join(', ') + '회차';
   }
   function weekLabel(days) {
@@ -540,9 +556,10 @@
     state.settings.quizOpen = state.settings.quizOpen === true || state.settings.quizOpen === 'true';
     state.settings.quizOpenAt = normQuizDateTime(state.settings.quizOpenAt);
     state.settings.quizCloseAt = normQuizDateTime(state.settings.quizCloseAt);
-    // v1.4 자동 오픈 스케줄 설정
+    // v1.4.1 자동 오픈 스케줄 설정 (옛 기본값 2026-12-07은 새 기본값 2027-01-04로 이전)
     state.settings.autoStudySchedule = truthyBool(state.settings.autoStudySchedule, true);
-    state.settings.autoStudyStart = normDateOnly(state.settings.autoStudyStart) || AUTO_STUDY_START_DEFAULT;
+    var savedStart = normDateOnly(state.settings.autoStudyStart);
+    state.settings.autoStudyStart = (!savedStart || savedStart === LEGACY_STUDY_START) ? AUTO_STUDY_START_DEFAULT : savedStart;
     state.settings.studyManualOverride = truthyBool(state.settings.studyManualOverride, false);
     state.settings.autoQuizSchedule = truthyBool(state.settings.autoQuizSchedule, true);
     state.settings.quizDurationDays = clampInt(state.settings.quizDurationDays, 1, 14, 2);
@@ -997,7 +1014,7 @@
     var activeCount = effectiveQuestions().filter(function (q) { return q.active; }).length;
     $('#studyMetaChips').innerHTML = '<span class="chip chip-badge">📘 공개 ' + allowed.length + '회차</span>' +
       '<span class="chip chip-badge">❓ 문제 ' + activeCount + '개</span>' +
-      (isAutoStudyMode() ? '<span class="chip chip-badge study-auto-chip">🤖 매월 1·2·3주 월요일 06:00 자동 누적</span>' : '');
+      (isAutoStudyMode() ? '<span class="chip chip-badge study-auto-chip">🤖 매월 1·2주 월요일 06:00 자동 누적 · 3주 시험</span>' : '');
 
     // 주차 프리셋: 허용된(공개된) 회차만 표시하고, 버튼 범위도 공개 회차로 한정
     var w1 = allowed.filter(function (d) { return d <= 5; });
@@ -1106,7 +1123,7 @@
     }
     return null;
   }
-  // 시험 진행 가능 여부: 자동 모드(매월 4주 월요일 06:00 ~ quizDurationDays일) 또는 수동 설정(quizOpen + 기간)
+  // 시험 진행 가능 여부: 자동 모드(매월 3주 월요일 06:00 ~ quizDurationDays일) 또는 수동 설정(quizOpen + 기간)
   function syncQuizScope(nowMs) {
     if (!isAutoQuizMode()) return state.quizCfg;
     var now = (nowMs == null ? Date.now() : nowMs);
@@ -1550,7 +1567,7 @@
       } else if (autoOn) {
         nx.textContent = '후속 자동 오픈 일정이 없습니다.';
       } else {
-        nx.textContent = '수동 공개 범위 모드 — 매월 1·2·3주 월요일 06:00 누적 오픈은 꺼져 있습니다.';
+        nx.textContent = '수동 공개 범위 모드 — 매월 1·2주 월요일 06:00 누적 오픈은 꺼져 있습니다.';
       }
     }
     var startInput = $('#setAutoStudyStart');
@@ -1602,7 +1619,7 @@
     saveStore();
     renderStudyPublish();
     renderStudy();
-    pushConfigToast(s.autoStudySchedule ? '교육 자동 오픈을 켰습니다 (매월 1·2·3주 월요일 06:00 누적)' : '교육 자동 오픈을 껐습니다 (수동 공개 범위 사용)');
+    pushConfigToast(s.autoStudySchedule ? '교육 자동 오픈을 켰습니다 (매월 1·2주 월요일 06:00 누적)' : '교육 자동 오픈을 껐습니다 (수동 공개 범위 사용)');
   }
   function restoreAutoStudy() {
     if (!state.adminUnlocked) return;
@@ -1875,7 +1892,7 @@
     renderQuizPeriodUI();
     updateAdminSettingsSummary();
   }
-  // ---------- 시험 진행 상태 · 시험 기간 (v1.4 자동 스케줄 + 수동 제어) ----------
+  // ---------- 시험 진행 상태 · 시험 기간 (v1.4.1 자동 스케줄 + 수동 제어) ----------
   function renderQuizPeriodUI() {
     var s = state.settings || {};
     var now = Date.now();
@@ -1909,11 +1926,16 @@
     }
     var mc = $('#autoQuizMonth');
     if (mc) {
-      mc.innerHTML = '이번 달 일정: ' + monthScheduleItems(now).map(function (it) {
+      var items = monthScheduleItems(now);
+      var startStr = resolveStudyStart();
+      var preNote = items.length && items.every(function (it) { return it.pre; })
+        ? '<span class="muted"> (' + fmtKstDateTime(kstMs(+startStr.slice(0, 4), +startStr.slice(5, 7), +startStr.slice(8, 10), AUTO_OPEN_HOUR, 0, 0)) + ' 오픈 전)</span>' : '';
+      mc.innerHTML = '이번 달 일정' + preNote + ': ' + items.map(function (it) {
         var lbl = it.nth + '주(' + (+it.date.slice(5, 7)) + '/' + (+it.date.slice(8, 10)) + ')';
+        if (it.pre) return '<span class="auto-sched-chip skip">' + lbl + ' 오픈 전</span>';
         if (it.role === 'edu') return '<span class="auto-sched-chip edu' + (it.done ? ' done' : '') + '">' + lbl + ' 교육</span>';
         if (it.role === 'exam') return '<span class="auto-sched-chip exam' + (it.done ? ' done' : '') + '">' + lbl + ' 시험</span>';
-        return '<span class="auto-sched-chip skip">' + lbl + ' 생략</span>';
+        return '<span class="auto-sched-chip skip">' + lbl + ' 없음</span>';
       }).join(' ');
     }
     var durEl = $('#setQuizDurationDays');
@@ -2027,7 +2049,7 @@
     saveStore();
     renderAdminSettingsValues();
     renderQuiz();
-    pushConfigToast(s.autoQuizSchedule ? '시험 자동 오픈을 켰습니다 (매월 4주 월요일 06:00 · 기본 2일간)' : '시험 자동 오픈을 껐습니다 (수동 제어 · 닫힘 상태)');
+    pushConfigToast(s.autoQuizSchedule ? '시험 자동 오픈을 켰습니다 (매월 3주 월요일 06:00 · 기본 2일간)' : '시험 자동 오픈을 껐습니다 (수동 제어 · 닫힘 상태)');
   }
   function restoreAutoQuiz() {
     if (!state.adminUnlocked) return;
@@ -3011,13 +3033,14 @@
         var sqc = normQuizDateTime(c.quizCloseAt);
         if (s.quizCloseAt !== sqc) { s.quizCloseAt = sqc; sChanged = true; }
       }
-      // v1.4 자동 오픈 스케줄 설정 — 시트가 기준
+      // v1.4.1 자동 오픈 스케줄 설정 — 시트가 기준
       if (c.autoStudySchedule !== undefined && c.autoStudySchedule !== null && c.autoStudySchedule !== '') {
         var sas = truthyBool(c.autoStudySchedule, true);
         if (s.autoStudySchedule !== sas) { s.autoStudySchedule = sas; sChanged = true; }
       }
       if (c.autoStudyStart !== undefined && c.autoStudyStart !== null && c.autoStudyStart !== '') {
         var sast = normDateOnly(c.autoStudyStart);
+        if (sast === LEGACY_STUDY_START) sast = AUTO_STUDY_START_DEFAULT;
         if (sast && s.autoStudyStart !== sast) { s.autoStudyStart = sast; sChanged = true; }
       }
       if (c.studyManualOverride !== undefined && c.studyManualOverride !== null && c.studyManualOverride !== '') {
@@ -3094,7 +3117,7 @@
     parseRosterPaste: parseRosterPaste, makeSampleResults: makeSampleResults, renderAll: renderAll,
     sha256Hex: sha256Hex, verifyAdminPin: verifyAdminPin, effectiveQuestions: effectiveQuestions, normDayList: normDayList,
     getPublicStudyDays: getPublicStudyDays, fetchSharedConfig: fetchSharedConfig, cancelQuizRun: cancelQuizRun,
-    // v1.4 자동 오픈 스케줄 (단위 테스트용)
+    // v1.4.1 자동 오픈 스케줄 (단위 테스트용)
     kstMonthMondays: kstMonthMondays, weekRole: weekRole, eduOpenMondaysUntil: eduOpenMondaysUntil,
     computeAutoStudyDays: computeAutoStudyDays, nextEduOpen: nextEduOpen, examPeriodOfMonth: examPeriodOfMonth,
     fmtExamPeriod: fmtExamPeriod, getAutoQuizInfo: getAutoQuizInfo, getAutoExamDays: getAutoExamDays,
