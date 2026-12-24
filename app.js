@@ -1,5 +1,6 @@
-/* 생산4팀 도금교육 — app.js (v1.4.1)
+/* 생산4팀 도금교육 — app.js (v1.4.2)
  * ① 학습 자료(주간 공유) / ② 시험 응시(응시자별 문제 배정·자동 저장) / ③ 관리자(출제·명단·결과·월별 그래프·출력)
+ * v1.4.2: 학습 화면 슬림 정리 — 상단 배지(공개 회차·문제 수) 삭제 · 회차 칩/강의 카드 날짜 제거 · 카드·칩 컴팩트 · 주간 복사 버튼 삭제
  * v1.4.1: 자동 오픈 스케줄 규칙 변경 — 매월 1·2주 월요일 06:00 교육 누적 · 3주 월요일 06:00 시험(기본 2일) · 4·5주 없음 · 기본 시작일 2027-01-04
  * v1.4: 하단 고정 탭바 · 매월 1·2·3주 월요일 06:00 교육 누적 자동 오픈 · 4주 월요일 06:00 시험 자동 오픈(기본 2일)
  * 오프라인 단독 실행 + Google Apps Script(시트) 연동 지원. 외부 라이브러리 없음.
@@ -655,24 +656,6 @@
       session: state.settings.session
     };
   }
-  function buildWeeklySummaryText() {
-    var days = normDays(state.studyDays);
-    var link = studyLink(days);
-    var qcfg = studyCfgFromDays(days);
-    var lines = [];
-    lines.push('📚 [생산4팀 도금교육] ' + weekLabel(days) + ' (' + rangeLabel(days) + ')');
-    lines.push('');
-    days.forEach(function (d) {
-      var l = byDay(d); if (!l) return;
-      lines.push('■ ' + l.roundLabel + ' · ' + fmtMonthDay(l.date) + ' — ' + l.title.replace(/^\d+강:\s*/, ''));
-      lines.push('  ' + l.summary);
-      lines.push('  → ' + dayLink(d));
-      lines.push('');
-    });
-    lines.push('🔗 이번 주 학습 자료(도해 포함): ' + link);
-    lines.push('📝 이번 주 테스트 (' + qcfg.count + '문항): ' + quizLinkFrom(qcfg));
-    return lines.join('\n');
-  }
   function buildDayShareText(l) {
     var lines = [];
     lines.push('📚 [생산4팀 도금교육] ' + l.roundLabel + ' · ' + fmtMonthDay(l.date));
@@ -988,15 +971,13 @@
     var isAdmin = !!state.adminUnlocked;
     var banner = $('#studyAdminBanner');
     if (banner) banner.classList.toggle('hidden', !adminAll);
-    // 공유/복사 버튼은 관리자 PIN 해제 상태에서만 표시
-    var shareRow = $('#studyShareRow');
-    if (shareRow) shareRow.classList.toggle('hidden', !isAdmin);
+    var metaChips = $('#studyMetaChips');
 
     if (!allowed.length) {
       // 아직 공개된 회차가 없을 때
       $('#studyEmpty').classList.remove('hidden');
       $('#studySelectorCard').classList.add('hidden');
-      $('#studyMetaChips').innerHTML = '';
+      if (metaChips) { metaChips.innerHTML = ''; metaChips.classList.add('hidden'); }
       $('#studyList').innerHTML = '';
       $('#studyRangeLabel').textContent = '';
       var ed = $('#studyEmptyDesc');
@@ -1011,10 +992,12 @@
 
     if (!state.studyOpenDay || days.indexOf(state.studyOpenDay) < 0) state.studyOpenDay = days[0];
 
-    var activeCount = effectiveQuestions().filter(function (q) { return q.active; }).length;
-    $('#studyMetaChips').innerHTML = '<span class="chip chip-badge">📘 공개 ' + allowed.length + '회차</span>' +
-      '<span class="chip chip-badge">❓ 문제 ' + activeCount + '개</span>' +
-      (isAutoStudyMode() ? '<span class="chip chip-badge study-auto-chip">🤖 매월 1·2주 월요일 06:00 자동 누적 · 3주 시험</span>' : '');
+    // v1.4.2: '공개 N회차' · '문제 N개' 배지 삭제 (자동 오픈 안내 칩만 유지)
+    if (metaChips) {
+      var autoChip = isAutoStudyMode() ? '<span class="chip chip-badge study-auto-chip">🤖 매월 1·2주 월요일 06:00 자동 누적 · 3주 시험</span>' : '';
+      metaChips.innerHTML = autoChip;
+      metaChips.classList.toggle('hidden', !autoChip);
+    }
 
     // 주차 프리셋: 허용된(공개된) 회차만 표시하고, 버튼 범위도 공개 회차로 한정
     var w1 = allowed.filter(function (d) { return d <= 5; });
@@ -1025,12 +1008,11 @@
     if (allowed.length > 1) presetHtml += '<button type="button" class="chip' + (sameArr(allowed, days) ? ' active' : '') + '" data-week="all">전체 · ' + rangeLabel(allowed) + '</button>';
     $('#weekPresetChips').innerHTML = presetHtml;
 
-    // 회차 칩: 공개(허용)된 회차만 표시
+    // 회차 칩: 공개(허용)된 회차만 표시 (v1.4.2: 날짜 제거 · 한 줄 '1회차')
     $('#studyDayChips').innerHTML = LESSONS.filter(function (l) { return allowed.indexOf(l.day) >= 0; }).map(function (l) {
       var on = days.indexOf(l.day) >= 0;
-      var md = fmtMonthDay(l.date).split(' ')[0];
       return '<button type="button" class="day-chip' + (on ? ' active' : '') + '" data-day="' + l.day + '" aria-pressed="' + on + '">' +
-        '<span>' + l.day + '회차</span><span class="dc-sub">' + md + '</span></button>';
+        '<span>' + l.day + '회차</span></button>';
     }).join('');
 
     $('#studyRangeLabel').textContent = weekLabel(days) + ' · ' + rangeLabel(days) + ' · ' + days.length + '일';
@@ -1041,7 +1023,7 @@
       var html = '<article class="day-card' + (open ? ' open' : '') + '" data-day="' + l.day + '">' +
         '<button type="button" class="day-head" data-action="toggle-day" data-day="' + l.day + '" aria-expanded="' + open + '">' +
         '<span class="day-num">' + l.day + '</span>' +
-        '<span class="day-info"><span class="day-round">' + l.roundLabel + ' · ' + fmtMonthDay(l.date) + '</span>' +
+        '<span class="day-info"><span class="day-round">' + l.roundLabel + '</span>' +
         '<span class="day-title">' + esc(l.title) + '</span></span>' +
         '<span class="day-caret">▾</span></button>';
       if (open) {
@@ -2769,8 +2751,6 @@
     $('#studyDayChips').addEventListener('click', onStudyDayChipClick);
     $('#studyList').addEventListener('click', onStudyListClick);
     $('#btnStudyAdminExit').addEventListener('click', exitStudyAdminAll);
-    $('#btnCopyWeeklySummary').addEventListener('click', function () { if (!state.adminUnlocked) return; copyText(buildWeeklySummaryText(), weekLabel(normDays(state.studyDays)) + ' 카톡 요약을 복사했습니다'); });
-    $('#btnCopyWeeklyLink').addEventListener('click', function () { if (!state.adminUnlocked) return; copyText(studyLink(state.studyDays), '주간 학습 링크를 복사했습니다'); });
 
     // quiz intro (static inputs)
     var lineSel = $('#quizLineSelect');
