@@ -4,17 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
-  <meta name="description" content="TEAM 4 도금 기초 교육 — 주간 학습 자료, 온라인 시험, 결과 집계" />
-  <title>TEAM 4 도금 기초 교육</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="생산 4팀 도금 기초교육 — 주간 학습 자료, 온라인 시험, 결과 집계" />
+  <title>생산4팀 도금교육</title>
+  <link rel="manifest" href="manifest.webmanifest?v=1.4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="생산4팀 도금교육" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.4" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1.4" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1.4" />
+  <link rel="icon" type="image/png" href="favicon.png?v=1.4" />
+  <link rel="stylesheet" href="style.css?v=1.4" />
 </head>
 <body>
   <div class="app" id="app">
     <header class="topbar no-print">
       <div class="brand">
-        <div class="brand-badge" aria-hidden="true">4</div>
+        <img class="brand-logo" src="icons/icon-192.png?v=1.4" alt="생산4팀 도금교육" width="40" height="40" />
         <div class="brand-text">
-          <h1>TEAM 4 도금 기초 교육</h1>
+          <h1>생산 4팀 도금 기초교육</h1>
         </div>
       </div>
       <div class="topbar-right">
@@ -22,12 +31,6 @@
         <span id="connBadge" class="badge badge-local" title="저장 방식">로컬 모드</span>
       </div>
     </header>
-
-    <nav class="tabs no-print" id="tabs" aria-label="화면 전환">
-      <button type="button" class="tab" data-tab="study">📚 <span>학습 자료</span></button>
-      <button type="button" class="tab" data-tab="quiz">📝 <span>시험 응시</span></button>
-      <button type="button" class="tab" data-tab="admin" id="tabAdmin">📊 <span>관리자</span></button>
-    </nav>
 
     <main>
       <!-- ===================== ① 학습 자료 ===================== -->
@@ -44,6 +47,7 @@
         <div id="studyEmpty" class="card empty-card hidden">
           <div class="empty-icon" aria-hidden="true">📭</div>
           <h3>현재 공개된 교육 자료가 없습니다.</h3>
+          <p class="hint" id="studyEmptyDesc"></p>
         </div>
 
         <div class="card" id="studySelectorCard">
@@ -164,6 +168,25 @@
             <h2>📚 팀원 공개 교육 회차 설정</h2>
             <span class="muted small" id="studyPublishSummary"></span>
           </div>
+          <div class="auto-box" id="autoStudyBox">
+            <div class="auto-row">
+              <span class="auto-title">🤖 교육 자동 오픈 <span class="auto-state" id="autoStudyState">ON</span></span>
+              <button type="button" class="btn ghost small" id="btnToggleAutoStudy">자동 오픈 끄기</button>
+            </div>
+            <div class="auto-line auto-main-line" id="autoStudyInfo"></div>
+            <div class="auto-line" id="autoStudyNext"></div>
+            <div class="auto-row auto-row-gap">
+              <label class="auto-inline-field">
+                <span>기준 시작일</span>
+                <input type="date" id="setAutoStudyStart" />
+              </label>
+              <button type="button" class="btn ghost small" id="btnSaveAutoStart">기준 저장</button>
+            </div>
+            <div class="auto-line override-line hidden" id="studyOverrideInfo">
+              <span id="studyOverrideText">✋ 수동 공개 범위 적용 중</span>
+              <button type="button" class="mini-btn" id="btnStudyAutoRestore">자동으로 되돌리기</button>
+            </div>
+          </div>
           <label class="field-label">빠른 선택</label>
           <div id="publishPresets" class="chips"></div>
           <label class="field-label">공개할 회차 (1~10회차)</label>
@@ -185,27 +208,53 @@
               <h3>🕒 시험 진행 상태</h3>
               <span class="badge badge-local" id="quizPeriodBadge">대기 중</span>
             </div>
-            <div class="btn-row">
-              <button type="button" class="btn ghost" id="btnQuizOpenToggle" aria-pressed="false">⚪ 시험 대기 중 (닫힘)</button>
+
+            <div class="auto-box" id="autoQuizBox">
+              <div class="auto-row">
+                <span class="auto-title">🤖 시험 자동 오픈 <span class="auto-state" id="autoQuizState">ON</span></span>
+                <button type="button" class="btn ghost small" id="btnToggleAutoQuiz">자동 오픈 끄기</button>
+              </div>
+              <div class="auto-line auto-main-line" id="autoQuizNext"></div>
+              <div class="auto-line" id="autoQuizScope"></div>
+              <div class="auto-line" id="autoQuizMonth"></div>
+              <div class="auto-row auto-row-gap">
+                <label class="auto-inline-field">
+                  <span>시험 기간(일)</span>
+                  <input type="number" id="setQuizDurationDays" min="1" max="14" step="1" />
+                </label>
+                <button type="button" class="btn ghost small" id="btnSaveQuizDuration">기간 저장</button>
+              </div>
+              <div class="auto-line override-line hidden" id="quizOverrideInfo">
+                <span>✋ 수동 설정 적용 중</span>
+                <button type="button" class="mini-btn" id="btnQuizAutoRestore">자동 스케줄로 되돌리기</button>
+              </div>
             </div>
-            <label class="field-label">시험 기간 (비워 두면 제한 없음)</label>
-            <div class="form-grid quiz-period-grid">
-              <label class="field">
-                <span>시작 일시</span>
-                <input type="datetime-local" id="setQuizOpenAt" />
-              </label>
-              <label class="field">
-                <span>종료 일시</span>
-                <input type="datetime-local" id="setQuizCloseAt" />
-              </label>
+
+            <div class="manual-box">
+              <div class="manual-head">수동 제어 <span class="muted small">— 수동으로 열거나 기간을 저장하면 자동 스케줄보다 우선합니다</span></div>
+              <div class="btn-row">
+                <button type="button" class="btn ghost" id="btnQuizOpenToggle" aria-pressed="false">⚪ 시험 대기 중 (닫힘)</button>
+              </div>
+              <label class="field-label">시험 기간 (비워 두면 제한 없음)</label>
+              <div class="form-grid quiz-period-grid">
+                <label class="field">
+                  <span>시작 일시</span>
+                  <input type="datetime-local" id="setQuizOpenAt" />
+                </label>
+                <label class="field">
+                  <span>종료 일시</span>
+                  <input type="datetime-local" id="setQuizCloseAt" />
+                </label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="btnSaveQuizPeriod">💾 시험 기간 저장</button>
+                <button type="button" class="btn ghost small" id="btnClearQuizPeriod">기간 비우기</button>
+              </div>
+              <p class="hint" id="quizPeriodSummary"></p>
             </div>
-            <div class="btn-row">
-              <button type="button" class="btn primary" id="btnSaveQuizPeriod">💾 시험 기간 저장</button>
-              <button type="button" class="btn ghost small" id="btnClearQuizPeriod">기간 비우기</button>
-            </div>
-            <p class="hint" id="quizPeriodSummary"></p>
           </div>
           <label class="field-label">출제 범위 (회차 선택)</label>
+          <p class="hint auto-scope-note hidden" id="quizScopeAutoNote"></p>
           <div id="adminDayChips" class="day-grid" role="group" aria-label="출제 범위"></div>
           <label class="field-label">문항 수 빠른 선택</label>
           <div id="countPresets" class="chips count-presets" role="group" aria-label="문항 수 빠른 선택"></div>
@@ -388,14 +437,29 @@
       </section>
     </main>
 
+    <nav class="tabbar no-print" id="tabs" aria-label="화면 전환">
+      <button type="button" class="tabbtn active" data-tab="study" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>학습 자료</span>
+      </button>
+      <button type="button" class="tabbtn" data-tab="quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+        <span>시험 응시</span>
+      </button>
+      <button type="button" class="tabbtn" data-tab="admin" id="tabAdmin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20V11M12 20V4M17 20v-6"/></svg>
+        <span>관리자</span>
+      </button>
+    </nav>
+
     <footer class="foot no-print">
-      TEAM 4 도금 기초 교육 · <span id="footVersion"></span>
+      생산 4팀 도금교육 · <span id="footVersion"></span>
     </footer>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/lessons-plating.js"></script>
-  <script src="app.js"></script>
+  <script src="data/lessons-plating.js?v=1.4"></script>
+  <script src="app.js?v=1.4"></script>
 </body>
 </html>

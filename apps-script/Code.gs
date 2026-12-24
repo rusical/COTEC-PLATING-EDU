@@ -1,10 +1,10 @@
 /**
- * TEAM 4 도금 기초 교육 — Google Apps Script 백엔드 (무료)
+ * 생산4팀 도금교육 — Google Apps Script 백엔드 (무료) · v1.4
  *
  * 사용 시트 탭(자동 생성)
  *  - 응시결과 : timestamp, month, name, line, days, count, correct, score, set, session, id
  *  - 응시자명단 : name, line, updatedAt
- *  - 설정 : key, value (days, count, seats, session, preventRetake, studyDays, customQuestions, editedQuestions, disabledQuestionIds, quizOpen, quizOpenAt, quizCloseAt, updatedAt)
+ *  - 설정 : key, value (days, count, seats, session, preventRetake, studyDays, customQuestions, editedQuestions, disabledQuestionIds, quizOpen, quizOpenAt, quizCloseAt, autoStudySchedule, autoStudyStart, studyManualOverride, autoQuizSchedule, quizDurationDays, quizManualOverride, updatedAt)
  *
  * 지원 API
  *  GET  ?action=ping[&callback=fn]                 연결 확인
@@ -130,7 +130,7 @@ function doGet(e) {
   try {
     ensureAll_();
     if (action === 'ping') {
-      out = { ok: true, app: 'COTEC_PLATING_EDU', version: '1.3', rows: getResults_().length, roster: getRoster_().length, time: new Date().toISOString() };
+      out = { ok: true, app: 'COTEC_PLATING_EDU', version: '1.4', rows: getResults_().length, roster: getRoster_().length, time: new Date().toISOString() };
     } else if (action === 'list') {
       out = { ok: true, results: getResults_() };
     } else if (action === 'roster') {
@@ -141,11 +141,11 @@ function doGet(e) {
       ['days', 'studyDays', 'customQuestions', 'editedQuestions', 'disabledQuestionIds'].forEach(function (k) {
         if (c[k] != null && c[k] !== '') { try { c[k] = JSON.parse(c[k]); } catch (err) {} }
       });
-      ['count', 'seats'].forEach(function (k) { if (c[k] != null && c[k] !== '') c[k] = Number(c[k]) || undefined; });
-      ['quizOpen', 'preventRetake'].forEach(function (k) {
+      ['count', 'seats', 'quizDurationDays'].forEach(function (k) { if (c[k] != null && c[k] !== '') c[k] = Number(c[k]) || undefined; });
+      ['quizOpen', 'preventRetake', 'autoStudySchedule', 'autoQuizSchedule', 'studyManualOverride', 'quizManualOverride'].forEach(function (k) {
         if (c[k] != null && c[k] !== '') c[k] = (c[k] === true || String(c[k]).toLowerCase() === 'true');
       });
-      ['quizOpenAt', 'quizCloseAt'].forEach(function (k) {
+      ['quizOpenAt', 'quizCloseAt', 'autoStudyStart'].forEach(function (k) {
         if (c[k] == null) c[k] = '';
         else c[k] = String(c[k]).trim();
       });
@@ -210,13 +210,13 @@ function doPost(e) {
       var csh = ensureSheet_(SHEET_CONFIG, ['key', 'value']);
       var clast = csh.getLastRow();
       if (clast >= 2) csh.getRange(2, 1, clast - 1, 2).clearContent();
-      var keys = ['days', 'count', 'seats', 'session', 'preventRetake', 'studyDays', 'customQuestions', 'editedQuestions', 'disabledQuestionIds', 'quizOpen', 'quizOpenAt', 'quizCloseAt', 'updatedAt'];
+      var keys = ['days', 'count', 'seats', 'session', 'preventRetake', 'studyDays', 'customQuestions', 'editedQuestions', 'disabledQuestionIds', 'quizOpen', 'quizOpenAt', 'quizCloseAt', 'autoStudySchedule', 'autoStudyStart', 'studyManualOverride', 'autoQuizSchedule', 'quizDurationDays', 'quizManualOverride', 'updatedAt'];
       var crows = [];
       keys.forEach(function (k) {
         if (k === 'updatedAt') { crows.push([k, new Date().toISOString()]); return; }
         if (cfg[k] === undefined || cfg[k] === null) return;
-        if (k === 'quizOpen') { crows.push([k, (cfg[k] === true || String(cfg[k]).toLowerCase() === 'true') ? 'true' : 'false']); return; }
-        if (k === 'quizOpenAt' || k === 'quizCloseAt') { crows.push([k, String(cfg[k] == null ? '' : cfg[k]).trim()]); return; }
+        if (k === 'quizOpen' || k === 'preventRetake' || k === 'autoStudySchedule' || k === 'autoQuizSchedule' || k === 'studyManualOverride' || k === 'quizManualOverride') { crows.push([k, (cfg[k] === true || String(cfg[k]).toLowerCase() === 'true') ? 'true' : 'false']); return; }
+        if (k === 'quizOpenAt' || k === 'quizCloseAt' || k === 'autoStudyStart') { crows.push([k, String(cfg[k] == null ? '' : cfg[k]).trim()]); return; }
         crows.push([k, typeof cfg[k] === 'object' ? JSON.stringify(cfg[k]) : String(cfg[k])]);
       });
       if (crows.length) csh.getRange(2, 1, crows.length, 2).setValues(crows);

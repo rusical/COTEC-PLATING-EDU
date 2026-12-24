@@ -1,7 +1,17 @@
-# TEAM 4 도금 기초 교육 (웹앱 v1.3)
+# 생산4팀 도금교육 (TEAM 4 도금 기초교육 웹앱 v1.4)
 
 도금 기초 이론 1~10회차 학습 자료와 온라인 시험, 문제은행 관리, 응시 결과 집계를 하나로 묶은 **무료 오프라인/온라인 웹앱**입니다.
 외부 라이브러리·유료 서비스 없이 **GitHub Pages(정적 호스팅) + Google Sheets/Apps Script(무료 저장소)** 만으로 동작합니다.
+
+## v1.4 변경 사항
+- 🏷️ **앱 이름·헤더·PWA** — 앱 이름은 `생산4팀 도금교육`(`<title>`, `manifest.webmanifest`, `apple-mobile-web-app-title`), 최상단 헤더는 `생산 4팀 도금 기초교육`. `manifest.webmanifest` · `icons/icon-192.png` · `icons/icon-512.png` · `icons/apple-touch-icon.png` · `favicon.png`를 `?v=1.4`로 연결하고 헤더 좌상단 로고에도 사용합니다.
+- 🎨 **앱 아이콘** — TEAM 4 적층 마름모 아이콘 그대로, **최상단 마름모만 빨간색(`#ef4444`)**으로 변경하고 라벨을 `생산4팀 도금교육`으로 정리했습니다.
+- 📱 **하단 고정 탭바** — 상단 탭(학습 자료 / 시험 응시 / 관리자)을 TEAM 4와 같은 스타일의 **화면 최하단 고정 탭바**(화이트 배경 · 상단 1px 테두리 · 라인 아이콘 위 + 라벨 아래 · 선택 탭 틸 `#0f766e` · `env(safe-area-inset-bottom)`)로 옮겼습니다. 팀원은 `학습 자료 · 시험 응시` 2탭(우측 상단 작은 `🔒 관리자` 링크 유지), 관리자 PIN 해제 시 `관리자` 탭이 추가됩니다.
+- 🤖 **자동 오픈 스케줄 (KST 기준)** — 매월 `1·2·3번째 월요일 06:00`에 교육 자료가 **1회차씩 누적** 자동 공개되고, `4번째 월요일 06:00`에 시험이 자동으로 열려 `quizDurationDays`일(기본 2일, 예: 월 06:00 ~ 수 05:59) 뒤 자동 마감됩니다. `5번째 월요일`은 생략합니다.
+  - 자동 모드의 시험 출제 범위는 그 시점까지 누적 공개된 회차 전체이며 월이 지날수록 누적됩니다(세션도 시험 월 `YYYY-MM`으로 자동 적용).
+  - 기준 시작일 `autoStudyStart` 기본값은 `2026-12-07`(12월 1주차 월요일) — 12/28(4주차) 시험이 12월 1~3주 교육(1~3회차)으로 열립니다. 관리자 화면에서 언제든 바꿀 수 있습니다.
+  - 관리자 `📚 팀원 공개 교육 회차 설정` / `🕒 시험 진행 상태`에서 `자동 오픈 ON/OFF` · `기준 시작일` · `시험 기간(일)` · `이번 달 일정` · `다음 자동 오픈일` · `누적 출제 범위`를 확인·변경할 수 있고, 공개 범위 저장 · 수동 시험 열기 · 수동 기간 저장을 하면 **수동 설정이 자동 스케줄보다 우선**합니다(`자동으로 되돌리기` 버튼).
+- ⚠️ **Apps Script 재배포 필요** — `apps-script/Code.gs`에 `autoStudySchedule`, `autoStudyStart`, `studyManualOverride`, `autoQuizSchedule`, `quizDurationDays`, `quizManualOverride` 키를 추가하고 `version: '1.4'`로 올렸습니다. 쓰던 웹 앱 URL을 그대로 쓰려면 스프레드시트의 Apps Script에 새 `Code.gs`를 붙여넣고 **배포 → 배포 관리 → 수정(연필) → 버전: 새 버전 → 배포** 하세요(URL은 그대로).
 
 ## v1.3 변경 사항
 - 🕒 **시험 진행 상태 · 시험 기간 제어** — 관리자 `출제 설정` 상단에 `🟢 시험 진행 중 (열림)` / `⚪ 시험 대기 중 (닫힘)` 토글(기본값 닫힘)과 `시작 일시`·`종료 일시` 입력을 추가했습니다. 토글·기간 저장 시 `localStorage`와 Google 시트 `saveConfig`(`quizOpen`, `quizOpenAt`, `quizCloseAt`)에 즉시 반영됩니다. 팀원 `📝 시험 응시`는 **`quizOpen === true`이고 시작 일시가 지났으며 종료 일시가 지나지 않았을 때만** 응시 화면(드롭다운·`시험 시작`)이 열리고, 그 외에는 안내 카드만 표시됩니다(`현재 진행 중인 시험이 없습니다.` / `시험 기간 전입니다. (시작: …)` / `시험 기간이 마감되었습니다.`). `?mode=quiz` 링크로 들어와도 동일하게 차단됩니다. 관리자 PIN 해제 상태에서는 닫혀 있어도 `👀 관리자 미리보기 (팀원 차단됨)` 배지와 함께 테스트할 수 있습니다.
@@ -21,25 +31,28 @@
 - ☁️ **시트 설정 자동 반영** — `GET ?action=config`의 `days` / `count` / `seats` / `session`이 시험 응시 기본값으로 자동 적용되고, URL 파라미터가 명시된 항목은 URL이 우선합니다. `studyDays`와 문제은행 diff도 `설정` 탭에 함께 저장되어 팀원이 링크를 열면 커스텀 문제은행을 그대로 받습니다.
 - ⚠️ **Apps Script 재배포 필요** — `apps-script/Code.gs`가 `설정` 탭에 `studyDays`, `customQuestions`, `editedQuestions`, `disabledQuestionIds`를 저장하도록 확장되었습니다. 쓰던 웹 앱 URL을 그대로 쓰려면 스프레드시트의 Apps Script에 새 `Code.gs`를 붙여넣고 **배포 → 배포 관리 → 수정(연필) → 버전: 새 버전 → 배포** 하세요(URL은 그대로).
 
-## 화면 구성 (3개 모드)
+## 화면 구성 (3개 모드 · 하단 고정 탭바)
 | 모드 | 주소 예시 | 내용 |
 |---|---|---|
-| 📚 학습 자료 | `?mode=study` (또는 `?mode=study&days=1,2,3,4,5`) | 1~10회차 도금 이론(도해 이미지·단계별 설명·현장 팁). `days`가 없으면 관리자가 공개한 회차만 표시. 주차/회차 선택. 카톡 요약 텍스트·주간 학습 링크 복사와 회차별 공유 버튼은 관리자에게만 표시. |
+| 📚 학습 자료 | `?mode=study` (또는 `?mode=study&days=1,2,3,4,5`) | 1~10회차 도금 이론(도해 이미지·단계별 설명·현장 팁). 자동 오픈 모드에서는 매월 1·2·3주 월요일 06:00에 누적 공개된 회차가 표시됩니다(수동 공개 범위 설정이 있으면 그 범위 우선). 주차/회차 선택. 카톡 요약 텍스트·주간 학습 링크 복사와 회차별 공유 버튼은 관리자에게만 표시. |
 | 📝 시험 응시 | `?mode=quiz&days=1,2,3,4,5&count=10&seats=10&session=2026-W52` | 관리자가 시험을 열고(기간 내) 있을 때만 응시 화면 표시. 응시자 명단에서 라인별 드롭다운으로 이름 선택(또는 직접 입력) → 시험 시작. 정원(seats) 안에서 **응시자마다 서로 다른 문항**이 자동 배정되고, 제출 즉시 채점·문항별 해설 표시. 진행 중 `응시 취소` 가능. 결과는 Google 시트(미연결 시 이 기기)에 자동 저장. |
 | 📊 관리자 | `?mode=admin` (PIN 잠금) | 시험 진행 상태(열림/닫힘)·시험 기간, 팀원 공개 교육 회차 설정, 출제 범위·문항 수·총 응시 인원·세션 설정, 문제은행 관리, 카톡 시험 링크/공지문 복사, 응시자 명단 관리, Google 시트 연동, 결과 테이블, 월별 그래프 2종, CSV/PNG/인쇄(PDF) 출력, 샘플 데모 데이터. |
 
 ## 파일 구조
 ```
-index.html                  진입 화면 (3개 탭 + PIN 잠금 화면 + 문제 편집 모달)
-style.css                   밝은 틸 테마 · 모바일 카톡 인앱 최적화 · @media print A4 보고서
-app.js                      학습/시험/관리자 로직, PIN 해시 검증(SHA-256), 공개 회차 필터,
+index.html                  진입 화면 (하단 고정 탭바 + PIN 잠금 화면 + 문제 편집 모달)
+style.css                   밝은 틸 테마 · 하단 고정 탭바(TEAM 4 스타일) · 모바일 카톡 인앱 최적화 · @media print A4 보고서
+app.js                      학습/시험/관리자 로직, PIN 해시 검증(SHA-256), 자동 오픈 스케줄(KST),
                             문제은행 diff, 문제 배정 알고리즘, Canvas 그래프, CSV·PNG 출력
+manifest.webmanifest        PWA 매니페스트 (name/short_name: 생산4팀 도금교육)
+icons/icon-192.png · icons/icon-512.png · icons/apple-touch-icon.png · favicon.png
+                            TEAM 4 적층 마름모 아이콘(최상단 마름모 빨간색) + '생산4팀 도금교육' 라벨
 data/lessons-plating.js     1~10회차 도금 이론 + 기본 문제은행 50문항(회차당 5문항, 4지선다)
 images/day-1..10.png        회차별 도해 이미지
 apps-script/Code.gs         Google Apps Script 백엔드 (응시결과·응시자명단·설정 시트 자동 생성, JSON/JSONP, CORS 대응 POST)
 apps-script/SETUP_GUIDE.md  시트 연동 4단계 안내 (로컬 배포 패키지에 포함 · 실명 명단 시드 포함이므로 공개 저장소에는 올리지 않음)
 private/                    응시자 명단 시드(실명) — 공개 저장소에 절대 올리지 않음
-_build/                     데이터 생성 스크립트 · GAS 모의 테스트 · Playwright 검증 스크립트(공개 저장소 제외)
+_build/                     데이터·아이콘 생성 스크립트 · GAS 모의 테스트 · Playwright 검증 스크립트(공개 저장소 제외)
 shots/                      Playwright 검증 캡처
 ```
 
@@ -61,7 +74,9 @@ shots/                      Playwright 검증 캡처
 | `customQuestions` | 관리자가 직접 추가한 문제 (전체 내용) |
 | `editedQuestions` | 기본 문제 수정분 diff (예: `{"d1q1":{"answerIndex":2}}`) |
 | `disabledQuestionIds` | 출제에서 제외한 문제 id 목록 |
-| `quizOpen`, `quizOpenAt`, `quizCloseAt` | 시험 진행 상태(열림/닫힘)와 응시 가능 기간(시작·종료 일시, 비우면 제한 없음) |
+| `quizOpen`, `quizOpenAt`, `quizCloseAt` | 수동 시험 진행 상태(열림/닫힘)와 응시 가능 기간(시작·종료 일시, 비우면 제한 없음) |
+| `autoStudySchedule`, `autoStudyStart`, `studyManualOverride` | 교육 자료 자동 오픈 ON/OFF(기본 ON), 기준 시작일(기본 `2026-12-07`), 수동 공개 범위 우선 여부 |
+| `autoQuizSchedule`, `quizDurationDays`, `quizManualOverride` | 시험 자동 오픈 ON/OFF(기본 ON), 시험 기간 일수(기본 2일), 수동 시험 설정 우선 여부 |
 
 ## 문제 배정 방식
 - 출제 범위(days)의 **활성 문제**(기본 + 직접 추가 − 비활성) 풀을 세션 시드로 섞고, 좌석(응시 인원)마다 **사용 횟수가 가장 적은 문제부터** 고르며 한 사람 안에서 문제가 겹치지 않게 배정합니다.
