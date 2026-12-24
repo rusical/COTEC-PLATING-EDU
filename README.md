@@ -1,7 +1,12 @@
-# 생산4팀 도금교육 (TEAM 4 도금 기초교육 웹앱 v1.4.2)
+# TEAM 4 EDU (생산 4팀 도금 기초교육 웹앱 v1.4.3)
 
 도금 기초 이론 1~10회차 학습 자료와 온라인 시험, 문제은행 관리, 응시 결과 집계를 하나로 묶은 **무료 오프라인/온라인 웹앱**입니다.
 외부 라이브러리·유료 서비스 없이 **GitHub Pages(정적 호스팅) + Google Sheets/Apps Script(무료 저장소)** 만으로 동작합니다.
+
+## v1.4.3 변경 사항 (앱 이름·아이콘 라벨 교체)
+- 🎨 **아이콘 라벨 `TEAM 4 EDU`** — 기존 아이콘 디자인(최상단 빨간 마름모 + 블루/민트 적층 + 어두운 틸 배경) 그대로, 하단 라벨만 `생산4팀 도금교육` → **`TEAM 4 EDU`**(굵은 영문 산세리프)로 교체해 `icons/icon-512.png` · `icon-192.png` · `apple-touch-icon.png` · `favicon.png`를 모두 다시 만들었습니다.
+- 🏷️ **앱 이름 `TEAM 4 EDU`** — `manifest.webmanifest`의 `name`/`short_name`, `<title>`, `apple-mobile-web-app-title`, 헤더 로고 `alt`, 푸터, `PLATING_META.title`을 `TEAM 4 EDU`로 바꾸고 에셋 캐시 버스터를 `?v=1.4.3`으로 올렸습니다(홈 화면 아이콘 이름 변경은 기존에 추가한 아이콘을 지우고 다시 추가해야 반영됩니다).
+- ♻️ **Apps Script 재배포 불필요** — `Code.gs`는 v1.4.1과 동일합니다.
 
 ## v1.4.2 변경 사항 (학습 화면 슬림 정리 · UI만 변경)
 - 🧹 **학습 자료 상단 정리** — `📚 주간 도금 교육 자료` 아래의 `📘 공개 N회차` · `❓ 문제 N개` 배지 2개를 삭제하고, 상단 카드의 상하 패딩도 슬림하게 줄였습니다(자동 오픈 안내 칩만 자동 모드에서 작게 표시).
@@ -61,9 +66,9 @@ index.html                  진입 화면 (하단 고정 탭바 + PIN 잠금 화
 style.css                   밝은 틸 테마 · 하단 고정 탭바(TEAM 4 스타일) · 모바일 카톡 인앱 최적화 · @media print A4 보고서
 app.js                      학습/시험/관리자 로직, PIN 해시 검증(SHA-256), 자동 오픈 스케줄(KST),
                             문제은행 diff, 문제 배정 알고리즘, Canvas 그래프, CSV·PNG 출력
-manifest.webmanifest        PWA 매니페스트 (name/short_name: 생산4팀 도금교육)
+manifest.webmanifest        PWA 매니페스트 (name/short_name: TEAM 4 EDU)
 icons/icon-192.png · icons/icon-512.png · icons/apple-touch-icon.png · favicon.png
-                            TEAM 4 적층 마름모 아이콘(최상단 마름모 빨간색) + '생산4팀 도금교육' 라벨
+                            TEAM 4 적층 마름모 아이콘(최상단 마름모 빨간색) + 'TEAM 4 EDU' 라벨
 data/lessons-plating.js     1~10회차 도금 이론 + 기본 문제은행 50문항(회차당 5문항, 4지선다)
 images/day-1..10.png        회차별 도해 이미지
 apps-script/Code.gs         Google Apps Script 백엔드 (응시결과·응시자명단·설정 시트 자동 생성, JSON/JSONP, CORS 대응 POST)
