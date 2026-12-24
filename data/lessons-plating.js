@@ -1,6 +1,6 @@
 /* TEAM 4 도금 기초 교육 — 학습 자료 + 문제은행 (자동 생성: 2026-12-24) */
 window.PLATING_META = {
-  "version": "1.1",
+  "version": "1.2",
   "built": "2026-12-24",
   "title": "TEAM 4 도금 기초 교육",
   "totalLessons": 10,

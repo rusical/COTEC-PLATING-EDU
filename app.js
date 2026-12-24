@@ -258,7 +258,7 @@
     } catch (e) { return '2026-W52'; }
   }
   function defaultSettings() {
-    return { days: [1, 2, 3, 4, 5], count: 5, seats: 10, session: defaultSession(), api: '', preventRetake: true, studyDays: [] };
+    return { days: [1, 2, 3, 4, 5], count: 10, seats: 10, session: defaultSession(), api: '', preventRetake: true, studyDays: [] };
   }
   function defaultQbank() {
     return { customQuestions: [], editedQuestions: {}, disabledQuestionIds: [] };
@@ -331,7 +331,7 @@
     var d = defaultSettings();
     state.settings = Object.assign(d, raw.settings || {});
     state.settings.days = normDays(state.settings.days);
-    state.settings.count = clampInt(state.settings.count, 1, 50, 5);
+    state.settings.count = clampInt(state.settings.count, 1, 50, 10);
     state.settings.seats = clampInt(state.settings.seats, 1, 500, 10);
     state.settings.session = String(state.settings.session || '').trim() || d.session;
     state.settings.api = String(state.settings.api || '').trim();
@@ -770,8 +770,7 @@
 
     var activeCount = effectiveQuestions().filter(function (q) { return q.active; }).length;
     $('#studyMetaChips').innerHTML = '<span class="chip chip-badge">📘 공개 ' + allowed.length + '회차</span>' +
-      '<span class="chip chip-badge">❓ 문제 ' + activeCount + '개</span>' +
-      '<span class="chip chip-badge">🧪 도금 이론만</span>';
+      '<span class="chip chip-badge">❓ 문제 ' + activeCount + '개</span>';
 
     // 주차 프리셋: 허용된(공개된) 회차만 표시하고, 버튼 범위도 공개 회차로 한정
     var w1 = allowed.filter(function (d) { return d <= 5; });
@@ -818,11 +817,14 @@
       return html;
     }).join('');
 
-    var hint = isHttp()
-      ? '주간 학습 링크를 카톡에 붙여넣으면 이 범위의 자료가 바로 열립니다.'
-      : '⚠️ 지금은 로컬 파일로 열려 있어 링크가 카톡에서 열리지 않습니다. GitHub Pages 주소로 열면 링크가 그대로 작동합니다.';
-    if (adminAll) hint += ' (관리자 전체 보기 중 — 팀원에게는 공개 범위만 보입니다)';else if (state.urlStudyDays) hint += ' (링크로 받은 범위만 표시 중)';else hint += ' (관리자가 공개한 회차만 표시됩니다)'; 
-    $('#studyLinkHint').textContent = hint;
+    var hintEl = $('#studyLinkHint');
+    if (!isHttp()) {
+      hintEl.classList.remove('hidden');
+      hintEl.textContent = '⚠️ 로컬 파일로 열려 있습니다. GitHub Pages 주소로 열면 링크가 작동합니다.';
+    } else {
+      hintEl.classList.add('hidden');
+      hintEl.textContent = '';
+    }
   }
 
   function onStudyListClick(e) {
@@ -862,10 +864,6 @@
   }
 
   // ================================================================== QUIZ
-  function getRosterLines() {
-    var present = LINES.filter(function (ln) { return state.roster.some(function (r) { return r.line === ln; }); });
-    return ['전체'].concat(present);
-  }
   function currentlySelectedPerson() {
     var q = state.quiz;
     if (q.manual || !state.roster.length) {
@@ -894,69 +892,67 @@
     var effCount = Math.max(1, Math.min(cfg.count, pool.length || 1));
     var q = state.quiz;
 
-    $('#quizIntroDesc').innerHTML = '이름을 선택하고 시작하세요. 같은 문제가 겹치지 않도록 <b>응시자마다 다른 ' + effCount + '문항</b>이 자동 배정됩니다.';
     $('#quizInfoChips').innerHTML =
       '<span class="chip chip-badge">📘 ' + rangeLabel(cfg.days) + '</span>' +
       '<span class="chip chip-badge">✏️ ' + effCount + '문항</span>' +
       '<span class="chip chip-badge">👥 정원 ' + cfg.seats + '명</span>' +
       '<span class="chip chip-badge">🗓️ ' + esc(cfg.session) + '</span>';
 
-    // 라인 필터 칩
-    var lines = getRosterLines();
-    if (lines.indexOf(q.linePick) < 0) q.linePick = '전체';
-    $('#quizLineChips').innerHTML = state.roster.length ? lines.map(function (ln) {
-      return '<button type="button" class="chip small-chip' + (q.linePick === ln ? ' active' : '') + '" data-qline="' + esc(ln) + '">' + esc(ln) + '</button>';
-    }).join('') : '';
-
-    // 명단 선택
-    var rosterArea = $('#quizRosterList');
+    // 응시자 명단 → 라인별 optgroup 드롭다운
+    var hasRoster = state.roster.length > 0;
+    var sel = $('#quizRosterSelect');
     var emptyEl = $('#quizRosterEmpty');
-    $('#quizRosterCount').textContent = state.roster.length ? (state.roster.length + '명 등록') : '';
-    if (state.roster.length) {
-      var list = state.roster.filter(function (r) { return q.linePick === '전체' || r.line === q.linePick; });
-      rosterArea.innerHTML = list.map(function (r) {
-        var done = !!findSubmitted(r.name, cfg.session);
-        var sel = !q.manual && q.pick === r.id;
-        return '<button type="button" class="pick-btn' + (sel ? ' selected' : '') + (done ? ' done' : '') + '" data-pick="' + esc(r.id) + '">' +
-          '<span>' + esc(r.name) + '</span><small>' + esc(r.line) + '</small></button>';
-      }).join('') || '<div class="hint-box">이 라인에 등록된 응시자가 없습니다.</div>';
+    $('#quizRosterCount').textContent = hasRoster ? (state.roster.length + '명') : '';
+    if (hasRoster) {
+      var opts = '<option value="">응시자를 선택하세요</option>';
+      LINES.forEach(function (ln) {
+        var list = state.roster.filter(function (r) { return r.line === ln; });
+        if (!list.length) return;
+        opts += '<optgroup label="' + esc(ln) + '">';
+        list.forEach(function (r) {
+          var done = !!findSubmitted(r.name, cfg.session);
+          opts += '<option value="' + esc(r.id) + '">' + esc(r.name) + (done ? ' (응시완료)' : '') + '</option>';
+        });
+        opts += '</optgroup>';
+      });
+      opts += '<option value="__manual__">명단에 없음 (직접 입력)</option>';
+      sel.innerHTML = opts;
+      var curVal = q.manual ? '__manual__' : (q.pick || '');
+      var exists = Array.prototype.some.call(sel.options, function (o) { return o.value === curVal; });
+      sel.value = exists ? curVal : '';
+      sel.classList.remove('hidden');
       emptyEl.classList.add('hidden');
+      emptyEl.textContent = '';
     } else {
-      rosterArea.innerHTML = '';
+      sel.innerHTML = '';
+      sel.classList.add('hidden');
       emptyEl.classList.remove('hidden');
-      emptyEl.innerHTML = '아직 등록된 명단이 없습니다. 아래에 <b>이름을 직접 입력</b>해 주세요.<br><span class="muted">(관리자 → 응시자 명단 관리에서 명단을 추가하면 1탭으로 선택할 수 있습니다.)</span>';
+      emptyEl.textContent = '등록된 명단이 없습니다. 이름을 직접 입력하세요.';
     }
 
-    var manualVisible = q.manual || !state.roster.length;
+    var manualVisible = q.manual || !hasRoster;
     $('#quizManualArea').classList.toggle('hidden', !manualVisible);
-    $('#btnQuizManualToggle').textContent = q.manual ? '← 명단에서 선택하기' : '✏️ 명단에 없으면 직접 입력';
-    $('#btnQuizManualToggle').classList.toggle('hidden', !state.roster.length);
+    var nameInput = $('#quizNameInput');
+    if (document.activeElement !== nameInput) nameInput.value = q.manualName || '';
+    $('#quizLineSelect').value = q.manualLine || '기타';
 
     updateQuizSelectionUI();
   }
   function updateQuizSelectionUI() {
     var q = state.quiz, cfg = state.quizCfg;
     var p = currentlySelectedPerson();
-    var selBox = $('#quizSelectedBox');
-    selBox.innerHTML = p
-      ? '선택한 응시자: <b>' + esc(p.name) + '</b> <span class="line-tag line-' + esc(p.line) + '">' + esc(p.line) + '</span>'
-      : '<span class="muted">응시자를 선택하거나 이름을 직접 입력하세요.</span>';
-
     var prev = p ? findSubmitted(p.name, cfg.session) : null;
     var warn = $('#quizRetakeWarn');
     var startBtn = $('#btnQuizStart');
     if (p && cfg.preventRetake && prev && !q.overrideRetake) {
       warn.classList.remove('hidden');
-      warn.innerHTML = '⚠️ <b>' + esc(p.name) + '</b> 님은 이번 세션(' + esc(cfg.session) + ')에 이미 응시했습니다. (' + prev.score + '점 · ' + esc(fmtDateTime(prev.timestamp)) + ')<br>' +
+      warn.innerHTML = '⚠️ <b>' + esc(p.name) + '</b> 님은 이미 응시했습니다 (' + prev.score + '점 · ' + esc(fmtDateTime(prev.timestamp)) + ')<br>' +
         '<button type="button" class="btn ghost small" data-action="retake-override">그래도 다시 응시하기</button>';
       startBtn.disabled = true;
     } else {
       warn.classList.add('hidden'); warn.innerHTML = '';
       startBtn.disabled = !p;
     }
-    var hint = $('#quizRetakeHint');
-    if (cfg.preventRetake) hint.textContent = '※ 같은 세션에서 같은 이름은 1회 응시가 원칙입니다(필요 시 "그래도 다시 응시" 가능).';
-    else hint.textContent = '※ 재응시 제한이 꺼져 있어 같은 이름으로 여러 번 응시할 수 있습니다.';
   }
   function startQuiz(p) {
     var cfg = state.quizCfg;
@@ -1143,7 +1139,7 @@
       renderTabs(); renderHeader(); renderStudy(); renderAdmin(); renderQuiz();
       showToast('관리자 잠금을 해제했습니다');
     } else {
-      err.textContent = 'PIN이 올바르지 않습니다. 다시 입력하세요.';
+      err.textContent = 'PIN이 올바르지 않습니다';
       input.value = '';
       var card = $('#adminLock');
       card.classList.remove('shake');
@@ -1206,12 +1202,6 @@
       return '<button type="button" class="day-chip' + (on ? ' active' : '') + '" data-pday="' + l.day + '" aria-pressed="' + on + '">' +
         '<span>' + l.day + '회차</span><span class="dc-sub">' + fmtMonthDay(l.date).split(' ')[0] + '</span></button>';
     }).join('');
-
-    var hint = '팀원 학습 화면에는 공개한 ' + (draft.length ? rangeLabel(draft) : '회차 없음') + '만 표시됩니다.';
-    hint += state.settings.api
-      ? ' 저장하면 Google 시트 설정 탭에도 반영되어 팀원 링크에 적용됩니다.'
-      : ' 지금은 이 기기에만 저장됩니다(시트 미연결).';
-    $('#studyPublishHint').textContent = hint;
   }
   function onPublishPresetClick(e) {
     var btn = e.target.closest('[data-pub]'); if (!btn) return;
@@ -1318,11 +1308,7 @@
         '<div class="qb-opts">' + opts + '</div>' +
         (q.explanation ? '<p class="qb-exp"><b>해설</b> ' + esc(q.explanation) + '</p>' : '') +
         '</div>';
-    }).join('') || '<div class="hint-box">이 회차에 등록된 문제가 없습니다. <b>＋ 새 문제 추가</b>로 만들어 보세요.</div>';
-
-    $('#qbankHint').textContent = state.settings.api
-      ? '변경 사항은 이 기기에 즉시 저장되고 Google 시트 설정 탭에 함께 반영됩니다(추가·수정·비활성 diff만 저장).'
-      : '변경 사항은 이 기기에 저장됩니다. 시트를 연결하면 팀원 시험에도 자동 반영됩니다.';
+    }).join('') || '<div class="hint-box">이 회차에 등록된 문제가 없습니다.</div>';
   }
   function persistQbank(msg) {
     saveStore();
@@ -1448,7 +1434,28 @@
     $('#setSeats').value = s.seats;
     $('#setSession').value = s.session;
     $('#setPreventRetake').checked = !!s.preventRetake;
+    renderCountPresets();
     updateAdminSettingsSummary();
+  }
+  function renderCountPresets() {
+    var el = $('#countPresets');
+    if (!el) return;
+    var cur = clampInt($('#setCount') ? $('#setCount').value : state.settings.count, 1, 50, state.settings.count);
+    el.innerHTML = [5, 10, 15, 20].map(function (n) {
+      return '<button type="button" class="chip small-chip' + (cur === n ? ' active' : '') + '" data-count="' + n + '">' + n + '문항</button>';
+    }).join('');
+  }
+  function setQuizCount(n, fromPreset) {
+    var v = clampInt(n, 1, 50, state.settings.count);
+    var input = $('#setCount');
+    if (input) input.value = v;
+    syncSettingsFromInputs();
+    renderCountPresets();
+    if (!state.quiz.started && !state.quiz.submitted) renderQuiz();
+    if (fromPreset) showToast(v + '문항으로 설정했습니다');
+    if (state.settings.api) pushSheetConfig(function (j) {
+      if (j && j.ok === false) showToast(v + '문항 저장 · 시트 반영 실패');
+    });
   }
   function updateAdminSettingsSummary() {
     var s = state.settings;
@@ -1466,6 +1473,7 @@
     s.preventRetake = $('#setPreventRetake').checked;
     applySettingsToQuizCfg();
     saveStore();
+    renderCountPresets();
     updateAdminSettingsSummary();
   }
   function onAdminDayChipClick(e) {
@@ -1510,11 +1518,8 @@
         '<span class="status-badge ' + (done ? 'status-done' : 'status-wait') + '">' + (done ? '응시 완료' : '미응시') + '</span>' +
         '<button type="button" class="roster-del" data-action="del-roster" title="삭제" aria-label="삭제">🗑</button>' +
         '</div>';
-    }).join('') : '<div class="hint-box">명단이 없습니다. 위의 빠른 붙여넣기 또는 아래 추가 버튼으로 등록하세요.<br>예) <code>라인장 - 홍길동</code> / <code>은도금 - 김철수 박영희</code></div>';
+    }).join('') : '<div class="hint-box">명단이 없습니다.</div>';
 
-    $('#rosterHint').textContent = state.settings.api
-      ? '명단을 바꾸면 이 기기에 즉시 저장되고 Google 시트(응시자명단)로 자동 동기화됩니다. 총 응시 인원은 등록 명단 수에 자동으로 맞춰집니다.'
-      : '명단은 이 기기에 저장됩니다. Google 시트 URL을 연결하면 시트로도 자동 동기화됩니다. 총 응시 인원은 등록 명단 수에 자동으로 맞춰집니다.';
     $('#newRosterLine').value = $('#newRosterLine').value || '은도금';
   }
   function afterRosterChange(opt) {
@@ -1650,9 +1655,7 @@
     if (document.activeElement !== input) input.value = state.settings.api || '';
     updateSheetBadge();
     var hint = $('#apiHint');
-    hint.innerHTML = state.settings.api
-      ? 'URL이 저장되어 있습니다. 응시 제출·명단·설정이 Google 시트로 자동 저장됩니다. <b>연결 테스트</b>로 상태를 확인하세요.'
-      : '아직 연결되지 않았습니다. 지금은 이 기기(브라우저)에만 저장됩니다. <b>apps-script/SETUP_GUIDE.md</b>의 4단계로 무료 Google 시트를 연결하세요.';
+    hint.textContent = state.settings.api ? '연결됨 · 시트에 자동 저장' : '미연결 · 이 기기에만 저장';
   }
   function saveApiFromInput() {
     var v = String($('#apiUrlInput').value || '').trim();
@@ -1746,7 +1749,7 @@
     var banner = $('#demoBanner');
     if (state.demo) {
       banner.classList.remove('hidden');
-      banner.innerHTML = '샘플 데모 데이터를 표시 중입니다(실제 결과 아님 · 그래프·CSV·PNG·인쇄 체험용). 실제 결과를 보려면 <b>📋 실제 응시 결과 보기</b>를 누르세요.';
+      banner.innerHTML = '🧪 샘플 데모 데이터 표시 중';
     } else banner.classList.add('hidden');
     $('#btnDemoOn').classList.toggle('active', state.demo);
     $('#btnDemoOff').classList.toggle('active', !state.demo);
@@ -1775,7 +1778,7 @@
     var rows = filtered.slice().sort(function (a, b) { return String(b.timestamp || '').localeCompare(String(a.timestamp || '')); });
     var tbody = $('#resultTbody');
     if (!rows.length) {
-      tbody.innerHTML = '<tr class="empty-row"><td colspan="8">표시할 응시 결과가 없습니다. 응시자가 시험을 제출하면 여기에 나타납니다.<br>결과 화면을 미리 보려면 <b>🧪 샘플 데모 데이터 보기</b>를 눌러 보세요.</td></tr>';
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="8">표시할 응시 결과가 없습니다.</td></tr>';
     } else {
       tbody.innerHTML = rows.map(function (r) {
         return '<tr>' +
@@ -2072,15 +2075,15 @@
       people.forEach(function (p, pi) {
         var jitter = ((pi * 7 + mi * 5) % 5 - 2) * 4;
         var raw = mo.base + offsets[pi] + jitter;
-        var correct = Math.max(1, Math.min(5, Math.round(raw / 20)));
-        var score = correct * 20;
+        var correct = Math.max(1, Math.min(10, Math.round(raw / 10)));
+        var score = correct * 10;
         var day = 8 + ((pi * 3 + mi * 5) % 16);
         var hh = 8 + (pi % 8);
         var mm = (pi * 7 + mi * 11) % 60;
         var ts = mo.m + '-' + pad2(day) + 'T' + pad2(hh) + ':' + pad2(mm) + ':00+09:00';
         out.push({
           id: 'demo-' + mi + '-' + pi, timestamp: new Date(ts).toISOString(), month: mo.m,
-          name: p.name, line: p.line, days: mo.days.slice(), count: 5, correct: correct, score: score,
+          name: p.name, line: p.line, days: mo.days.slice(), count: 10, correct: correct, score: score,
           set: 'S' + pad2((pi % 10) + 1), session: mo.session, source: 'demo'
         });
       });
@@ -2142,26 +2145,12 @@
     });
     newLineSel.value = '은도금';
 
-    $('#quizLineChips').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-qline]'); if (!b) return;
-      state.quiz.linePick = b.dataset.qline;
-      renderQuizIntro();
-    });
-    $('#quizRosterList').addEventListener('click', function (e) {
-      var b = e.target.closest('.pick-btn'); if (!b) return;
-      state.quiz.pick = b.dataset.pick;
-      state.quiz.manual = false;
-      state.quiz.overrideRetake = false;
-      renderQuizIntro();
-    });
-    $('#btnQuizManualToggle').addEventListener('click', function () {
+    $('#quizRosterSelect').addEventListener('change', function (e) {
+      var v = e.target.value;
       var q = state.quiz;
-      q.manual = !q.manual;
-      if (q.manual && !$('#quizNameInput').value) {
-        var p = null;
-        if (q.pick) for (var i = 0; i < state.roster.length; i++) if (state.roster[i].id === q.pick) p = state.roster[i];
-        if (p) { $('#quizNameInput').value = ''; }
-      }
+      if (v === '__manual__') { q.manual = true; q.pick = null; }
+      else if (v) { q.manual = false; q.pick = v; }
+      else { q.pick = null; q.manual = false; }
       q.overrideRetake = false;
       renderQuizIntro();
     });
@@ -2227,8 +2216,15 @@
 
     // admin settings
     $('#adminDayChips').addEventListener('click', onAdminDayChipClick);
+    $('#countPresets').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-count]'); if (!b) return;
+      setQuizCount(b.dataset.count, true);
+    });
     ['setCount', 'setSeats', 'setSession'].forEach(function (id) {
-      $('#' + id).addEventListener('change', function () { syncSettingsFromInputs(); });
+      $('#' + id).addEventListener('change', function () {
+        if (id === 'setCount') setQuizCount($('#setCount').value, false);
+        else syncSettingsFromInputs();
+      });
     });
     $('#setPreventRetake').addEventListener('change', function () { syncSettingsFromInputs(); });
     $('#btnSaveSettings').addEventListener('click', function () {

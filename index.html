@@ -15,7 +15,6 @@
         <div class="brand-badge" aria-hidden="true">4</div>
         <div class="brand-text">
           <h1>TEAM 4 도금 기초 교육</h1>
-          <p id="headerSub">학습 자료 · 온라인 시험 · 결과 관리</p>
         </div>
       </div>
       <div class="topbar-right">
@@ -39,14 +38,12 @@
         </div>
         <div class="card hero">
           <h2>📚 주간 도금 교육 자료</h2>
-          <p class="hero-desc">아침 3분 공부의 <b>도금 이론(1~10회차)</b>만 모았습니다. 주차를 골라 카톡으로 바로 공유하세요.</p>
           <div id="studyMetaChips" class="chips"></div>
         </div>
 
         <div id="studyEmpty" class="card empty-card hidden">
           <div class="empty-icon" aria-hidden="true">📭</div>
           <h3>현재 공개된 교육 자료가 없습니다.</h3>
-          <p class="hero-desc">교육 배포 시 자동으로 열립니다.</p>
         </div>
 
         <div class="card" id="studySelectorCard">
@@ -71,7 +68,6 @@
         <div id="quizIntro">
           <div class="card hero">
             <h2>📝 도금 기초 시험</h2>
-            <p class="hero-desc" id="quizIntroDesc"></p>
             <div id="quizInfoChips" class="chips"></div>
           </div>
           <div class="card">
@@ -80,13 +76,11 @@
               <span class="muted small" id="quizRosterCount"></span>
             </div>
             <div id="quizRosterArea">
-              <div id="quizLineChips" class="chips line-filter"></div>
-              <div id="quizRosterList" class="roster-pick"></div>
-              <button type="button" class="btn ghost small" id="btnQuizManualToggle">✏️ 명단에 없으면 직접 입력</button>
+              <select id="quizRosterSelect" class="roster-select" aria-label="응시자 선택"></select>
               <div id="quizManualArea" class="manual-area hidden">
                 <label class="field">
                   <span>이름</span>
-                  <input type="text" id="quizNameInput" placeholder="이름을 입력하세요" autocomplete="name" maxlength="30" />
+                  <input type="text" id="quizNameInput" placeholder="이름" autocomplete="name" maxlength="30" />
                 </label>
                 <label class="field">
                   <span>라인</span>
@@ -95,12 +89,10 @@
               </div>
               <div id="quizRosterEmpty" class="hint-box hidden"></div>
             </div>
-            <div id="quizSelectedBox" class="selected-box"></div>
             <div id="quizRetakeWarn" class="warn-box hidden"></div>
             <div class="btn-row">
               <button type="button" class="btn primary big" id="btnQuizStart" disabled>시험 시작</button>
             </div>
-            <p class="hint" id="quizRetakeHint"></p>
           </div>
         </div>
 
@@ -131,7 +123,7 @@
         <div class="card lock-card" id="adminLock">
           <div class="lock-icon" aria-hidden="true">🔒</div>
           <h2>관리자 잠금</h2>
-          <p class="lock-desc">관리자 화면은 4자리 PIN으로 잠겨 있습니다.<br>PIN을 입력하면 열립니다.</p>
+          <p class="lock-desc">4자리 PIN을 입력하세요</p>
           <input type="password" id="pinInput" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="관리자 PIN 4자리" />
           <div id="pinKeypad" class="pin-keypad" role="group" aria-label="숫자 패드">
             <button type="button" class="pin-key" data-pin="1">1</button>
@@ -149,12 +141,11 @@
           </div>
           <p id="pinError" class="pin-error" role="alert" aria-live="assertive"></p>
           <button type="button" class="btn ghost small" id="btnPinBack">← 학습 자료로 돌아가기</button>
-          <p class="hint">보안을 위해 이 창을 닫으면 다시 잠깁니다.</p>
         </div>
 
         <div id="adminContent" class="hidden">
         <div class="admin-bar no-print">
-          <span>🔓 관리자 인증됨</span>
+          <span>🔓 관리자</span>
           <button type="button" class="btn ghost small" id="btnAdminLock">🔒 잠금</button>
         </div>
 
@@ -163,7 +154,6 @@
             <h2>📚 팀원 공개 교육 회차 설정</h2>
             <span class="muted small" id="studyPublishSummary"></span>
           </div>
-          <p class="hero-desc">팀원이 <b>📚 학습 자료</b> 탭을 열면 여기서 공개한 회차만 보입니다. <b>시험 출제 범위</b>와는 따로 동작합니다.</p>
           <label class="field-label">빠른 선택</label>
           <div id="publishPresets" class="chips"></div>
           <label class="field-label">공개할 회차 (1~10회차)</label>
@@ -174,16 +164,16 @@
             <button type="button" class="btn teal-soft" id="btnCopyPublicQuizLink">📝 시험 링크 복사</button>
             <button type="button" class="btn ghost" id="btnViewAllStudy">📖 전체 1~10회차 보기</button>
           </div>
-          <p class="hint" id="studyPublishHint"></p>
         </div>
 
         <div class="card">
           <div class="section-head">
             <h2>📊 관리자 — 출제 설정</h2>
-            <span class="muted small">설정은 이 기기에 저장됩니다</span>
           </div>
           <label class="field-label">출제 범위 (회차 선택)</label>
           <div id="adminDayChips" class="day-grid" role="group" aria-label="출제 범위"></div>
+          <label class="field-label">문항 수 빠른 선택</label>
+          <div id="countPresets" class="chips count-presets" role="group" aria-label="문항 수 빠른 선택"></div>
           <div class="form-grid">
             <label class="field">
               <span>1인당 문항 수</span>
@@ -201,7 +191,7 @@
           </div>
           <label class="check-row">
             <input type="checkbox" id="setPreventRetake" />
-            <span>같은 세션에서 같은 이름의 재응시 막기 (응시 화면에서 '그래도 응시'로 우회 가능)</span>
+            <span>같은 세션 재응시 막기</span>
           </label>
           <div class="btn-row">
             <button type="button" class="btn primary" id="btnSaveSettings">💾 설정 저장</button>
@@ -216,14 +206,12 @@
             <h2>📝 문제은행 관리</h2>
             <span class="muted small" id="qbankSummary"></span>
           </div>
-          <p class="hero-desc">문제를 추가·수정하거나 출제에서 빼고 넣을 수 있습니다. 저장하면 이 기기와 Google 시트에 바로 반영되어 팀원 시험에도 적용됩니다.</p>
           <div id="qbankDayFilter" class="chips line-filter"></div>
           <div class="btn-row">
             <button type="button" class="btn primary small" id="btnQbankAdd">＋ 새 문제 추가</button>
             <button type="button" class="btn ghost small" id="btnQbankRestore">↩️ 기본 문제로 복원</button>
           </div>
           <div id="qbankList" class="qbank-list"></div>
-          <p class="hint" id="qbankHint"></p>
         </div>
 
         <div class="card" id="rosterCard">
@@ -254,7 +242,6 @@
             <button type="button" class="btn ghost small" id="btnRosterSync">🔄 시트와 명단 동기화</button>
             <button type="button" class="btn danger-soft small" id="btnRosterClear">명단 전체 비우기</button>
           </div>
-          <p class="hint" id="rosterHint"></p>
         </div>
 
         <div class="card">
@@ -367,7 +354,7 @@
     </main>
 
     <footer class="foot no-print">
-      TEAM 4 도금 기초 교육 · 오프라인에서도 열립니다 · <span id="footVersion"></span>
+      TEAM 4 도금 기초 교육 · <span id="footVersion"></span>
     </footer>
   </div>
 

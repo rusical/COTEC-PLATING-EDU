@@ -130,7 +130,7 @@ function doGet(e) {
   try {
     ensureAll_();
     if (action === 'ping') {
-      out = { ok: true, app: 'COTEC_PLATING_EDU', version: '1.1', rows: getResults_().length, roster: getRoster_().length, time: new Date().toISOString() };
+      out = { ok: true, app: 'COTEC_PLATING_EDU', version: '1.2', rows: getResults_().length, roster: getRoster_().length, time: new Date().toISOString() };
     } else if (action === 'list') {
       out = { ok: true, results: getResults_() };
     } else if (action === 'roster') {

@@ -185,6 +185,15 @@ h3 { font-size: 1rem; margin: 0 0 8px; }
 .tip-box b { color: #8a5a0b; }
 
 /* ---------- quiz ---------- */
+.roster-select {
+  width: 100%; border: 1.5px solid var(--border-strong); border-radius: 12px;
+  padding: 12px 12px; background: #fff; color: var(--text);
+  font-size: 1rem; font-weight: 700; margin: 8px 0; outline: none;
+}
+.roster-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+.roster-select optgroup { font-weight: 800; color: var(--primary-dark); }
+.roster-select option { font-weight: 600; color: var(--text); }
+.count-presets { margin: 4px 0 6px; }
 .roster-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 7px; margin: 8px 0; }
 .pick-btn {
   border: 1.5px solid var(--border-strong); background: var(--surface); border-radius: 12px;
