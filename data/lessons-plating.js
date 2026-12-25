@@ -1,7 +1,7 @@
-/* 생산4팀 도금교육 — 학습 자료 + 문제은행 (자동 생성: 2026-12-24) */
+/* 생산4팀 도금교육 — 학습 자료 + 문제은행 (자동 생성: 2026-12-25) */
 window.PLATING_META = {
-  "version": "1.4.4",
-  "built": "2026-12-24",
+  "version": "1.4.5",
+  "built": "2026-12-25",
   "title": "TEAM 4 EDU",
   "totalLessons": 10,
   "totalQuestions": 50

@@ -1,5 +1,6 @@
-/* 생산4팀 도금교육 — app.js (v1.4.4)
+/* 생산4팀 도금교육 — app.js (v1.4.5)
  * ① 학습 자료(주간 공유) / ② 시험 응시(응시자별 문제 배정·자동 저장) / ③ 관리자(출제·명단·결과·월별 그래프·출력)
+ * v1.4.5: TEAM 4 iframe 임베드 모드(?embed=1 또는 iframe 안 — 기존 헤더·하단 탭 숨김, 최상단 알약 세그먼트 "학습 자료 | 시험 응시 | 관리자") · ?theme=dark|light / postMessage 테마 동기화 · 하단 메뉴 알약 스타일
  * v1.4.4: 문항별 해설 이미지(PNG) 저장 · 다시 응시 완전 제거 · 같은 회차/월 재응시 차단
  * v1.4.3: 앱 이름·아이콘 라벨 TEAM 4 EDU 교체 (아이콘 이미지·manifest·title)
  * v1.4.2: 학습 화면 슬림 정리 — 상단 배지(공개 회차·문제 수) 삭제 · 회차 칩/강의 카드 날짜 제거 · 카드·칩 컴팩트 · 주간 복사 버튼 삭제
@@ -38,6 +39,8 @@
 
   var state = {
     tab: 'study',
+    embed: (function () { try { return new URLSearchParams(location.search).get('embed') === '1' || window.self !== window.top; } catch (e) { return false; } })(),
+    theme: 'light',
     settings: null,
     quizCfg: null,
     roster: [],
@@ -605,7 +608,29 @@
   }
 
   // ------------------------------------------------------------------ URL params
+  // ------------------------------------------------------------------ v1.4.5 테마 동기화 (TEAM 4 ?theme= / postMessage {type:'team4-theme'})
+  function applyTheme(theme) {
+    theme = theme === 'dark' ? 'dark' : 'light';
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#09141a' : '#0f766e');
+    return theme;
+  }
+  function initThemeSync() {
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+    applyTheme(q === 'dark' ? 'dark' : 'light');
+    window.addEventListener('message', function (e) {
+      var d = e && e.data;
+      if (d && d.type === 'team4-theme' && (d.theme === 'dark' || d.theme === 'light')) applyTheme(d.theme);
+    });
+    window.addEventListener('storage', function (e) { if (e && e.key === 'team4_theme') applyTheme(e.newValue === 'dark' ? 'dark' : 'light'); });
+  }
+
   function parseURLParams() {
+    var _p = new URLSearchParams(location.search);
+    if (_p.get('theme') === 'dark' || _p.get('theme') === 'light') applyTheme(_p.get('theme'));
     var p = new URLSearchParams(location.search);
     if (p.get('api')) { state.settings.api = p.get('api').trim(); saveStore(); }
     var mode = p.get('mode');
@@ -926,6 +951,17 @@
       b.classList.toggle('active', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    // v1.4.5: 임베드 모드 최상단 알약 세그먼트 메뉴 (학습 자료 | 시험 응시 | 관리자 항상 표시)
+    var embedNav = $('#embedNav');
+    if (embedNav) {
+      embedNav.classList.toggle('hidden', !state.embed);
+      $$('.seg-btn', embedNav).forEach(function (b) {
+        var on = b.dataset.tab === state.tab;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
+    }
     var link = $('#quietAdminLink');
     if (link) link.classList.toggle('hidden', showAdmin || state.tab === 'admin');
     ['study', 'quiz', 'admin'].forEach(function (t) {
@@ -954,7 +990,10 @@
     state.tab = tab;
     try {
       var u = new URL(location.href);
-      u.search = '?mode=' + tab;
+      var keep = new URLSearchParams(location.search);
+      u.search = '';
+      u.searchParams.set('mode', tab);
+      ['embed', 'theme', 'v'].forEach(function (k) { if (keep.get(k)) u.searchParams.set(k, keep.get(k)); });
       history.replaceState(null, '', u.toString());
     } catch (e) {}
     renderTabs();
@@ -2945,6 +2984,10 @@
     $('#tabs').addEventListener('click', function (e) {
       var b = e.target.closest('.tabbtn'); if (b) switchTab(b.dataset.tab);
     });
+    var embedNavEl = $('#embedNav');
+    if (embedNavEl) embedNavEl.addEventListener('click', function (e) {
+      var b = e.target.closest('.seg-btn'); if (b) switchTab(b.dataset.tab);
+    });
     var qAdmin = $('#quietAdminLink');
     if (qAdmin) qAdmin.addEventListener('click', function () { switchTab('admin'); });
 
@@ -3289,6 +3332,8 @@
   }
 
   function init() {
+    initThemeSync();
+    if (state.embed) document.documentElement.setAttribute('data-embed', '1');
     loadStore();
     state.adminUnlocked = readAdminSession();
     applySettingsToQuizCfg();
@@ -3322,7 +3367,7 @@
 
   // expose for tests/debug
   window.__cotecEdu = {
-    state: state, buildSeatSets: buildSeatSets, resolveSlot: resolveSlot, presentQuestions: presentQuestions, getPool: getPool,
+    state: state, applyTheme: applyTheme, switchTab: switchTab, buildSeatSets: buildSeatSets, resolveSlot: resolveSlot, presentQuestions: presentQuestions, getPool: getPool,
     parseRosterPaste: parseRosterPaste, makeSampleResults: makeSampleResults, renderAll: renderAll,
     sha256Hex: sha256Hex, verifyAdminPin: verifyAdminPin, effectiveQuestions: effectiveQuestions, normDayList: normDayList,
     getPublicStudyDays: getPublicStudyDays, fetchSharedConfig: fetchSharedConfig, cancelQuizRun: cancelQuizRun,

@@ -6,22 +6,39 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="description" content="생산 4팀 도금 기초교육 — 주간 학습 자료, 온라인 시험, 결과 집계" />
   <title>TEAM 4 EDU</title>
-  <link rel="manifest" href="manifest.webmanifest?v=1.4.4" />
+  <link rel="manifest" href="manifest.webmanifest?v=1.4.5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TEAM 4 EDU" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.4.4" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1.4.4" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1.4.4" />
-  <link rel="icon" type="image/png" href="favicon.png?v=1.4.4" />
-  <link rel="stylesheet" href="style.css?v=1.4.4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.4.5" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1.4.5" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1.4.5" />
+  <link rel="icon" type="image/png" href="favicon.png?v=1.4.5" />
+  <link rel="stylesheet" href="style.css?v=1.4.5" />
+  <script>
+    /* v1.4.5: TEAM 4 iframe 임베드(?embed=1 또는 iframe 안) · 테마(?theme=dark|light) 조기 감지 (헤더 깜빡임 방지) */
+    try {
+      var _q = new URLSearchParams(location.search);
+      if (_q.get('embed') === '1' || window.self !== window.top) document.documentElement.setAttribute('data-embed', '1');
+      var _t = _q.get('theme');
+      if (_t !== 'light' && _t !== 'dark') { try { _t = localStorage.getItem('team4_theme'); } catch (e) {} }
+      if (_t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      if (_q.get('embed') === '1') document.documentElement.classList.add('embed-ready');
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="app" id="app">
+    <!-- v1.4.5: 임베드 모드 전용 최상단 알약형 세그먼트 메뉴 (학습 자료 | 시험 응시 | 관리자) -->
+    <div class="embed-nav no-print hidden" id="embedNav" role="tablist" aria-label="TEAM 4 EDU 메뉴">
+      <button type="button" class="seg-btn active" data-tab="study" role="tab" aria-selected="true" aria-current="page">학습 자료</button>
+      <button type="button" class="seg-btn" data-tab="quiz" role="tab" aria-selected="false">시험 응시</button>
+      <button type="button" class="seg-btn" data-tab="admin" role="tab" aria-selected="false">관리자</button>
+    </div>
     <header class="topbar no-print">
       <div class="brand">
-        <img class="brand-logo" src="icons/icon-192.png?v=1.4.4" alt="TEAM 4 EDU" width="40" height="40" />
+        <img class="brand-logo" src="icons/icon-192.png?v=1.4.5" alt="TEAM 4 EDU" width="40" height="40" />
         <div class="brand-text">
           <h1>생산 4팀 도금 기초교육</h1>
         </div>
@@ -436,6 +453,7 @@
     </main>
 
     <nav class="tabbar no-print" id="tabs" aria-label="화면 전환">
+      <div class="tabbar-track">
       <button type="button" class="tabbtn active" data-tab="study" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>학습 자료</span>
@@ -448,6 +466,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20V11M12 20V4M17 20v-6"/></svg>
         <span>관리자</span>
       </button>
+    
+      </div>
     </nav>
 
     <footer class="foot no-print">
@@ -457,7 +477,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/lessons-plating.js?v=1.4.4"></script>
-  <script src="app.js?v=1.4.4"></script>
+  <script src="data/lessons-plating.js?v=1.4.5"></script>
+  <script src="app.js?v=1.4.5"></script>
 </body>
 </html>
