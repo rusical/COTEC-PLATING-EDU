@@ -124,20 +124,20 @@ button { cursor: pointer; }
 .badge-err { background: var(--danger-soft); color: var(--danger); border-color: #f3b4b4; }
 .badge-pending { background: var(--amber-soft); color: var(--amber); border-color: #f3d48b; }
 
-/* ---------- v1.4.5 공통 알약형 세그먼트 (2번 이미지 "기록 | 건욕 통계" 기준) ---------- */
+/* ---------- v1.4.5 공통 알약형 세그먼트 (2번 이미지 "기록 | 건욕 통계" 기준) — v1.4.6 컴팩트 통일 규격(높이 30px·폰트 12px·라운드 10px·트랙 12px) ---------- */
 .seg-btn {
-  flex: 1 1 0; min-width: 0; height: 38px; padding: 0 6px; border: none; border-radius: 11px;
-  background: transparent; color: var(--seg-ink); font-size: 0.9rem; font-weight: 800;
+  flex: 1 1 0; min-width: 0; height: 30px; min-height: 30px; padding: 0 10px; border: none; border-radius: 10px;
+  background: transparent; color: var(--seg-ink); font-size: 12px; font-weight: 600;
   letter-spacing: -0.02em; line-height: 1; white-space: nowrap; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   -webkit-tap-highlight-color: transparent; transition: background 0.12s ease, color 0.12s ease;
 }
-.seg-btn.active { background: var(--seg-active-bg); color: var(--seg-active-ink); box-shadow: var(--seg-shadow); }
+.seg-btn.active { background: var(--seg-active-bg); color: var(--seg-active-ink); font-weight: 700; box-shadow: var(--seg-shadow); }
 
 /* 임베드 모드 최상단 알약 메뉴 (학습 자료 | 시험 응시 | 관리자) */
-.embed-nav { display: flex; align-items: center; gap: 2px; padding: 3px; margin: 0 0 10px; border-radius: 14px;
+.embed-nav { display: flex; align-items: center; gap: 2px; padding: 3px; margin: 0 0 10px; border-radius: 12px;
   background: var(--seg-track); border: 1px solid var(--seg-line); }
-.embed-nav .seg-btn { height: 40px; border-radius: 11px; font-size: 0.92rem; }
+.embed-nav .seg-btn { height: 30px; border-radius: 10px; font-size: 12px; }
 
 /* ---------- 하단 고정 탭바: 알약형 트랙 + 활성 진한 틸 알약 (TEAM 4 v2 스타일 통일, v1.4.5) ---------- */
 .tabbar {
