@@ -1,4 +1,5 @@
-/* 생산4팀 도금교육 — app.js (v1.4.6)
+/* 생산4팀 도금교육 — app.js (v1.4.7)
+ * v1.4.7: COTEC S.F(코텍 스마트팩토리) 그린 팔레트로 테마 통일 — 라이트 강조 #0f9d50·다크 #35d07a, 다크 배경 #0b1117/#121b24/#18232e, 차트·해설 PNG 색상 동기화
  * ① 학습 자료(주간 공유) / ② 시험 응시(응시자별 문제 배정·자동 저장) / ③ 관리자(출제·명단·결과·월별 그래프·출력)
  * v1.4.6: 상단 알약 세그먼트 컴팩트 통일(높이 30px·폰트 12px·라운드 10px·트랙 12px)
  * v1.4.5: TEAM 4 iframe 임베드 모드(?embed=1 또는 iframe 안 — 기존 헤더·하단 탭 숨김, 최상단 알약 세그먼트 "학습 자료 | 시험 응시 | 관리자") · ?theme=dark|light / postMessage 테마 동기화 · 하단 메뉴 알약 스타일
@@ -28,7 +29,7 @@
   var ADMIN_PIN_HASH = '8ff6f600f32179c16f0a27abfffe1d65efc221929a1a706ed5b74d7708fa2b6d';
   var LINES = ['라인장', '은도금', '무전해', '기타'];
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
-  var MONTH_COLORS = ['#0f766e', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ef4444', '#14b8a6', '#64748b', '#d946ef'];
+  var MONTH_COLORS = ['#0f9d50', '#1f6fd0', '#f59e0b', '#8b5cf6', '#c62828', '#22b366', '#64748b', '#d946ef'];
   var CHART_FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
   var OPT_MARKS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
@@ -615,7 +616,7 @@
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#09141a' : '#0f766e');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1117' : '#0f9d50');
     return theme;
   }
   function initThemeSync() {
@@ -1472,7 +1473,7 @@
     var FONT = CHART_FONT;
     var padX = 30;
     var contentW = W - padX * 2;
-    var C = { text: '#17262d', text2: '#33474f', muted: '#5f737b', border: '#d8e5e1', primary: '#0f766e', ok: '#15803d', okSoft: '#dcfce7', danger: '#b91c1c', dangerSoft: '#fee2e2', box: '#eef6f4', white: '#ffffff', sep: '#e6efed' };
+    var C = { text: '#0e1a24', text2: '#33475a', muted: '#566878', border: '#ccd8e2', primary: '#0f9d50', ok: '#15803d', okSoft: '#dcfce7', danger: '#c62828', dangerSoft: '#fbeaea', box: '#f4f7fa', white: '#ffffff', sep: '#e2e9ef' };
     if (H) {
       ctx.fillStyle = C.white; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = C.primary; ctx.fillRect(0, 0, W, 10);
@@ -2711,7 +2712,7 @@
   }
   function drawNoData(ctx, W, H, msg) {
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#8a9aa0'; ctx.font = '600 13px ' + CHART_FONT;
+    ctx.fillStyle = '#566878'; ctx.font = '600 13px ' + CHART_FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(msg || '표시할 데이터가 없습니다', W / 2, H / 2);
   }
@@ -2723,12 +2724,12 @@
     ctx.save();
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
     if (o.title) {
-      ctx.fillStyle = '#17262d'; ctx.font = '800 ' + titleSize + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#0e1a24'; ctx.font = '800 ' + titleSize + 'px ' + CHART_FONT;
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       ctx.fillText(o.title, padL, o.titleY || 22);
     }
     if (o.subtitle) {
-      ctx.fillStyle = '#5f737b'; ctx.font = '500 ' + subSize + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#566878'; ctx.font = '500 ' + subSize + 'px ' + CHART_FONT;
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       ctx.fillText(o.subtitle, padL, (o.titleY || 22) + subSize + 8);
     }
@@ -2737,9 +2738,9 @@
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '500 ' + axisSize + 'px ' + CHART_FONT;
     for (var v = 0; v <= 100; v += 20) {
       var gy = y0 + ph - (v / 100) * ph;
-      ctx.strokeStyle = v === 0 ? '#9bb3ad' : '#e4eeeb'; ctx.lineWidth = v === 0 ? 1.2 : 1;
+      ctx.strokeStyle = v === 0 ? '#b3c4d2' : '#e2e9ef'; ctx.lineWidth = v === 0 ? 1.2 : 1;
       ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0 + pw, gy); ctx.stroke();
-      ctx.fillStyle = '#6b7f86'; ctx.fillText(String(v), x0 - 7, gy);
+      ctx.fillStyle = '#566878'; ctx.fillText(String(v), x0 - 7, gy);
     }
     var n = data.avgByMonth.length;
     var slot = pw / n;
@@ -2749,16 +2750,16 @@
       var h = Math.max(0, (d.avg / 100) * ph);
       var bx = cx - barW / 2, by = y0 + ph - h;
       var g = ctx.createLinearGradient(0, by, 0, y0 + ph);
-      g.addColorStop(0, '#14b8a6'); g.addColorStop(1, '#0f766e');
+      g.addColorStop(0, '#22b366'); g.addColorStop(1, '#0f9d50');
       ctx.fillStyle = g;
       roundRect(ctx, bx, by, barW, h, Math.min(8, barW / 2)); ctx.fill();
-      ctx.fillStyle = '#0b5e58'; ctx.font = '700 ' + valSize + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#0b7f40'; ctx.font = '700 ' + valSize + 'px ' + CHART_FONT;
       ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
       ctx.fillText(d.avg.toFixed(1) + '점', cx, by - 4);
-      ctx.fillStyle = '#33474f'; ctx.font = '600 ' + axisSize + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#33475a'; ctx.font = '600 ' + axisSize + 'px ' + CHART_FONT;
       ctx.textBaseline = 'top';
       ctx.fillText(monthLabel(d.month), cx, y0 + ph + 8);
-      ctx.fillStyle = '#7b8e94'; ctx.font = '500 ' + Math.max(9, axisSize - 1) + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#566878'; ctx.font = '500 ' + Math.max(9, axisSize - 1) + 'px ' + CHART_FONT;
       ctx.fillText(d.n + '명', cx, y0 + ph + 8 + axisSize + 5);
     });
     // 추이선
@@ -2785,12 +2786,12 @@
     ctx.save();
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
     if (o.title) {
-      ctx.fillStyle = '#17262d'; ctx.font = '800 ' + titleSize + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#0e1a24'; ctx.font = '800 ' + titleSize + 'px ' + CHART_FONT;
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       ctx.fillText(o.title, padL, o.titleY || 22);
     }
     if (o.subtitle) {
-      ctx.fillStyle = '#5f737b'; ctx.font = '500 ' + subSize + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#566878'; ctx.font = '500 ' + subSize + 'px ' + CHART_FONT;
       ctx.fillText(o.subtitle, padL, (o.titleY || 22) + subSize + 8);
     }
     if (!data.respondents.length) { ctx.restore(); drawNoData(ctx, W, H, '응시자별 데이터가 없습니다'); return; }
@@ -2801,7 +2802,7 @@
       data.months.forEach(function (m, i) {
         ctx.fillStyle = MONTH_COLORS[i % MONTH_COLORS.length];
         roundRect(ctx, legendX, legendY - 5, 11, 11, 3); ctx.fill();
-        ctx.fillStyle = '#4b5f66';
+        ctx.fillStyle = '#33475a';
         var label = monthLabel(m);
         ctx.fillText(label, legendX + 16, legendY + 1);
         legendX += 16 + ctx.measureText(label).width + 16;
@@ -2811,9 +2812,9 @@
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '500 ' + axisSize + 'px ' + CHART_FONT;
     for (var v = 0; v <= 100; v += 20) {
       var gy = y0 + ph - (v / 100) * ph;
-      ctx.strokeStyle = v === 0 ? '#9bb3ad' : '#e4eeeb'; ctx.lineWidth = v === 0 ? 1.2 : 1;
+      ctx.strokeStyle = v === 0 ? '#b3c4d2' : '#e2e9ef'; ctx.lineWidth = v === 0 ? 1.2 : 1;
       ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0 + pw, gy); ctx.stroke();
-      ctx.fillStyle = '#6b7f86'; ctx.fillText(String(v), x0 - 7, gy);
+      ctx.fillStyle = '#566878'; ctx.fillText(String(v), x0 - 7, gy);
     }
     var rn = data.respondents.length;
     var mn = Math.max(1, data.months.length);
@@ -2834,20 +2835,20 @@
         ctx.fillStyle = MONTH_COLORS[mi % MONTH_COLORS.length];
         roundRect(ctx, bx, by, bw, h, Math.min(4, bw / 2)); ctx.fill();
         if (bw >= 14 && o.showValues) {
-          ctx.fillStyle = '#33474f'; ctx.font = '600 ' + Math.max(9, valSizeOf(o) - 3) + 'px ' + CHART_FONT;
+          ctx.fillStyle = '#33475a'; ctx.font = '600 ' + Math.max(9, valSizeOf(o) - 3) + 'px ' + CHART_FONT;
           ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
           ctx.fillText(Math.round(val) + '', bx + bw / 2, by - 2);
         }
       });
       // 이름 + 라인
-      ctx.fillStyle = '#33474f'; ctx.font = '700 ' + (o.nameSize || 11) + 'px ' + CHART_FONT;
+      ctx.fillStyle = '#33475a'; ctx.font = '700 ' + (o.nameSize || 11) + 'px ' + CHART_FONT;
       ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       var nm = resp.name;
       var maxChars = Math.max(3, Math.floor(groupW / (o.nameSize || 11)) - 1);
       if (nm.length > maxChars) nm = nm.slice(0, maxChars) + '…';
       ctx.fillText(nm, center, y0 + ph + 7);
       if (o.showLine !== false) {
-        ctx.fillStyle = '#8a9aa0'; ctx.font = '500 ' + Math.max(8, (o.nameSize || 11) - 2) + 'px ' + CHART_FONT;
+        ctx.fillStyle = '#566878'; ctx.font = '500 ' + Math.max(8, (o.nameSize || 11) - 2) + 'px ' + CHART_FONT;
         ctx.fillText(resp.line, center, y0 + ph + 7 + (o.nameSize || 11) + 4);
       }
     });
@@ -2919,12 +2920,12 @@
     c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#0f766e'; ctx.fillRect(0, 0, W, 12);
-    ctx.fillStyle = '#17262d'; ctx.font = '800 36px ' + CHART_FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#0f9d50'; ctx.fillRect(0, 0, W, 12);
+    ctx.fillStyle = '#0e1a24'; ctx.font = '800 36px ' + CHART_FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillText('생산 4팀 도금 기초교육 — 시험 결과 보고', 64, 82);
-    ctx.fillStyle = '#5f737b'; ctx.font = '500 19px ' + CHART_FONT;
+    ctx.fillStyle = '#566878'; ctx.font = '500 19px ' + CHART_FONT;
     ctx.fillText('기간 ' + monthSpan(data.months) + ' · 응시 ' + results.length + '건 · ' + data.respondents.length + '명 · 라인 필터: ' + state.lineFilter + ' · 생성일 ' + new Date().toLocaleDateString('ko-KR'), 64, 120);
-    ctx.strokeStyle = '#d8e5e1'; ctx.lineWidth = 2;
+    ctx.strokeStyle = '#ccd8e2'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(64, 142); ctx.lineTo(W - 64, 142); ctx.stroke();
 
     var c1 = document.createElement('canvas'); c1.width = W; c1.height = 420;

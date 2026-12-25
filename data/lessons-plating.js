@@ -1,6 +1,6 @@
 /* TEAM 4 EDU — 학습 자료 + 문제은행 (자동 생성: 2026-12-25) */
 window.PLATING_META = {
-  "version": "1.4.6",
+  "version": "1.4.7",
   "built": "2026-12-25",
   "title": "TEAM 4 EDU",
   "totalLessons": 10,
