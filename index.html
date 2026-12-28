@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#0f9d50" />
   <meta name="description" content="생산 4팀 도금 기초교육 — 주간 학습 자료, 온라인 시험, 결과 집계" />
   <title>TEAM 4 EDU</title>
-  <link rel="manifest" href="manifest.webmanifest?v=1.4.7" />
+  <link rel="manifest" href="manifest.webmanifest?v=1.5.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TEAM 4 EDU" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.4.7" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1.4.7" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1.4.7" />
-  <link rel="icon" type="image/png" href="favicon.png?v=1.4.7" />
-  <link rel="stylesheet" href="style.css?v=1.4.7" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.5.0" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1.5.0" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1.5.0" />
+  <link rel="icon" type="image/png" href="favicon.png?v=1.5.0" />
+  <link rel="stylesheet" href="style.css?v=1.5.0" />
   <script>
     /* v1.4.5~: TEAM 4 iframe 임베드(?embed=1 또는 iframe 안) · 테마(?theme=dark|light) 조기 감지 (헤더 깜빡임 방지) */
     try {
@@ -38,7 +38,7 @@
     </div>
     <header class="topbar no-print">
       <div class="brand">
-        <img class="brand-logo" src="icons/icon-192.png?v=1.4.7" alt="TEAM 4 EDU" width="40" height="40" />
+        <img class="brand-logo" src="icons/icon-192.png?v=1.5.0" alt="TEAM 4 EDU" width="40" height="40" />
         <div class="brand-text">
           <h1>생산 4팀 도금 기초교육</h1>
         </div>
@@ -53,12 +53,19 @@
       <!-- ===================== ① 학습 자료 ===================== -->
       <section id="view-study" class="view" aria-label="학습 자료">
         <div id="studyAdminBanner" class="admin-bar hidden">
-          <span>🔓 관리자 전체 보기 중 · 1~10회차</span>
+          <span>🔓 관리자 전체 보기 중 · 1~13회차</span>
           <button type="button" class="btn ghost small" id="btnStudyAdminExit">팀원 공개 범위로 보기</button>
         </div>
         <div class="card hero hero-slim">
           <h2>📚 주간 도금 교육 자료</h2>
           <div id="studyMetaChips" class="chips hidden"></div>
+        </div>
+        <div class="card roadmap-card" id="roadmapCard">
+          <details id="roadmapDetails">
+            <summary class="roadmap-summary">🗺️ 2년 48회차 로드맵 <span class="muted small">매월 2회차 · 천천히 복습 중심 · 2027.01~2028.12</span></summary>
+            <div id="roadmapBody" class="roadmap-body"></div>
+            <p class="hint" id="roadmapNext"></p>
+          </details>
         </div>
 
         <div id="studyEmpty" class="card empty-card hidden">
@@ -96,6 +103,8 @@
             <h2>📝 도금 기초 시험</h2>
             <div id="quizInfoChips" class="chips"></div>
           </div>
+          <div id="quizShortfallWarn" class="warn-box hidden"></div>
+          <div id="quizPlanNote" class="hint-box hidden"></div>
           <div class="card">
             <div class="section-head">
               <h3>응시자 선택</h3>
@@ -115,6 +124,7 @@
               </div>
               <div id="quizRosterEmpty" class="hint-box hidden"></div>
             </div>
+            <div id="quizRoleNote" class="hint-box hidden"></div>
             <div id="quizRetakeWarn" class="warn-box hidden"></div>
             <div class="btn-row">
               <button type="button" class="btn primary big" id="btnQuizStart" disabled>시험 시작</button>
@@ -188,7 +198,7 @@
             </div>
             <div class="auto-line auto-main-line" id="autoStudyInfo"></div>
             <div class="auto-line" id="autoStudyNext"></div>
-            <div class="auto-line auto-rule-line">규칙: 매월 1·2주 월요일 06:00 교육 자료 누적 오픈(최대 10회차) · 3주 월요일 06:00 시험 오픈 · 4·5주 없음</div>
+            <div class="auto-line auto-rule-line">규칙: 2년 48회차 로드맵 — 매월 1·2주 월요일 06:00 교육 누적 오픈(최대 48회차) · 3주 월요일 06:00 시험 오픈 · 4·5주 없음</div>
             <div class="auto-row auto-row-gap">
               <label class="auto-inline-field">
                 <span>기준 시작일</span>
@@ -203,13 +213,13 @@
           </div>
           <label class="field-label">빠른 선택</label>
           <div id="publishPresets" class="chips"></div>
-          <label class="field-label">공개할 회차 (1~10회차)</label>
+          <label class="field-label">공개할 회차 (1~13회차)</label>
           <div id="publishDayChips" class="day-grid" role="group" aria-label="공개할 회차"></div>
           <div class="btn-row">
             <button type="button" class="btn primary" id="btnSaveStudyPublish">💾 공개 범위 저장</button>
             <button type="button" class="btn teal-soft" id="btnCopyPublicStudyLink">🔗 학습 링크 복사</button>
             <button type="button" class="btn teal-soft" id="btnCopyPublicQuizLink">📝 시험 링크 복사</button>
-            <button type="button" class="btn ghost" id="btnViewAllStudy">📖 전체 1~10회차 보기</button>
+            <button type="button" class="btn ghost" id="btnViewAllStudy">📖 전체 1~13회차 보기</button>
           </div>
         </div>
 
@@ -231,7 +241,7 @@
               <div class="auto-line auto-main-line" id="autoQuizNext"></div>
               <div class="auto-line" id="autoQuizScope"></div>
               <div class="auto-line" id="autoQuizMonth"></div>
-              <div class="auto-line auto-rule-line">규칙: 1·2주 월요일 06:00 교육 누적 · 3주 월요일 06:00 시험(기본 2일간, 누적 회차 전체 출제) · 4·5주 없음</div>
+              <div class="auto-line auto-rule-line">규칙: 매월 1·2주 월요일 06:00 교육 누적 · 3주 월요일 06:00 시험(기본 2일간) · 월간 정기 10문항 [신규 70% / 기존 30%] · 6월 상반기·12월 연간 통합 30문항 · 해가 바뀌어도 누적 유지 · 4·5주 없음</div>
               <div class="auto-row auto-row-gap">
                 <label class="auto-inline-field">
                   <span>시험 기간(일)</span>
@@ -267,6 +277,30 @@
               </div>
               <p class="hint" id="quizPeriodSummary"></p>
             </div>
+          </div>
+          <div class="plan-box" id="examPlanBox">
+            <div class="section-head">
+              <h3>🧩 시험 유형 · 누적 출제 비율</h3>
+              <span class="badge badge-local" id="examPlanBadge">월간 정기</span>
+            </div>
+            <div class="form-grid exam-plan-grid">
+              <label class="field">
+                <span>시험 유형</span>
+                <select id="setExamType">
+                  <option value="auto">자동 (월간 정기 10문항 · 6월/12월 통합 30문항)</option>
+                  <option value="monthly">월간 정기 10문항 [신규 70% / 기존 30%]</option>
+                  <option value="midyear">6월 상반기 통합 30문항</option>
+                  <option value="annual">12월 연간 통합 30문항</option>
+                  <option value="custom">직접 설정 (문항 수·범위 직접)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>신규 범위 비중 (%) <span class="muted small">월간 정기 시험</span></span>
+                <input type="number" id="setRatioNew" min="0" max="100" step="5" value="70" />
+              </label>
+            </div>
+            <div id="examPlanPreview" class="plan-preview"></div>
+            <div id="examPlanWarn" class="warn-box hidden"></div>
           </div>
           <label class="field-label">출제 범위 (회차 선택)</label>
           <p class="hint auto-scope-note hidden" id="quizScopeAutoNote"></p>
@@ -306,6 +340,7 @@
             <span class="muted small" id="qbankSummary"></span>
           </div>
           <div id="qbankDayFilter" class="chips line-filter"></div>
+          <div id="qbankScopeFilter" class="chips line-filter"></div>
           <div class="btn-row">
             <button type="button" class="btn primary small" id="btnQbankAdd">＋ 새 문제 추가</button>
             <button type="button" class="btn ghost small" id="btnQbankRestore">↩️ 기본 문제로 복원</button>
@@ -318,6 +353,7 @@
             <h2>👥 응시자 명단 관리</h2>
             <span class="muted small" id="rosterSummary"></span>
           </div>
+          <p class="hint">라인별 출제 범위: <b>라인장</b>=전 공정 · <b>은도금</b>=은도금(무전해·크롬산실링 제외) · <b>무전해</b>=무전해(은도금·변색방지·동산세 제외). 이름·라인 변경, 추가·삭제는 저장 즉시 Google 시트 <b>응시자명단</b>과 동기화됩니다.</p>
 
           <div class="quick-add">
             <label class="field-label" for="rosterPaste">빠른 일괄 붙여넣기</label>
@@ -388,6 +424,35 @@
             <div class="chart-wrap scroll-x" id="chart2Wrap"><canvas id="chart2" aria-label="응시자별 월별 점수 비교 그래프"></canvas></div>
           </div>
 
+          <div class="chart-block" id="scoreChangeBlock">
+            <div class="chart-head">
+              <h4>③ 개인별 점수 변동 <span class="muted small">최근 회차 추이 · 직전 회차 대비 ▲/▼</span></h4>
+            </div>
+            <div class="table-wrap">
+              <table class="result-table change-table" id="scoreChangeTable">
+                <thead>
+                  <tr><th>응시자</th><th>라인</th><th>최근 회차</th><th>최근 점수</th><th>직전 점수</th><th>증감</th><th>최근 흐름(최대 5회)</th></tr>
+                </thead>
+                <tbody id="scoreChangeTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="chart-block" id="weaknessBlock">
+            <div class="chart-head">
+              <h4>🎯 약한 부분 분석 <span class="muted small">단원·주제별 정답률 · 취약 TOP 3</span></h4>
+              <span class="muted small" id="weaknessNote"></span>
+            </div>
+            <div id="teamWeakness" class="weak-team"></div>
+            <div class="table-wrap">
+              <table class="result-table weakness-table" id="weaknessTable">
+                <thead>
+                  <tr><th>응시자</th><th>라인</th><th>약한 주제 TOP 3</th><th>전체 정답률</th><th>분석 문항</th></tr>
+                </thead>
+                <tbody id="weaknessTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="btn-row no-print">
             <button type="button" class="btn primary" id="btnCsv">📥 엑셀(CSV) 다운로드</button>
             <button type="button" class="btn teal-soft" id="btnPng">🖼️ 그래프 이미지(PNG) 저장</button>
@@ -426,6 +491,10 @@
                   <option value="2">C</option>
                   <option value="3">D</option>
                 </select>
+              </label>
+              <label class="field">
+                <span>출제 범위 태그</span>
+                <select id="qbScope"></select>
               </label>
             </div>
             <label class="field">
@@ -477,7 +546,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/lessons-plating.js?v=1.4.7"></script>
-  <script src="app.js?v=1.4.7"></script>
+  <script src="data/lessons-plating.js?v=1.5.0"></script>
+  <script src="app.js?v=1.5.0"></script>
 </body>
 </html>
