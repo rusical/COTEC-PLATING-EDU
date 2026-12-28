@@ -1,4 +1,4 @@
-/* 생산4팀 도금교육 — app.js (v1.5.5)
+/* 생산4팀 도금교육 — app.js (v1.5.6)
  * v1.5.2: TEAM 4 완전 통합 — EDU 자체 관리자 PIN 잠금을 완전히 제거. 관리자 인증은 TEAM 4 옵션 한 곳에서만 하며,
  *         TEAM 4 부모 창이 검증된 origin(https://team4.rusicalis.workers.dev)의 postMessage {type:'team4-admin', admin}로 상태를 알려주면
  *         그때만 관리자 탭·관리자 기능이 열린다(기본 false / 부모 없이 직접 열면 관리자 숨김 · 잠금 아이콘·PIN 화면 없음)
@@ -1522,7 +1522,7 @@
       if (typeof el.animate === 'function') {
         var a = el.animate(
           [{ opacity: 0.25, transform: 'translate3d(' + dx + 'px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
-          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          { duration: 375, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
         );
         el._tabAnim = a;
         var done = function () { if (el._tabAnim === a) el._tabAnim = null; };
