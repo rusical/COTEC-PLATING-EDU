@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#0f9d50" />
   <meta name="description" content="생산 4팀 도금 기초교육 — 주간 학습 자료, 온라인 시험, 결과 집계" />
   <title>TEAM 4 EDU</title>
-  <link rel="manifest" href="manifest.webmanifest?v=1.5.2" />
+  <link rel="manifest" href="manifest.webmanifest?v=1.5.3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TEAM 4 EDU" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.5.2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1.5.2" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1.5.2" />
-  <link rel="icon" type="image/png" href="favicon.png?v=1.5.2" />
-  <link rel="stylesheet" href="style.css?v=1.5.2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=1.5.3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=1.5.3" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=1.5.3" />
+  <link rel="icon" type="image/png" href="favicon.png?v=1.5.3" />
+  <link rel="stylesheet" href="style.css?v=1.5.3" />
   <script>
     /* v1.4.5~: TEAM 4 iframe 임베드(?embed=1 또는 iframe 안) · 테마(?theme=dark|light) 조기 감지 (헤더 깜빡임 방지) */
     try {
@@ -32,13 +32,14 @@
   <div class="app" id="app">
     <!-- v1.4.5: 임베드 모드 전용 최상단 알약형 세그먼트 메뉴 (학습 자료 | 시험 응시 | 관리자) -->
     <div class="embed-nav no-print hidden" id="embedNav" role="tablist" aria-label="TEAM 4 EDU 메뉴">
+      <span class="pill-indicator" aria-hidden="true"></span>
       <button type="button" class="seg-btn active" data-tab="study" role="tab" aria-selected="true" aria-current="page">학습 자료</button>
       <button type="button" class="seg-btn" data-tab="quiz" role="tab" aria-selected="false">시험 응시</button>
       <button type="button" class="seg-btn" data-tab="admin" role="tab" aria-selected="false">관리자</button>
     </div>
     <header class="topbar no-print">
       <div class="brand">
-        <img class="brand-logo" src="icons/icon-192.png?v=1.5.2" alt="TEAM 4 EDU" width="40" height="40" />
+        <img class="brand-logo" src="icons/icon-192.png?v=1.5.3" alt="TEAM 4 EDU" width="40" height="40" />
         <div class="brand-text">
           <h1>생산 4팀 도금 기초교육</h1>
         </div>
@@ -154,232 +155,263 @@
         <div id="quizResult" class="hidden"></div>
       </section>
 
-      <!-- ===================== ③ 관리자 (v1.5.2: TEAM 4 옵션에서 인증된 경우에만 열림 · 자체 잠금/PIN 없음) ===================== -->
+      <!-- ===================== ③ 관리자 (v1.5.3: 레이아웃 정리 · TEAM 4 스타일 통일 · TEAM 4 옵션 인증 시에만 열림) ===================== -->
       <section id="view-admin" class="view" aria-label="관리자">
         <div id="adminContent" class="hidden">
         <div class="admin-bar no-print" id="adminAuthBar">
           <span>✓ 관리자 인증됨 · TEAM 4 옵션</span>
         </div>
 
+        <!-- ① 공개 교육 회차 -->
         <div class="card" id="studyPublishCard">
           <div class="section-head">
-            <h2>📚 팀원 공개 교육 회차 설정</h2>
-            <span class="muted small" id="studyPublishSummary"></span>
+            <h2>공개 교육 회차</h2>
+            <span class="head-meta" id="studyPublishSummary"></span>
           </div>
-          <div class="auto-box" id="autoStudyBox">
-            <div class="auto-row">
-              <span class="auto-title">🤖 교육 자동 오픈 <span class="auto-state" id="autoStudyState">ON</span></span>
-              <button type="button" class="btn ghost small" id="btnToggleAutoStudy">자동 오픈 끄기</button>
-            </div>
+          <div class="set-row">
+            <span class="set-lbl">교육 자동 오픈 <span class="auto-state" id="autoStudyState">ON</span></span>
+            <button type="button" class="btn ghost" id="btnToggleAutoStudy">자동 오픈 끄기</button>
+          </div>
+          <div id="autoStudyBox">
             <div class="auto-line auto-main-line" id="autoStudyInfo"></div>
             <div class="auto-line" id="autoStudyNext"></div>
-            <div class="auto-line auto-rule-line">규칙: 2년 48회차 로드맵 — 매월 1·2주 월요일 06:00 교육 누적 오픈(최대 48회차) · 3주 월요일 06:00 시험 오픈 · 4·5주 없음</div>
-            <div class="auto-row auto-row-gap">
-              <label class="auto-inline-field">
-                <span>기준 시작일</span>
-                <input type="date" id="setAutoStudyStart" />
-              </label>
-              <button type="button" class="btn ghost small" id="btnSaveAutoStart">기준 저장</button>
-            </div>
-            <div class="auto-line override-line hidden" id="studyOverrideInfo">
-              <span id="studyOverrideText">✋ 수동 공개 범위 적용 중</span>
+            <div class="override-line hidden" id="studyOverrideInfo">
+              <span id="studyOverrideText">수동 공개 범위 적용 중</span>
               <button type="button" class="mini-btn" id="btnStudyAutoRestore">자동으로 되돌리기</button>
             </div>
           </div>
           <label class="field-label">빠른 선택</label>
-          <div id="publishPresets" class="chips"></div>
+          <div id="publishPresets" class="chips scroll-row"></div>
           <label class="field-label">공개할 회차 (1~13회차)</label>
           <div id="publishDayChips" class="day-grid" role="group" aria-label="공개할 회차"></div>
           <div class="btn-row">
-            <button type="button" class="btn primary" id="btnSaveStudyPublish">💾 공개 범위 저장</button>
-            <button type="button" class="btn teal-soft" id="btnCopyPublicStudyLink">🔗 학습 링크 복사</button>
-            <button type="button" class="btn teal-soft" id="btnCopyPublicQuizLink">📝 시험 링크 복사</button>
-            <button type="button" class="btn ghost" id="btnViewAllStudy">📖 전체 1~13회차 보기</button>
+            <button type="button" class="btn primary" id="btnSaveStudyPublish">공개 범위 저장</button>
+            <button type="button" class="btn soft" id="btnCopyPublicStudyLink">학습 링크 복사</button>
+            <button type="button" class="btn soft" id="btnCopyPublicQuizLink">시험 링크 복사</button>
+            <button type="button" class="btn ghost" id="btnViewAllStudy">전체 회차 보기</button>
           </div>
+          <details class="adv">
+            <summary>자동 오픈 규칙 · 기준 시작일</summary>
+            <div class="adv-body">
+              <p class="rule-line">2년 48회차 과정 — 매월 1·2주 월요일 06:00 교육 누적 오픈(최대 48회차) · 3주 월요일 06:00 시험 오픈 · 4·5주 없음</p>
+              <div class="inline-form">
+                <label class="field">
+                  <span>기준 시작일</span>
+                  <input type="date" id="setAutoStudyStart" />
+                </label>
+                <button type="button" class="btn ghost" id="btnSaveAutoStart">기준 저장</button>
+              </div>
+            </div>
+          </details>
         </div>
 
-        <div class="card">
+        <!-- ② 시험 출제 설정 -->
+        <div class="card" id="examSettingsCard">
           <div class="section-head">
-            <h2>📊 관리자 — 출제 설정</h2>
+            <h2>시험 출제 설정</h2>
+            <span class="badge badge-local" id="quizPeriodBadge">대기 중</span>
           </div>
-          <div class="quiz-period-box" id="quizPeriodBox">
-            <div class="section-head">
-              <h3>🕒 시험 진행 상태</h3>
-              <span class="badge badge-local" id="quizPeriodBadge">대기 중</span>
-            </div>
 
-            <div class="auto-box" id="autoQuizBox">
-              <div class="auto-row">
-                <span class="auto-title">🤖 시험 자동 오픈 <span class="auto-state" id="autoQuizState">ON</span></span>
-                <button type="button" class="btn ghost small" id="btnToggleAutoQuiz">자동 오픈 끄기</button>
-              </div>
+          <div id="quizPeriodBox">
+            <div class="set-row">
+              <span class="set-lbl">시험 자동 오픈 <span class="auto-state" id="autoQuizState">ON</span></span>
+              <button type="button" class="btn ghost" id="btnToggleAutoQuiz">자동 오픈 끄기</button>
+            </div>
+            <div id="autoQuizBox">
               <div class="auto-line auto-main-line" id="autoQuizNext"></div>
               <div class="auto-line" id="autoQuizScope"></div>
-              <div class="auto-line" id="autoQuizMonth"></div>
-              <div class="auto-line auto-rule-line">규칙: 매월 1·2주 월요일 06:00 교육 누적 · 3주 월요일 06:00 시험(기본 2일간) · 월간 정기 10문항 [신규 70% / 기존 30%] · 6월 상반기·12월 연간 통합 30문항 · 해가 바뀌어도 누적 유지 · 4·5주 없음</div>
-              <div class="auto-row auto-row-gap">
-                <label class="auto-inline-field">
-                  <span>시험 기간(일)</span>
-                  <input type="number" id="setQuizDurationDays" min="1" max="14" step="1" />
-                </label>
-                <button type="button" class="btn ghost small" id="btnSaveQuizDuration">기간 저장</button>
-              </div>
-              <div class="auto-line override-line hidden" id="quizOverrideInfo">
-                <span>✋ 수동 설정 적용 중</span>
+              <div class="auto-line auto-sched-line" id="autoQuizMonth"></div>
+              <div class="override-line hidden" id="quizOverrideInfo">
+                <span>수동 설정 적용 중</span>
                 <button type="button" class="mini-btn" id="btnQuizAutoRestore">자동 스케줄로 되돌리기</button>
               </div>
             </div>
-
-            <div class="manual-box">
-              <div class="manual-head">수동 제어 <span class="muted small">— 수동으로 열거나 기간을 저장하면 자동 스케줄보다 우선합니다</span></div>
-              <div class="btn-row">
-                <button type="button" class="btn ghost" id="btnQuizOpenToggle" aria-pressed="false">⚪ 시험 대기 중 (닫힘)</button>
+            <details class="adv" id="manualDetails">
+              <summary>수동 제어 <span class="summary-hint">직접 열기 · 기간 지정</span></summary>
+              <div class="adv-body manual-box">
+                <button type="button" class="btn ghost block" id="btnQuizOpenToggle" aria-pressed="false">시험 대기 중 (닫힘)</button>
+                <div class="form-grid g1">
+                  <label class="field">
+                    <span>시작 일시</span>
+                    <input type="datetime-local" id="setQuizOpenAt" />
+                  </label>
+                  <label class="field">
+                    <span>종료 일시</span>
+                    <input type="datetime-local" id="setQuizCloseAt" />
+                  </label>
+                </div>
+                <p class="rule-line">비워 두면 기간 제한 없음 · 기간을 저장하면 자동 스케줄보다 우선합니다</p>
+                <div class="btn-row">
+                  <button type="button" class="btn primary" id="btnSaveQuizPeriod">시험 기간 저장</button>
+                  <button type="button" class="btn ghost" id="btnClearQuizPeriod">기간 비우기</button>
+                </div>
               </div>
-              <label class="field-label">시험 기간 (비워 두면 제한 없음)</label>
-              <div class="form-grid quiz-period-grid">
-                <label class="field">
-                  <span>시작 일시</span>
-                  <input type="datetime-local" id="setQuizOpenAt" />
-                </label>
-                <label class="field">
-                  <span>종료 일시</span>
-                  <input type="datetime-local" id="setQuizCloseAt" />
-                </label>
+            </details>
+            <p class="hint" id="quizPeriodSummary"></p>
+            <details class="adv" id="autoQuizRuleDetails">
+              <summary>자동 시험 규칙 · 기간 설정</summary>
+              <div class="adv-body">
+                <p class="rule-line">매월 1·2주 월요일 06:00 교육 누적 · 3주 월요일 06:00 시험(기본 2일간) · 월간 정기 10문항(신규 70% / 기존 30%) · 6월 상반기·12월 연간 통합 30문항 · 4·5주 없음</p>
+                <div class="inline-form">
+                  <label class="field">
+                    <span>시험 기간 (일)</span>
+                    <input type="number" id="setQuizDurationDays" min="1" max="14" step="1" inputmode="numeric" />
+                  </label>
+                  <button type="button" class="btn ghost" id="btnSaveQuizDuration">기간 저장</button>
+                </div>
               </div>
-              <div class="btn-row">
-                <button type="button" class="btn primary" id="btnSaveQuizPeriod">💾 시험 기간 저장</button>
-                <button type="button" class="btn ghost small" id="btnClearQuizPeriod">기간 비우기</button>
-              </div>
-              <p class="hint" id="quizPeriodSummary"></p>
-            </div>
+            </details>
           </div>
+
           <div class="plan-box" id="examPlanBox">
             <div class="section-head">
-              <h3>🧩 시험 유형 · 누적 출제 비율</h3>
-              <span class="badge badge-local" id="examPlanBadge">월간 정기</span>
+              <h3>시험 유형</h3>
+              <span class="badge badge-ok" id="examPlanBadge">월간 정기</span>
             </div>
             <div class="form-grid exam-plan-grid">
               <label class="field">
                 <span>시험 유형</span>
                 <select id="setExamType">
-                  <option value="auto">자동 (월간 정기 10문항 · 6월/12월 통합 30문항)</option>
-                  <option value="monthly">월간 정기 10문항 [신규 70% / 기존 30%]</option>
-                  <option value="midyear">6월 상반기 통합 30문항</option>
-                  <option value="annual">12월 연간 통합 30문항</option>
-                  <option value="custom">직접 설정 (문항 수·범위 직접)</option>
+                  <option value="auto">자동 (월간 10 · 통합 30)</option>
+                  <option value="monthly">월간 정기 (10문항)</option>
+                  <option value="midyear">상반기 통합 (30문항)</option>
+                  <option value="annual">연간 통합 (30문항)</option>
+                  <option value="custom">직접 설정 (문항·범위)</option>
                 </select>
               </label>
               <label class="field">
-                <span>신규 범위 비중 (%) <span class="muted small">월간 정기 시험</span></span>
-                <input type="number" id="setRatioNew" min="0" max="100" step="5" value="70" />
+                <span>신규 비중 (%) <span class="muted small">월간 정기</span></span>
+                <input type="number" id="setRatioNew" min="0" max="100" step="5" value="70" inputmode="numeric" />
               </label>
             </div>
-            <div id="examPlanPreview" class="plan-preview"></div>
             <div id="examPlanWarn" class="warn-box hidden"></div>
+            <details class="adv" id="planPreviewDetails">
+              <summary>출제 계획 미리보기</summary>
+              <div class="adv-body"><div id="examPlanPreview" class="plan-preview"></div></div>
+            </details>
           </div>
-          <label class="field-label">출제 범위 (회차 선택)</label>
-          <p class="hint auto-scope-note hidden" id="quizScopeAutoNote"></p>
-          <div id="adminDayChips" class="day-grid" role="group" aria-label="출제 범위"></div>
-          <label class="field-label">문항 수 빠른 선택</label>
-          <div id="countPresets" class="chips count-presets" role="group" aria-label="문항 수 빠른 선택"></div>
-          <div class="form-grid">
-            <label class="field">
+
+          <div class="plan-box" id="adminScopeBlock">
+            <p class="hint auto-scope-note" id="quizScopeAutoNote"></p>
+            <div class="scope-custom">
+              <label class="field-label">출제 범위 (회차 선택)</label>
+              <div id="adminDayChips" class="day-grid" role="group" aria-label="출제 범위"></div>
+            </div>
+          </div>
+          <div class="plan-box custom-only" id="adminCustomCount">
+            <label class="field-label">문항 수 빠른 선택</label>
+            <div id="countPresets" class="chips count-presets" role="group" aria-label="문항 수 빠른 선택"></div>
+          </div>
+
+          <div class="form-grid g2">
+            <label class="field custom-only">
               <span>1인당 문항 수</span>
-              <input type="number" id="setCount" min="1" max="50" step="1" />
+              <input type="number" id="setCount" min="1" max="50" step="1" inputmode="numeric" />
             </label>
             <label class="field">
-              <span>총 응시 인원 (좌석 수)</span>
-              <input type="number" id="setSeats" min="1" max="500" step="1" />
+              <span>응시 인원 (좌석 수)</span>
+              <input type="number" id="setSeats" min="1" max="500" step="1" inputmode="numeric" />
               <button type="button" class="mini-link" id="btnSeatsFromRoster">명단 인원과 맞추기</button>
             </label>
             <label class="field">
-              <span>세션 ID (예: 2026-W52)</span>
+              <span>세션 ID</span>
               <input type="text" id="setSession" maxlength="40" placeholder="2026-W52" />
             </label>
           </div>
           <label class="check-row">
             <input type="checkbox" id="setPreventRetake" checked disabled />
-            <span>재응시 차단 (항상 적용 · 다시 응시 불가)</span>
+            <span>재응시 차단 (항상 적용)</span>
           </label>
           <div class="btn-row">
-            <button type="button" class="btn primary" id="btnSaveSettings">💾 설정 저장</button>
-            <button type="button" class="btn teal-soft" id="btnCopyQuizLink">💬 카톡 시험 링크 복사</button>
-            <button type="button" class="btn teal-soft" id="btnCopyNotice">📣 카톡 공지문(학습+시험) 복사</button>
+            <button type="button" class="btn primary" id="btnSaveSettings">설정 저장</button>
+            <button type="button" class="btn soft" id="btnCopyQuizLink">카톡 시험 링크 복사</button>
+            <button type="button" class="btn soft span2" id="btnCopyNotice">카톡 공지문(학습+시험) 복사</button>
           </div>
           <p class="hint" id="adminSettingsSummary"></p>
         </div>
 
+        <!-- ③ 문제은행 -->
         <div class="card" id="qbankCard">
           <div class="section-head">
-            <h2>📝 문제은행 관리</h2>
-            <span class="muted small" id="qbankSummary"></span>
+            <h2>문제은행</h2>
+            <span class="head-meta" id="qbankSummary"></span>
           </div>
-          <div id="qbankDayFilter" class="chips line-filter"></div>
-          <div id="qbankScopeFilter" class="chips line-filter"></div>
+          <div id="qbankDayFilter" class="chips scroll-row line-filter"></div>
+          <div id="qbankScopeFilter" class="chips scroll-row line-filter"></div>
           <div class="btn-row">
-            <button type="button" class="btn primary small" id="btnQbankAdd">＋ 새 문제 추가</button>
-            <button type="button" class="btn ghost small" id="btnQbankRestore">↩️ 기본 문제로 복원</button>
+            <button type="button" class="btn primary" id="btnQbankAdd">새 문제 추가</button>
+            <button type="button" class="btn ghost" id="btnQbankRestore">기본 문제로 복원</button>
           </div>
-          <div id="qbankList" class="qbank-list"></div>
+          <details class="adv qbank-details" id="qbankListDetails">
+            <summary><span id="qbankListSummary">문제 목록 보기</span></summary>
+            <div class="adv-body">
+              <div id="qbankList" class="qbank-list"></div>
+            </div>
+          </details>
         </div>
 
+        <!-- ④ 응시자 명단 -->
         <div class="card" id="rosterCard">
           <div class="section-head">
-            <h2>👥 응시자 명단 관리</h2>
-            <span class="muted small" id="rosterSummary"></span>
+            <h2>응시자 명단</h2>
+            <span class="head-meta" id="rosterSummary"></span>
           </div>
-          <p class="hint">라인별 출제 범위: <b>라인장</b>=전 공정 · <b>은도금</b>=은도금(무전해·크롬산실링 제외) · <b>무전해</b>=무전해(은도금·변색방지·동산세 제외). 이름·라인 변경, 추가·삭제는 저장 즉시 Google 시트 <b>응시자명단</b>과 동기화됩니다.</p>
-
-          <div class="quick-add">
-            <label class="field-label" for="rosterPaste">빠른 일괄 붙여넣기</label>
-            <textarea id="rosterPaste" rows="3" placeholder="라인장 - 홍길동&#10;은도금 - 김철수 박영희&#10;무전해 - 이영수"></textarea>
-            <div class="btn-row">
-              <button type="button" class="btn primary" id="btnRosterPaste">⬇️ 붙여넣은 명단 추가/갱신</button>
-              <button type="button" class="btn ghost small" id="btnRosterDemo">데모 명단 예시 채우기</button>
-            </div>
-          </div>
+          <p class="hint">라인별 출제 범위 자동 적용 (라인장·은도금·무전해)</p>
 
           <div class="add-row">
             <input type="text" id="newRosterName" placeholder="새 응시자 이름" maxlength="30" />
-            <select id="newRosterLine"></select>
-            <button type="button" class="btn primary small" id="btnRosterAdd">+ 추가</button>
+            <select id="newRosterLine" aria-label="라인"></select>
+            <button type="button" class="btn primary" id="btnRosterAdd">추가</button>
           </div>
-
-          <div class="chips line-filter" id="rosterFilterChips"></div>
+          <div class="chips scroll-row line-filter" id="rosterFilterChips"></div>
           <div id="rosterList" class="roster-list"></div>
 
+          <details class="adv" id="rosterPasteDetails">
+            <summary>빠른 일괄 붙여넣기</summary>
+            <div class="adv-body quick-add">
+              <label class="field-label" for="rosterPaste">라인 - 이름 (한 줄에 여러 명)</label>
+              <textarea id="rosterPaste" rows="3" placeholder="라인장 - 홍길동&#10;은도금 - 김철수 박영희&#10;무전해 - 이영수"></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="btnRosterPaste">붙여넣은 명단 반영</button>
+                <button type="button" class="btn ghost" id="btnRosterDemo">예시 채우기</button>
+              </div>
+            </div>
+          </details>
+
           <div class="btn-row">
-            <button type="button" class="btn ghost small" id="btnRosterSync">🔄 시트와 명단 동기화</button>
-            <button type="button" class="btn danger-soft small" id="btnRosterClear">명단 전체 비우기</button>
+            <button type="button" class="btn ghost" id="btnRosterSync">시트와 동기화</button>
+            <button type="button" class="btn danger-soft" id="btnRosterClear">명단 전체 비우기</button>
           </div>
         </div>
 
-        <div class="card">
+        <!-- ⑤ Google 시트 연동 -->
+        <div class="card" id="sheetCard">
           <div class="section-head">
-            <h2>🔗 Google 시트 연동</h2>
+            <h2>Google 시트 연동</h2>
             <span class="badge badge-local" id="sheetStatusBadge">미연결</span>
           </div>
           <label class="field">
-            <span>Google Apps Script 웹 앱 URL</span>
+            <span>Apps Script 웹 앱 URL</span>
             <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
           </label>
           <div class="btn-row">
-            <button type="button" class="btn primary" id="btnSaveApi">💾 URL 저장</button>
-            <button type="button" class="btn teal-soft" id="btnTestApi">🔌 연결 테스트</button>
-            <button type="button" class="btn ghost" id="btnFetchRemote">⬇️ 시트에서 결과 불러오기</button>
+            <button type="button" class="btn primary" id="btnSaveApi">URL 저장</button>
+            <button type="button" class="btn soft" id="btnTestApi">연결 테스트</button>
+            <button type="button" class="btn ghost span2" id="btnFetchRemote">시트에서 결과 불러오기</button>
           </div>
           <p class="hint" id="apiHint"></p>
         </div>
 
-        <div class="card">
+        <!-- ⑥ 응시 결과 -->
+        <div class="card" id="resultsCard">
           <div class="section-head">
-            <h2>📈 응시 결과 · 월별 그래프</h2>
-            <span class="muted small" id="resultSourceLabel"></span>
+            <h2>응시 결과 · 그래프</h2>
+            <span class="head-meta" id="resultSourceLabel"></span>
           </div>
-          <div class="chips line-filter" id="adminLineFilter"></div>
-          <div class="chips" id="demoToggleRow">
-            <button type="button" class="chip" id="btnDemoOn">🧪 샘플 데모 데이터 보기</button>
-            <button type="button" class="chip" id="btnDemoOff">📋 실제 응시 결과 보기</button>
+          <div class="chips scroll-row line-filter" id="adminLineFilter"></div>
+          <div class="chips scroll-row" id="demoToggleRow">
+            <button type="button" class="chip small-chip" id="btnDemoOn">샘플 데모 보기</button>
+            <button type="button" class="chip small-chip" id="btnDemoOff">실제 결과 보기</button>
           </div>
           <div id="demoBanner" class="warn-box hidden"></div>
           <div class="stats-grid" id="summaryStats"></div>
@@ -401,7 +433,7 @@
 
           <div class="chart-block" id="scoreChangeBlock">
             <div class="chart-head">
-              <h4>③ 개인별 점수 변동 <span class="muted small">최근 회차 추이 · 직전 회차 대비 ▲/▼</span></h4>
+              <h4>③ 개인별 점수 변동 <span class="muted small">직전 회차 대비 ▲/▼</span></h4>
             </div>
             <div class="table-wrap">
               <table class="result-table change-table" id="scoreChangeTable">
@@ -414,7 +446,7 @@
           </div>
           <div class="chart-block" id="weaknessBlock">
             <div class="chart-head">
-              <h4>🎯 약한 부분 분석 <span class="muted small">단원·주제별 정답률 · 취약 TOP 3</span></h4>
+              <h4>약한 부분 분석 <span class="muted small">단원·주제별 정답률 · 취약 TOP 3</span></h4>
               <span class="muted small" id="weaknessNote"></span>
             </div>
             <div id="teamWeakness" class="weak-team"></div>
@@ -429,9 +461,9 @@
           </div>
 
           <div class="btn-row no-print">
-            <button type="button" class="btn primary" id="btnCsv">📥 엑셀(CSV) 다운로드</button>
-            <button type="button" class="btn teal-soft" id="btnPng">🖼️ 그래프 이미지(PNG) 저장</button>
-            <button type="button" class="btn ghost" id="btnPrint">🖨️ 보고서 인쇄(PDF)</button>
+            <button type="button" class="btn primary" id="btnCsv">엑셀(CSV) 다운로드</button>
+            <button type="button" class="btn soft" id="btnPng">그래프 PNG 저장</button>
+            <button type="button" class="btn ghost span2" id="btnPrint">보고서 인쇄(PDF)</button>
           </div>
 
           <div class="table-wrap">
@@ -488,7 +520,7 @@
             </label>
             <p id="qbError" class="pin-error" role="alert"></p>
             <div class="btn-row">
-              <button type="button" class="btn primary" id="btnQbSave">💾 저장</button>
+              <button type="button" class="btn primary" id="btnQbSave">저장</button>
               <button type="button" class="btn ghost" id="btnQbCancel">취소</button>
             </div>
           </div>
@@ -498,6 +530,7 @@
 
     <nav class="tabbar no-print" id="tabs" aria-label="화면 전환">
       <div class="tabbar-track">
+      <span class="pill-indicator" aria-hidden="true"></span>
       <button type="button" class="tabbtn active" data-tab="study" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>학습 자료</span>
@@ -521,7 +554,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/lessons-plating.js?v=1.5.2"></script>
-  <script src="app.js?v=1.5.2"></script>
+  <script src="data/lessons-plating.js?v=1.5.3"></script>
+  <script src="app.js?v=1.5.3"></script>
 </body>
 </html>

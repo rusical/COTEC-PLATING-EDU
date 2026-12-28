@@ -1,4 +1,4 @@
-/* 생산4팀 도금교육 — app.js (v1.5.2)
+/* 생산4팀 도금교육 — app.js (v1.5.3)
  * v1.5.2: TEAM 4 완전 통합 — EDU 자체 관리자 PIN 잠금을 완전히 제거. 관리자 인증은 TEAM 4 옵션 한 곳에서만 하며,
  *         TEAM 4 부모 창이 검증된 origin(https://team4.rusicalis.workers.dev)의 postMessage {type:'team4-admin', admin}로 상태를 알려주면
  *         그때만 관리자 탭·관리자 기능이 열린다(기본 false / 부모 없이 직접 열면 관리자 숨김 · 잠금 아이콘·PIN 화면 없음)
@@ -22,11 +22,11 @@
   var TOPIC_BY_DAY = {};
   LESSONS.forEach(function (l) { TOPIC_BY_DAY[l.day] = l.topic || (l.roundLabel || (l.day + '회차')); });
   var EXAM_TYPE_OPTIONS = [
-    { value: 'auto', label: '자동 (월간 정기 10문항 · 6월/12월 통합 30문항)' },
-    { value: 'monthly', label: '월간 정기 10문항 [신규 70% / 기존 30%]' },
-    { value: 'midyear', label: '6월 상반기 통합 30문항' },
-    { value: 'annual', label: '12월 연간 통합 30문항' },
-    { value: 'custom', label: '직접 설정 (문항 수·범위 직접)' }
+    { value: 'auto', label: '자동 (월간 10 · 통합 30)' },
+    { value: 'monthly', label: '월간 정기 (10문항)' },
+    { value: 'midyear', label: '상반기 통합 (30문항)' },
+    { value: 'annual', label: '연간 통합 (30문항)' },
+    { value: 'custom', label: '직접 설정 (문항·범위)' }
   ];
   // v1.5.0: 문항 공정(역할) 태그 — 라인장·기타=전체 / 은도금=공통+은도금(무전해·크롬산실링 제외) / 무전해=공통+무전해(은도금·변색방지·동산세 제외)
   var SCOPES = ['common', 'both', 'silver', 'en', 'anti_tarnish', 'cu_pickle', 'chromate'];
@@ -1386,6 +1386,49 @@
   }
 
   // ------------------------------------------------------------------ header / tabs / render all
+  // v1.5.3: 상단 알약 메뉴·하단 탭바 슬라이드 알약 인디케이터 (transform/width transition)
+  var _pillReady = false;
+  function positionPillIndicator(nav, animate) {
+    if (!nav) return;
+    var ind = nav.querySelector('.pill-indicator');
+    if (!ind) return;
+    var nr = nav.getBoundingClientRect();
+    var active = nav.querySelector('.seg-btn.active, .tabbtn.active');
+    if (!active || active.classList.contains('hidden') || !nr.width || !active.getBoundingClientRect().width) {
+      nav.classList.add('ind-noanim');
+      ind.style.opacity = '0';
+      return;
+    }
+    var ar = active.getBoundingClientRect();
+    var x = ar.left - nr.left - nav.clientLeft;
+    if (!animate) nav.classList.add('ind-noanim');
+    ind.style.width = ar.width + 'px';
+    ind.style.transform = 'translateX(' + x + 'px)';
+    nav.classList.add('has-indicator');
+    if (!animate) {
+      void nav.offsetWidth;
+      requestAnimationFrame(function () { nav.classList.remove('ind-noanim'); nav.classList.add('ind-ready'); });
+    } else {
+      nav.classList.add('ind-ready');
+    }
+  }
+  function positionPillIndicators(animate) {
+    positionPillIndicator($('#embedNav'), animate);
+    positionPillIndicator($('#tabs .tabbar-track'), animate);
+    _pillReady = true;
+  }
+  function bindPillIndicatorSync() {
+    window.addEventListener('resize', function () { positionPillIndicators(false); });
+    window.addEventListener('orientationchange', function () { setTimeout(function () { positionPillIndicators(false); }, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { positionPillIndicators(false); }).catch(function () {});
+    if (window.ResizeObserver) {
+      try {
+        var en = $('#embedNav'), tb = $('#tabs .tabbar-track');
+        if (en) new ResizeObserver(function () { positionPillIndicators(false); }).observe(en);
+        if (tb) new ResizeObserver(function () { positionPillIndicators(false); }).observe(tb);
+      } catch (e) {}
+    }
+  }
   function renderTabs() {
     var showAdmin = !!state.adminUnlocked;
     if (!showAdmin && state.tab === 'admin') state.tab = 'study';
@@ -1413,6 +1456,7 @@
       var el = $('#view-' + t);
       if (el) el.classList.toggle('hidden', state.tab !== t || (t === 'admin' && !showAdmin));
     });
+    positionPillIndicators(_pillReady);
   }
   function renderHeader() {
     var b = $('#connBadge');
@@ -2320,7 +2364,7 @@
     if (info) {
       if (autoOn) {
         info.innerHTML = override
-          ? '✋ 수동 공개 범위가 우선 적용 중 — 자동 누적은 잠시 멈춤'
+          ? '수동 공개 범위 우선 적용 중 — 자동 누적 일시 중지'
           : '자동 공개 범위: <b>' + (autoDays.length ? rangeLabel(autoDays) + ' (' + autoDays.length + '회차)' : '아직 없음') + '</b>';
       } else {
         var md = normDayList(s.studyDays);
@@ -2336,7 +2380,7 @@
       } else if (autoOn) {
         nx.textContent = '후속 자동 오픈 일정이 없습니다.';
       } else {
-        nx.textContent = '수동 공개 범위 모드 — 매월 1·2주 월요일 06:00 누적 오픈은 꺼져 있습니다.';
+        nx.textContent = '수동 공개 범위 모드 — 자동 누적 오픈 꺼짐';
       }
     }
     var startInput = $('#setAutoStudyStart');
@@ -2346,7 +2390,7 @@
     var ot = $('#studyOverrideText');
     if (ot) {
       var sd = normDayList(s.studyDays);
-      ot.textContent = '✋ 수동 공개 범위 적용 중: ' + (sd.length ? rangeLabel(sd) : '공개 없음');
+      ot.textContent = '수동 공개 범위 적용 중: ' + (sd.length ? rangeLabel(sd) : '공개 없음');
     }
   }
   function renderStudyPublish() {
@@ -2358,7 +2402,7 @@
     var autoMode = isAutoStudyMode();
     var cur = autoMode ? computeAutoStudyDays() : saved;
 
-    $('#studyPublishSummary').textContent = (autoMode ? '🤖 자동 · ' : '') + (cur.length
+    $('#studyPublishSummary').textContent = (autoMode ? '자동 · ' : '') + (cur.length
       ? ('현재 공개: ' + rangeLabel(cur) + ' (' + cur.length + '회차)')
       : '현재 공개 없음');
 
@@ -2486,7 +2530,7 @@
   function renderQbank() {
     var eff = effectiveQuestions();
     var c = qbankCounts();
-    $('#qbankSummary').textContent = '출제 가능 ' + c.active + '문항 · 비활성 ' + c.off + ' · 직접 추가 ' + c.custom + ' · 수정 ' + c.edited;
+    $('#qbankSummary').textContent = '출제 ' + c.active + '문항 · 끔 ' + c.off + ' · 추가 ' + c.custom + ' · 수정 ' + c.edited;
 
     var filter = state.qbankFilter;
     if (filter !== '전체' && !LESSONS.some(function (l) { return l.day === filter; })) filter = '전체';
@@ -2519,6 +2563,8 @@
       if (sfilter !== '전체' && normScope(q.scope) !== sfilter) return false;
       return true;
     });
+    var qlistSum = $('#qbankListSummary');
+    if (qlistSum) qlistSum.textContent = '문제 목록 보기 (' + list.length + '문항)';
     $('#qbankList').innerHTML = list.map(function (q) {
       var flags = '';
       if (q.custom) flags += '<span class="qb-flag qb-flag-custom">직접 추가</span>';
@@ -2532,8 +2578,8 @@
         '<div class="qb-head">' +
         '<span class="qb-day">' + q.day + '회차</span>' + flags +
         '<label class="qb-toggle"><input type="checkbox" data-qb-toggle="' + esc(q.id) + '"' + (q.active ? ' checked' : '') + '> 출제 포함</label>' +
-        '<button type="button" class="qb-btn" data-qb-edit="' + esc(q.id) + '">✏️ 수정</button>' +
-        '<button type="button" class="qb-btn danger" data-qb-del="' + esc(q.id) + '">🗑 ' + (q.custom ? '삭제' : '비활성') + '</button>' +
+        '<button type="button" class="qb-btn" data-qb-edit="' + esc(q.id) + '">수정</button>' +
+        '<button type="button" class="qb-btn danger" data-qb-del="' + esc(q.id) + '">' + (q.custom ? '삭제' : '비활성') + '</button>' +
         '</div>' +
         '<p class="qb-q">' + esc(q.question) + '</p>' +
         '<div class="qb-opts">' + opts + '</div>' +
@@ -2673,6 +2719,10 @@
     var chipsEl = $('#adminDayChips');
     if (chipsEl) {
       chipsEl.classList.toggle('auto-locked', !customMode);
+      var scopeBlock = $('#adminScopeBlock');
+      if (scopeBlock) scopeBlock.classList.toggle('is-auto', !customMode);
+      var customEls = document.querySelectorAll('#view-admin .custom-only');
+      for (var cIdx = 0; cIdx < customEls.length; cIdx++) customEls[cIdx].classList.toggle('hidden', !customMode);
       chipsEl.innerHTML = LESSONS.map(function (l) {
         var on = scopeDays.indexOf(l.day) >= 0;
         return '<button type="button" class="day-chip' + (on ? ' active' : '') + '" data-sday="' + l.day + '" aria-pressed="' + on + '">' +
@@ -2682,7 +2732,7 @@
     var note = $('#quizScopeAutoNote');
     if (note) {
       note.classList.toggle('hidden', customMode);
-      if (!customMode) note.textContent = '🧩 시험 유형(' + plan.label + ')이 출제 범위·문항 수를 정합니다 — 직접 바꾸려면 시험 유형을 “직접 설정”으로 고르세요.';
+      if (!customMode) note.textContent = '시험 유형(' + plan.shortLabel + ')이 출제 범위·문항 수를 자동으로 정합니다.';
     }
     var etSel = $('#setExamType');
     if (etSel) {
@@ -2695,6 +2745,8 @@
     if (rn) {
       if (document.activeElement !== rn) rn.value = clampInt(s.ratioNew, 0, 100, 70);
       rn.disabled = plan.type !== 'monthly';
+      var ratioField = rn.closest ? rn.closest('.field') : null;
+      if (ratioField) ratioField.classList.toggle('hidden', plan.type !== 'monthly');
     }
     $('#setCount').value = s.count;
     $('#setSeats').value = s.seats;
@@ -2720,24 +2772,23 @@
     var used = collectSessionAssignments(state.quizCfg.session, null, null);
     var usedCount = Object.keys(used).length;
     var lines = [];
-    lines.push('<b>' + esc(plan.label) + '</b> · 시험 월 ' + esc(plan.monthKey) + (plan.type !== 'custom' ? ' · 누적 유지(해가 바뀌어도 리셋 없음)' : ''));
-    lines.push('누적 출제 범위: <b>' + esc(rangeLabel(plan.scopeDays)) + '</b> (' + plan.scopeDays.length + '회차 · ' + sf.poolCount + '문항)');
+    lines.push('<b>' + esc(plan.label) + '</b> · ' + esc(plan.monthKey) + (plan.type !== 'custom' ? ' · 누적 유지' : ''));
+    lines.push('출제 범위: <b>' + esc(rangeLabel(plan.scopeDays)) + '</b> (' + plan.scopeDays.length + '회차 · ' + sf.poolCount + '문항)');
     if (plan.type === 'monthly') {
-      lines.push('신규 범위: <b>' + esc(rangeLabel(plan.newDays)) + '</b> (' + sf.newPoolCount + '문항) · 기존 누적: <b>' + (plan.oldDays.length ? esc(rangeLabel(plan.oldDays)) : '없음') + '</b> (' + sf.oldPoolCount + '문항)');
+      lines.push('신규 비중 ' + plan.ratioNew + '% → <b>' + plan.newQuota + '문항</b> (' + esc(rangeLabel(plan.newDays)) + ' · ' + sf.newPoolCount + '문항) · 기존 <b>' + plan.oldQuota + '문항</b> (' + (plan.oldDays.length ? esc(rangeLabel(plan.oldDays)) : '없음') + ' · ' + sf.oldPoolCount + '문항)');
       var peopleN = (state.roster && state.roster.length) ? state.roster.length : Math.max(1, s.seats | 0);
       var fairNew = Math.min(plan.newQuota, Math.floor(sf.newPoolCount / peopleN));
-      lines.push('문항 배분: 신규 <b>' + plan.ratioNew + '% → ' + plan.newQuota + '문항</b> + 기존 <b>' + (100 - plan.ratioNew) + '% → ' + plan.oldQuota + '문항</b> · 한쪽이 부족하면 다른 쪽에서 충원');
-      lines.push('공평 배분: 정원 ' + peopleN + '명 기준 신규 풀 ' + sf.newPoolCount + '문항 → 1인당 최대 <b>' + fairNew + '문항</b> (신규 70% 목표를 그대로 못 채우면 나머지는 기존 누적에서 충원)');
+      lines.push('정원 ' + peopleN + '명 · 신규 1인당 최대 <b>' + fairNew + '문항</b> (부족분은 기존 누적에서 충원)');
     } else if (plan.type === 'midyear' || plan.type === 'annual') {
-      lines.push('통합 시험: 누적 전체 범위에서 <b>' + plan.count + '문항</b> 출제 (회차별 균등 배분)');
+      lines.push('통합 시험: 누적 전체에서 <b>' + plan.count + '문항</b> 출제 (회차별 균등 배분)');
     } else {
-      lines.push('직접 설정: 선택 회차에서 <b>' + plan.count + '문항</b> 출제 (70/30 비율 없음)');
+      lines.push('직접 설정: 선택 회차에서 <b>' + plan.count + '문항</b> 출제 (비율 없음)');
     }
-    lines.push('라인별 중복 없는 배정: ' + (sf.roles || []).map(function (r) {
-      return esc(r.line) + ' ' + r.people + '명 × ' + sf.count + ' = ' + r.need + '문항 필요 / 가능 ' + r.available + '문항 → ' +
-        (r.shortfall > 0 ? '<b class="warn-ink">부족 ' + r.shortfall + '문항</b>' : '여유 ' + (r.available - r.need) + '문항 ✓');
+    lines.push('라인별 배정: ' + (sf.roles || []).map(function (r) {
+      return esc(r.line) + ' ' + r.people + '명 · ' + r.need + '/' + r.available + '문항 ' +
+        (r.shortfall > 0 ? '<b class="warn-ink">부족 ' + r.shortfall + '</b>' : '여유 ' + (r.available - r.need) + ' ✓');
     }).join(' · '));
-    lines.push('이번 세션(' + esc(state.quizCfg.session) + ') 이미 배정된 문항: <b>' + usedCount + '문항</b>');
+    lines.push('이번 세션(' + esc(state.quizCfg.session) + ') 배정 <b>' + usedCount + '문항</b>');
     if (box) box.innerHTML = lines.join('<br>');
     if (warn) {
       if (sf.shortfall > 0) {
@@ -2765,7 +2816,7 @@
     var nx = $('#autoQuizNext');
     if (nx) {
       if (info.active) {
-        nx.innerHTML = '🟢 자동 시험 진행 중: <b class="auto-next-badge exam">' + esc(fmtExamPeriod(info.active)) + '</b>';
+        nx.innerHTML = '자동 시험 진행 중: <b class="auto-next-badge exam">' + esc(fmtExamPeriod(info.active)) + '</b>';
       } else if (info.next) {
         nx.innerHTML = '다음 자동 시험: <b class="auto-next-badge">' + esc(fmtExamPeriod(info.next)) + '</b>';
       } else {
@@ -2776,7 +2827,7 @@
     if (sc) {
       var scopeDays = curP ? computeAutoStudyDays(curP.openMs, s.autoStudyStart) : computeAutoStudyDays(now, s.autoStudyStart);
       if (!scopeDays.length) scopeDays = normDays(s.days || [1, 2, 3, 4, 5]);
-      sc.innerHTML = '자동 출제 범위(누적): <b>' + esc(rangeLabel(scopeDays)) + '</b> (' + scopeDays.length + '회차) <span class="muted">— 월이 지날수록 누적</span>';
+      sc.innerHTML = '자동 출제 범위: <b>' + esc(rangeLabel(scopeDays)) + '</b> (' + scopeDays.length + '회차 누적)';
     }
     var mc = $('#autoQuizMonth');
     if (mc) {
@@ -2801,20 +2852,20 @@
     var badge = $('#quizPeriodBadge');
     if (badge) {
       if (avail.auto) {
-        if (avail.state === 'open') { badge.textContent = '🟢 진행 중 (자동)'; badge.className = 'badge badge-ok'; }
-        else if (avail.nextPeriod) { badge.textContent = '⏳ 다음 자동 시험 ' + avail.nextPeriod.openText; badge.className = 'badge badge-pending'; }
-        else { badge.textContent = '⚪ 대기 중'; badge.className = 'badge badge-local'; }
-      } else if (avail.state === 'open') { badge.textContent = '🟢 진행 중'; badge.className = 'badge badge-ok'; }
-      else if (avail.state === 'before') { badge.textContent = '⏳ 시작 전 (' + avail.openAtText + ' 시작)'; badge.className = 'badge badge-pending'; }
-      else if (avail.state === 'expired') { badge.textContent = '🔴 마감됨 (' + avail.closeAtText + ' 경과)'; badge.className = 'badge badge-err'; }
-      else { badge.textContent = '⚪ 대기 중 (닫힘)'; badge.className = 'badge badge-local'; }
+        if (avail.state === 'open') { badge.textContent = '진행 중 (자동)'; badge.className = 'badge badge-ok'; }
+        else if (avail.nextPeriod) { badge.textContent = '대기 중'; badge.className = 'badge badge-local'; }
+        else { badge.textContent = '대기 중'; badge.className = 'badge badge-local'; }
+      } else if (avail.state === 'open') { badge.textContent = '진행 중'; badge.className = 'badge badge-ok'; }
+      else if (avail.state === 'before') { badge.textContent = '시작 전'; badge.className = 'badge badge-pending'; }
+      else if (avail.state === 'expired') { badge.textContent = '마감됨'; badge.className = 'badge badge-err'; }
+      else { badge.textContent = '대기 중 (닫힘)'; badge.className = 'badge badge-local'; }
     }
 
     // --- 수동 제어 ---
     var toggle = $('#btnQuizOpenToggle');
     if (toggle) {
       var on = s.quizOpen === true;
-      toggle.textContent = on ? '🟢 시험 진행 중 (열림)' : '⚪ 시험 대기 중 (닫힘)';
+      toggle.textContent = on ? '시험 진행 중 (열림)' : '시험 대기 중 (닫힘)';
       toggle.classList.toggle('primary', on);
       toggle.classList.toggle('ghost', !on);
       toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -2952,9 +3003,7 @@
     var eff = plan.count;
     var el = $('#adminSettingsSummary');
     if (!el) return;
-    el.innerHTML = '현재 설정: <b>' + rangeLabel(effDays) + '</b> · <b>' + eff + '문항</b> · 정원 <b>' + s.seats + '명</b> · 세션 <b>' + esc(state.quizCfg.session) + '</b>' +
-      ' · 🧩 ' + esc(plan.shortLabel) + (autoMode ? ' · 🤖 자동 스케줄' : '') +
-      ' · 재응시 차단 ON';
+    el.innerHTML = '현재 설정: <b>' + rangeLabel(effDays) + '</b> · <b>' + eff + '문항</b> · 정원 <b>' + s.seats + '명</b> · <b>' + esc(state.quizCfg.session) + '</b>' + (autoMode ? ' · 자동 스케줄' : ' · 수동');
   }
   function syncSettingsFromInputs() {
     var s = state.settings;
@@ -2995,7 +3044,7 @@
     var lineCounts = {};
     roster.forEach(function (r) { var ln = normalizeLine(r.line); lineCounts[ln] = (lineCounts[ln] || 0) + 1; });
     var lineSummary = ['라인장', '은도금', '무전해', '기타'].filter(function (ln) { return lineCounts[ln]; }).map(function (ln) { return ln + ' ' + lineCounts[ln]; }).join(' · ');
-    $('#rosterSummary').textContent = roster.length ? ('등록 ' + roster.length + '명 (' + lineSummary + ') · 응시 완료 ' + doneCount + '명 / 미응시 ' + (roster.length - doneCount) + '명 (세션 ' + state.quizCfg.session + ')') : '등록된 응시자가 없습니다';
+    $('#rosterSummary').textContent = roster.length ? ('등록 ' + roster.length + '명 · 완료 ' + doneCount + ' · 미응시 ' + (roster.length - doneCount)) : '등록된 응시자가 없습니다';
 
     var filterLines = ['전체'].concat(LINES.filter(function (ln) { return roster.some(function (r) { return r.line === ln; }); }));
     if (filterLines.indexOf(state.rosterFilter) < 0) state.rosterFilter = '전체';
@@ -3014,7 +3063,7 @@
         }).join('') + '</select>' +
         '<span class="scope-badge scope-' + esc(normalizeLine(r.line)) + '" title="' + esc(lineScopeSummary(r.line)) + '">' + esc(scopeTag) + '</span>' +
         '<span class="status-badge ' + (done ? 'status-done' : 'status-wait') + '">' + (done ? '응시 완료' : '미응시') + '</span>' +
-        '<button type="button" class="roster-del" data-action="del-roster" title="삭제" aria-label="삭제">🗑</button>' +
+        '<button type="button" class="roster-del" data-action="del-roster" title="삭제" aria-label="삭제">×</button>' +
         '</div>';
     }).join('') : '<div class="hint-box">명단이 없습니다.</div>';
 
@@ -3243,12 +3292,12 @@
     var data = buildChartData(filtered);
 
     // source label
-    var src = state.demo ? '🧪 샘플 데모 데이터 (체험용)' : (state.settings.api && state.remoteLoaded ? ('☁️ Google 시트 ' + state.remoteResults.length + '건') : ('💾 이 기기 로컬 ' + state.results.length + '건'));
+    var src = state.demo ? '샘플 데모' : (state.settings.api && state.remoteLoaded ? ('Google 시트 ' + state.remoteResults.length + '건') : ('이 기기 ' + state.results.length + '건'));
     $('#resultSourceLabel').textContent = src;
     var banner = $('#demoBanner');
     if (state.demo) {
       banner.classList.remove('hidden');
-      banner.innerHTML = '🧪 샘플 데모 데이터 표시 중';
+      banner.innerHTML = '샘플 데모 데이터 표시 중';
     } else banner.classList.add('hidden');
     $('#btnDemoOn').classList.toggle('active', state.demo);
     $('#btnDemoOff').classList.toggle('active', !state.demo);
@@ -4148,6 +4197,7 @@
   function init() {
     initThemeSync();
     if (state.embed) document.documentElement.setAttribute('data-embed', '1');
+    bindPillIndicatorSync();
     loadStore();
     initTeam4AdminSync();     // v1.5.2: 관리자 상태는 TEAM 4 옵션(postMessage) 전용 · 기본 false
     applySettingsToQuizCfg();
