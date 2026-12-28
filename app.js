@@ -1434,14 +1434,15 @@
     return _pillReady;
   }
   function bindPillIndicatorSync() {
-    window.addEventListener('resize', function () { positionPillIndicators(false); });
+    // v1.5.5: resize·폰트·트랙 크기 변화에서도 이미 배치된 상태(_pillReady)면 transition을 유지 — 화면 높이 변화(스크롤바)로 트랙이 재측정될 때 알약이 스냅하던 문제 방지
+    window.addEventListener('resize', function () { positionPillIndicators(_pillReady); });
     window.addEventListener('orientationchange', function () { setTimeout(function () { positionPillIndicators(false); }, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { positionPillIndicators(false); }).catch(function () {});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { positionPillIndicators(_pillReady); }).catch(function () {});
     if (window.ResizeObserver) {
       try {
         var en = $('#embedNav'), tb = $('#tabs .tabbar-track');
-        if (en) new ResizeObserver(function () { positionPillIndicators(false); }).observe(en);
-        if (tb) new ResizeObserver(function () { positionPillIndicators(false); }).observe(tb);
+        if (en) new ResizeObserver(function () { positionPillIndicators(_pillReady); }).observe(en);
+        if (tb) new ResizeObserver(function () { positionPillIndicators(_pillReady); }).observe(tb);
       } catch (e) {}
     }
   }
