@@ -1,4 +1,4 @@
-/* 생산4팀 도금교육 — app.js (v1.5.4)
+/* 생산4팀 도금교육 — app.js (v1.5.5)
  * v1.5.2: TEAM 4 완전 통합 — EDU 자체 관리자 PIN 잠금을 완전히 제거. 관리자 인증은 TEAM 4 옵션 한 곳에서만 하며,
  *         TEAM 4 부모 창이 검증된 origin(https://team4.rusicalis.workers.dev)의 postMessage {type:'team4-admin', admin}로 상태를 알려주면
  *         그때만 관리자 탭·관리자 기능이 열린다(기본 false / 부모 없이 직접 열면 관리자 숨김 · 잠금 아이콘·PIN 화면 없음)
@@ -1407,11 +1407,14 @@
     var y = ar.top - nr.top - nav.clientTop;
     if (x < -1 || x + ar.width > nav.clientWidth + 2) { resetPillIndicator(nav); return false; }
     if (!animate) nav.classList.add('ind-noanim');
-    ind.style.width = ar.width + 'px';
-    ind.style.height = ar.height + 'px';
-    ind.style.top = y + 'px';
+    ind.style.width = Math.round(ar.width * 100) / 100 + 'px';
+    ind.style.height = Math.round(ar.height * 100) / 100 + 'px';
+    ind.style.top = Math.round(y * 100) / 100 + 'px';
     ind.style.bottom = 'auto';
-    ind.style.transform = 'translateX(' + x + 'px)';
+    // v1.5.5: translate3d — GPU 컴포지터에서 이동해 메인 스레드가 화면을 그리는 동안에도 알약이 끊기지 않는다
+    var xt = Math.round(x * 100) / 100;
+    ind.style.transform = 'translate3d(' + xt + 'px,0,0)';
+    ind.style.webkitTransform = 'translate3d(' + xt + 'px,0,0)';
     var cs = getComputedStyle(ind);
     if (!(parseFloat(cs.width) > 1)) { resetPillIndicator(nav); return false; }
     nav.classList.add('has-indicator');
@@ -1487,9 +1490,50 @@
     else if (state.remoteStatus === 'pending') { b.textContent = '확인 중…'; b.className = 'badge badge-pending'; }
     else { b.textContent = '연결 대기'; b.className = 'badge badge-pending'; }
   }
+  // v1.5.5: 탭 전환 — 알약은 그 프레임에 바로 출발(translate3d), 화면은 진행 방향 슬라이드+페이드, 무거운 재렌더는 다음 프레임에
+  var _lastTabPos = null;
+  var _viewRaf1 = 0, _viewRaf2 = 0;
+  function eduVisibleTabs() {
+    var nav = state.embed ? document.getElementById('embedNav') : document.getElementById('tabs');
+    if (!nav) return [];
+    var bs = nav.querySelectorAll('.seg-btn, .tabbtn');
+    var out = [];
+    for (var i = 0; i < bs.length; i++) { if (!bs[i].classList.contains('hidden')) out.push(bs[i].dataset.tab); }
+    return out;
+  }
+  function eduTabMoveDir(tab) {
+    var order = eduVisibleTabs();
+    var pos = order.indexOf(tab);
+    if (pos < 0) pos = 0;
+    var prev = _lastTabPos;
+    _lastTabPos = pos;
+    if (prev === null || prev === pos) return 0;
+    return pos > prev ? 1 : -1;
+  }
+  function playViewEnter(tab, dir) {
+    if (!dir) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var el = document.getElementById('view-' + tab);
+    if (!el) return;
+    var dx = dir > 0 ? 18 : -18;
+    try {
+      if (el._tabAnim) { try { el._tabAnim.cancel(); } catch (e) {} el._tabAnim = null; }
+      if (typeof el.animate === 'function') {
+        var a = el.animate(
+          [{ opacity: 0.25, transform: 'translate3d(' + dx + 'px,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        el._tabAnim = a;
+        var done = function () { if (el._tabAnim === a) el._tabAnim = null; };
+        if (a.finished && a.finished.then) a.finished.then(done, function () {});
+        else a.onfinish = done;
+      }
+    } catch (e) {}
+  }
   function switchTab(tab) {
     if (['study', 'quiz', 'admin'].indexOf(tab) < 0) return;
     if (tab === 'admin' && !state.adminUnlocked) return;   // v1.5.2: 관리자 탭은 TEAM 4 옵션 인증 시에만 열림
+    var dir = eduTabMoveDir(tab);
     state.tab = tab;
     try {
       var u = new URL(location.href);
@@ -1499,14 +1543,26 @@
       ['embed', 'theme', 'v'].forEach(function (k) { if (keep.get(k)) u.searchParams.set(k, keep.get(k)); });
       history.replaceState(null, '', u.toString());
     } catch (e) {}
-    renderTabs();
-    if (tab === 'study') renderStudy();
-    if (tab === 'quiz') {
-      if (state.settings.api && !state.remoteLoaded) fetchRemoteResults(true); // v1.4.4: 다른 기기 응시 기록 확인
-      renderQuiz();
-    }
-    if (tab === 'admin') renderAdmin();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderTabs();   // 활성 버튼 + 슬라이딩 알약(먼저 출발) + 보여줄 view 전환
+    try { window.scrollTo(0, 0); } catch (e) {}   // 슬라이드와 겹치지 않게 즉시 맨 위로
+    playViewEnter(tab, dir);   // 새 화면은 방향성 슬라이드+페이드로 바로 등장
+    if (_viewRaf1) { cancelAnimationFrame(_viewRaf1); _viewRaf1 = 0; }
+    if (_viewRaf2) { cancelAnimationFrame(_viewRaf2); _viewRaf2 = 0; }
+    var run = function () {
+      _viewRaf2 = 0;
+      if (tab === 'study') renderStudy();
+      if (tab === 'quiz') {
+        if (state.settings.api && !state.remoteLoaded) fetchRemoteResults(true); // v1.4.4: 다른 기기 응시 기록 확인
+        renderQuiz();
+      }
+      if (tab === 'admin') renderAdmin();
+    };
+    if (!window.requestAnimationFrame) { run(); return; }
+    // 알약·화면 전환이 출발한 첫 프레임을 먼저 그린 뒤, 무거운 내용 재렌더는 다음 프레임에
+    _viewRaf1 = requestAnimationFrame(function () {
+      _viewRaf1 = 0;
+      _viewRaf2 = requestAnimationFrame(run);
+    });
   }
   function renderAll() {
     renderTabs();
@@ -4222,6 +4278,7 @@
     if (META.version) $('#footVersion').textContent = 'v' + META.version + ' · ' + (META.built || '');
     bindEvents();
     renderAll();
+    try { var _o = eduVisibleTabs(); var _i = _o.indexOf(state.tab); _lastTabPos = _i >= 0 ? _i : 0; } catch (e) { _lastTabPos = 0; }
 
     if (state.focusDay) {
       setTimeout(function () {

@@ -130,7 +130,7 @@ button { cursor: pointer; }
   background: transparent; color: var(--seg-ink); font-size: 12px; font-weight: 600;
   letter-spacing: -0.02em; line-height: 1; white-space: nowrap; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  -webkit-tap-highlight-color: transparent; transition: background 0.12s ease, color 0.12s ease;
+  -webkit-tap-highlight-color: transparent; transition: background 0.12s ease, color 0.36s cubic-bezier(.22,1,.36,1);
 }
 .seg-btn.active { background: var(--seg-active-bg); color: var(--seg-active-ink); font-weight: 700; box-shadow: var(--seg-shadow); }
 
@@ -155,7 +155,7 @@ button { cursor: pointer; }
   flex: 1 1 0; min-width: 0; height: 50px; border: none; border-radius: 16px; background: transparent; color: var(--seg-ink);
   padding: 0 1px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 2px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em;
-  -webkit-tap-highlight-color: transparent; cursor: pointer; transition: background 0.12s ease, color 0.12s ease;
+  -webkit-tap-highlight-color: transparent; cursor: pointer; transition: background 0.12s ease, color 0.36s cubic-bezier(.22,1,.36,1);
 }
 .tabbtn span { white-space: nowrap; line-height: 1.15; display: block; }
 .tabbtn.active { background: var(--seg-active-bg); color: var(--seg-active-ink); box-shadow: var(--seg-shadow); }
@@ -944,13 +944,14 @@ input[type="date"], input[type="datetime-local"], input[type="time"], input[type
 .pill-indicator {
   position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 10px;
   background: var(--seg-active-bg); box-shadow: var(--seg-shadow); opacity: 0; pointer-events: none; z-index: 0;
-  transform: translateX(0);
-  transition: transform .34s cubic-bezier(.22,1,.36,1), width .34s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+  transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
+  -webkit-transition: -webkit-transform .36s cubic-bezier(.22,1,.36,1), width .36s cubic-bezier(.22,1,.36,1), background-color .24s ease, opacity .2s ease;
+  transition: transform .36s cubic-bezier(.22,1,.36,1), width .36s cubic-bezier(.22,1,.36,1), background-color .24s ease, opacity .2s ease;
 }
 .tabbar-track .pill-indicator { border-radius: 15px; }
-.embed-nav.ind-ready .pill-indicator, .tabbar-track.ind-ready .pill-indicator { opacity: 1; }
-.ind-noanim .pill-indicator { transition: none !important; }
+.embed-nav.ind-ready .pill-indicator, .tabbar-track.ind-ready .pill-indicator { opacity: 1; will-change: transform; }
+.ind-noanim .pill-indicator { transition: none !important; -webkit-transition: none !important; }
 .embed-nav .seg-btn, .tabbar-track .tabbtn { position: relative; z-index: 1; }
 /* v1.5.4: 활성 버튼은 기본으로 자체 초록 알약 배경 유지 — 인디케이터가 실제 배치 완료(ind-ready)됐을 때만 투명으로(흰 글자 온백 보이지 않게) */
 .embed-nav.ind-ready.has-indicator .seg-btn.active, .tabbar-track.ind-ready.has-indicator .tabbtn.active { background: transparent; box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { .pill-indicator { transition: opacity .01s linear !important; } }
+@media (prefers-reduced-motion: reduce) { .pill-indicator { transition: opacity .01s linear !important; -webkit-transition: opacity .01s linear !important; } }
