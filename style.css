@@ -940,16 +940,17 @@ input[type="date"], input[type="datetime-local"], input[type="time"], input[type
 /* ==========================================================================
    v1.5.3 — 상단 알약 메뉴(#embedNav) · 하단 탭바(#tabs) 슬라이드 알약 인디케이터
    ========================================================================== */
-.embed-nav, .tabbar-track { position: relative; }
+.embed-nav, .tabbar-track { position: relative; isolation: isolate; }
 .pill-indicator {
-  position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 10px;
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 10px;
   background: var(--seg-active-bg); box-shadow: var(--seg-shadow); opacity: 0; pointer-events: none; z-index: 0;
-  transform: translateX(0); will-change: transform, width;
+  transform: translateX(0);
   transition: transform .34s cubic-bezier(.22,1,.36,1), width .34s cubic-bezier(.22,1,.36,1), opacity .2s ease;
 }
 .tabbar-track .pill-indicator { border-radius: 15px; }
 .embed-nav.ind-ready .pill-indicator, .tabbar-track.ind-ready .pill-indicator { opacity: 1; }
 .ind-noanim .pill-indicator { transition: none !important; }
 .embed-nav .seg-btn, .tabbar-track .tabbtn { position: relative; z-index: 1; }
-.embed-nav.has-indicator .seg-btn.active, .tabbar-track.has-indicator .tabbtn.active { background: transparent; box-shadow: none; }
+/* v1.5.4: 활성 버튼은 기본으로 자체 초록 알약 배경 유지 — 인디케이터가 실제 배치 완료(ind-ready)됐을 때만 투명으로(흰 글자 온백 보이지 않게) */
+.embed-nav.ind-ready.has-indicator .seg-btn.active, .tabbar-track.ind-ready.has-indicator .tabbtn.active { background: transparent; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .pill-indicator { transition: opacity .01s linear !important; } }

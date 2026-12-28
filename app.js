@@ -1,4 +1,4 @@
-/* 생산4팀 도금교육 — app.js (v1.5.3)
+/* 생산4팀 도금교육 — app.js (v1.5.4)
  * v1.5.2: TEAM 4 완전 통합 — EDU 자체 관리자 PIN 잠금을 완전히 제거. 관리자 인증은 TEAM 4 옵션 한 곳에서만 하며,
  *         TEAM 4 부모 창이 검증된 origin(https://team4.rusicalis.workers.dev)의 postMessage {type:'team4-admin', admin}로 상태를 알려주면
  *         그때만 관리자 탭·관리자 기능이 열린다(기본 false / 부모 없이 직접 열면 관리자 숨김 · 잠금 아이콘·PIN 화면 없음)
@@ -1387,35 +1387,48 @@
 
   // ------------------------------------------------------------------ header / tabs / render all
   // v1.5.3: 상단 알약 메뉴·하단 탭바 슬라이드 알약 인디케이터 (transform/width transition)
+  // v1.5.4: 온백 화이트 온 화이트 핫픽스 — 인라인 opacity 0 을 쓰지 않고, 배치 불가 시 클래스만 걷어 활성 버튼 자체 배경(초록)으로 폴백. 인디케이터 배치가 검증된 뒤에만(ind-ready+has-indicator) 활성 버튼을 투명으로.
   var _pillReady = false;
+  function resetPillIndicator(nav) {
+    if (nav) nav.classList.remove('ind-ready', 'has-indicator', 'ind-noanim');
+  }
   function positionPillIndicator(nav, animate) {
-    if (!nav) return;
+    if (!nav) return false;
     var ind = nav.querySelector('.pill-indicator');
-    if (!ind) return;
+    if (!ind) return false;
     var nr = nav.getBoundingClientRect();
     var active = nav.querySelector('.seg-btn.active, .tabbtn.active');
-    if (!active || active.classList.contains('hidden') || !nr.width || !active.getBoundingClientRect().width) {
-      nav.classList.add('ind-noanim');
-      ind.style.opacity = '0';
-      return;
+    var ar = active ? active.getBoundingClientRect() : null;
+    if (!active || active.classList.contains('hidden') || !(nr.width > 1) || !ar || !(ar.width > 1) || !(ar.height > 1)) {
+      resetPillIndicator(nav);
+      return false;
     }
-    var ar = active.getBoundingClientRect();
     var x = ar.left - nr.left - nav.clientLeft;
+    var y = ar.top - nr.top - nav.clientTop;
+    if (x < -1 || x + ar.width > nav.clientWidth + 2) { resetPillIndicator(nav); return false; }
     if (!animate) nav.classList.add('ind-noanim');
     ind.style.width = ar.width + 'px';
+    ind.style.height = ar.height + 'px';
+    ind.style.top = y + 'px';
+    ind.style.bottom = 'auto';
     ind.style.transform = 'translateX(' + x + 'px)';
+    var cs = getComputedStyle(ind);
+    if (!(parseFloat(cs.width) > 1)) { resetPillIndicator(nav); return false; }
     nav.classList.add('has-indicator');
+    nav.classList.add('ind-ready');
     if (!animate) {
       void nav.offsetWidth;
-      requestAnimationFrame(function () { nav.classList.remove('ind-noanim'); nav.classList.add('ind-ready'); });
-    } else {
-      nav.classList.add('ind-ready');
+      var done = function () { nav.classList.remove('ind-noanim'); };
+      if (window.requestAnimationFrame) requestAnimationFrame(done);
+      setTimeout(done, 80);
     }
+    return true;
   }
   function positionPillIndicators(animate) {
-    positionPillIndicator($('#embedNav'), animate);
-    positionPillIndicator($('#tabs .tabbar-track'), animate);
-    _pillReady = true;
+    var ok1 = positionPillIndicator($('#embedNav'), animate);
+    var ok2 = positionPillIndicator($('#tabs .tabbar-track'), animate);
+    _pillReady = ok1 || ok2;
+    return _pillReady;
   }
   function bindPillIndicatorSync() {
     window.addEventListener('resize', function () { positionPillIndicators(false); });
