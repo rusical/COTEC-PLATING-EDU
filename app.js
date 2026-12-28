@@ -1,5 +1,8 @@
-/* 생산4팀 도금교육 — app.js (v1.5.1)
- * v1.5.1: 관리자 PIN 잠금 유지 localStorage 전환 — 창·탭·앱을 닫았다 열어도 관리자 인증 유지, 🔒 잠금 버튼 시 즉시 해제
+/* 생산4팀 도금교육 — app.js (v1.5.2)
+ * v1.5.2: TEAM 4 완전 통합 — EDU 자체 관리자 PIN 잠금을 완전히 제거. 관리자 인증은 TEAM 4 옵션 한 곳에서만 하며,
+ *         TEAM 4 부모 창이 검증된 origin(https://team4.rusicalis.workers.dev)의 postMessage {type:'team4-admin', admin}로 상태를 알려주면
+ *         그때만 관리자 탭·관리자 기능이 열린다(기본 false / 부모 없이 직접 열면 관리자 숨김 · 잠금 아이콘·PIN 화면 없음)
+ * v1.5.1: (이력) 관리자 PIN 잠금 유지 localStorage 전환
  * v1.5.0: 누적 시험 엔진(월간 10문항 [신규 70% / 기존 30%], 6월 상반기·12월 연간 통합 30문항, 해가 바뀌어도 누적 유지),
  *         응시자별 문제 완전 비중복 배정(서버 assign + LockService / 로컬 폴백, 부족 시 명확 경고),
  *         개인별 점수 변동(▲▼)·약한 부분 분석(단원/주제별 정답률 TOP 3), 2년 48회차 로드맵, 문제은행 375문항·13회차
@@ -60,10 +63,8 @@
     return acc;
   }, []);
   var STORE_KEY = 'cotecPlatingEdu_v1';
-  var ADMIN_SESSION_KEY = 'cotecPlatingEdu_admin_v11';
-  var ADMIN_PIN_SALT = 'cotec-t4:';
-  // 관리자 PIN은 SHA-256 해시로만 비교합니다. (평문 PIN은 소스에 두지 않습니다)
-  var ADMIN_PIN_HASH = '8ff6f600f32179c16f0a27abfffe1d65efc221929a1a706ed5b74d7708fa2b6d';
+  // v1.5.2: 관리자 인증은 TEAM 4 옵션에서만 — 부모 창 postMessage 중 이 origin만 신뢰한다 (자체 PIN·해시·저장값 없음)
+  var TEAM4_ORIGIN = 'https://team4.rusicalis.workers.dev';
   var LINES = ['라인장', '은도금', '무전해', '기타'];
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var MONTH_COLORS = ['#0f9d50', '#1f6fd0', '#f59e0b', '#8b5cf6', '#c62828', '#22b366', '#64748b', '#d946ef'];
@@ -99,6 +100,7 @@
     remoteStudyDays: null,    // Google 시트에서 불러온 공개 회차 (null = 미로드)
     studyAdminAll: false,     // 관리자 전체 회차(1~MAX_DAY) 보기
     adminUnlocked: false,
+    adminRequested: false,   // v1.5.2: ?mode=admin으로 열렸으면 TEAM 4 관리자 인증이 도착하는 즉시 관리자 화면으로
     publishDraft: null,
     qbank: null,
     qbankFilter: '전체',
@@ -546,63 +548,6 @@
       poolCount: allG.pool.length, newPoolCount: allG.newPool.length, oldPoolCount: allG.oldPool.length
     };
   }
-  function rotr32(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
-  // 외부 라이브러리 없이 쓰는 동기 SHA-256 (UTF-8 -> hex)
-  function sha256Hex(str) {
-    var K = [
-      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-    ];
-    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-    var bytes = [];
-    var s = String(str);
-    for (var ci = 0; ci < s.length; ci++) {
-      var c = s.charCodeAt(ci);
-      if (c < 0x80) bytes.push(c);
-      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
-      else if (c >= 0xd800 && c <= 0xdbff && ci + 1 < s.length) {
-        var c2 = s.charCodeAt(++ci);
-        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
-        bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
-      } else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-    }
-    var bitLen = bytes.length * 8;
-    bytes.push(0x80);
-    while (bytes.length % 64 !== 56) bytes.push(0);
-    bytes.push(0, 0, 0, 0, (bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
-    var w = new Array(64);
-    for (var off = 0; off < bytes.length; off += 64) {
-      var i;
-      for (i = 0; i < 16; i++) {
-        w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
-      }
-      for (i = 16; i < 64; i++) {
-        var s0 = (rotr32(w[i - 15], 7) ^ rotr32(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
-        var s1 = (rotr32(w[i - 2], 17) ^ rotr32(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
-        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
-      }
-      var a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
-      for (i = 0; i < 64; i++) {
-        var S1 = (rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)) >>> 0;
-        var ch = ((e & f) ^ ((~e) & g)) >>> 0;
-        var t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
-        var S0 = (rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)) >>> 0;
-        var maj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
-        var t2 = (S0 + maj) >>> 0;
-        h = g; g = f; f = e; e = (d + t1) >>> 0;
-        d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
-      }
-      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
-      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
-    }
-    return H.map(function (x) { return ('00000000' + x.toString(16)).slice(-8); }).join('');
-  }
   function sameArr(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
   function isHttp() { return /^https?:$/.test(location.protocol); }
   function baseUrl() { return location.href.split('#')[0].split('?')[0]; }
@@ -828,23 +773,35 @@
     state.urlOverrides = { days: false, count: false, seats: false, session: false };
   }
 
-  // ------------------------------------------------------------------ admin PIN lock
-  function adminToken() { return 'ok:' + ADMIN_PIN_HASH.slice(0, 24); }
-  function readAdminSession() {
-    // v1.5.1: localStorage로 유지 — 창·탭·앱을 닫았다 다시 열어도 관리자 잠금 해제 상태 유지 (🔒 잠금 시 즉시 해제)
-    try { return localStorage.getItem(ADMIN_SESSION_KEY) === adminToken(); } catch (e) { return false; }
+  // ------------------------------------------------------------------ v1.5.2 관리자 상태 = TEAM 4 부모 전용 (자체 PIN 잠금 없음)
+  function applyTeam4Admin(on) {
+    var next = on === true;
+    var changed = state.adminUnlocked !== next;
+    state.adminUnlocked = next;
+    if (!next) {
+      state.studyAdminAll = false;
+      state.publishDraft = null;
+      try { closeQbankEditor(); } catch (e) {}
+      if (state.tab === 'admin') state.tab = 'study';
+    } else if (state.adminRequested) {
+      state.adminRequested = false;
+      state.tab = 'admin';
+    }
+    if (changed) { renderTabs(); renderHeader(); renderStudy(); renderQuiz(); renderAdmin(); }
+    else renderTabs();
   }
-  function writeAdminSession(on) {
-    state.adminUnlocked = !!on;
-    try {
-      if (on) localStorage.setItem(ADMIN_SESSION_KEY, adminToken());
-      else localStorage.removeItem(ADMIN_SESSION_KEY);
-    } catch (e) {}
-  }
-  function verifyAdminPin(pin) {
-    var v = String(pin == null ? '' : pin).replace(/\D/g, '');
-    if (v.length !== 4) return false;
-    return sha256Hex(ADMIN_PIN_SALT + v) === ADMIN_PIN_HASH;
+  function initTeam4AdminSync() {
+    state.adminUnlocked = false;
+    window.addEventListener('message', function (e) {
+      if (!e || e.origin !== TEAM4_ORIGIN) return;
+      var d = e.data;
+      if (d && d.type === 'team4-admin') applyTeam4Admin(d.admin === true);
+    });
+    var askParent = function () {
+      try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'team4-admin-ready' }, TEAM4_ORIGIN); } catch (e) {}
+    };
+    askParent();
+    try { window.addEventListener('load', askParent); } catch (e) {}
   }
   function resetQuizState() {
     state.quiz = {
@@ -883,6 +840,7 @@
     if (p.get('api')) { state.settings.api = p.get('api').trim(); saveStore(); }
     var mode = p.get('mode');
     if (mode && ['study', 'quiz', 'admin'].indexOf(mode) >= 0) state.tab = mode;
+    if (mode === 'admin') state.adminRequested = true;
     if (p.get('days')) {
       var d = normDays(p.get('days'));
       if (state.tab === 'study') { state.urlStudyDays = d; state.studyDays = d.slice(); }
@@ -1430,6 +1388,7 @@
   // ------------------------------------------------------------------ header / tabs / render all
   function renderTabs() {
     var showAdmin = !!state.adminUnlocked;
+    if (!showAdmin && state.tab === 'admin') state.tab = 'study';
     $$('#tabs .tabbtn').forEach(function (b) {
       var isAdmin = b.dataset.tab === 'admin';
       if (isAdmin) b.classList.toggle('hidden', !showAdmin);
@@ -1437,22 +1396,22 @@
       b.classList.toggle('active', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    // v1.4.5: 임베드 모드 최상단 알약 세그먼트 메뉴 (학습 자료 | 시험 응시 | 관리자 항상 표시)
+    // v1.5.2: 임베드 최상단 알약 메뉴 — 관리자 알약은 TEAM 4 옵션에서 인증됐을 때만 표시 (잠금 화면 없음)
     var embedNav = $('#embedNav');
     if (embedNav) {
       embedNav.classList.toggle('hidden', !state.embed);
       $$('.seg-btn', embedNav).forEach(function (b) {
+        var isAdmin = b.dataset.tab === 'admin';
+        b.classList.toggle('hidden', isAdmin && !showAdmin);
         var on = b.dataset.tab === state.tab;
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
         if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
     }
-    var link = $('#quietAdminLink');
-    if (link) link.classList.toggle('hidden', showAdmin || state.tab === 'admin');
     ['study', 'quiz', 'admin'].forEach(function (t) {
       var el = $('#view-' + t);
-      if (el) el.classList.toggle('hidden', state.tab !== t);
+      if (el) el.classList.toggle('hidden', state.tab !== t || (t === 'admin' && !showAdmin));
     });
   }
   function renderHeader() {
@@ -1473,6 +1432,7 @@
   }
   function switchTab(tab) {
     if (['study', 'quiz', 'admin'].indexOf(tab) < 0) return;
+    if (tab === 'admin' && !state.adminUnlocked) return;   // v1.5.2: 관리자 탭은 TEAM 4 옵션 인증 시에만 열림
     state.tab = tab;
     try {
       var u = new URL(location.href);
@@ -1488,15 +1448,7 @@
       if (state.settings.api && !state.remoteLoaded) fetchRemoteResults(true); // v1.4.4: 다른 기기 응시 기록 확인
       renderQuiz();
     }
-    if (tab === 'admin') {
-      renderAdmin();
-      if (!state.adminUnlocked) {
-        setTimeout(function () {
-          var pi = $('#pinInput');
-          if (pi && !$('#view-admin').classList.contains('hidden')) { try { pi.focus(); } catch (e) {} }
-        }, 30);
-      }
-    }
+    if (tab === 'admin') renderAdmin();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function renderAll() {
@@ -2309,9 +2261,7 @@
   // ================================================================== ADMIN
   function renderAdmin() {
     var locked = !state.adminUnlocked;
-    var lockEl = $('#adminLock');
     var contentEl = $('#adminContent');
-    if (lockEl) lockEl.classList.toggle('hidden', !locked);
     if (contentEl) contentEl.classList.toggle('hidden', locked);
     if (locked) {
       var modalEl = $('#qbModal');
@@ -2324,41 +2274,6 @@
     renderRoster();
     renderApiCard();
     renderResults();
-  }
-
-  // ---------- admin PIN lock ----------
-  function tryUnlockAdminPin() {
-    var input = $('#pinInput');
-    var raw = String(input.value || '').replace(/\D/g, '').slice(0, 4);
-    input.value = raw;
-    var err = $('#pinError');
-    if (raw.length !== 4) { err.textContent = '4자리 숫자를 입력하세요.'; return; }
-    if (verifyAdminPin(raw)) {
-      writeAdminSession(true);
-      input.value = '';
-      err.textContent = '';
-      state.publishDraft = null;
-      renderTabs(); renderHeader(); renderStudy(); renderAdmin(); renderQuiz();
-      showToast('관리자 잠금을 해제했습니다');
-    } else {
-      err.textContent = 'PIN이 올바르지 않습니다';
-      input.value = '';
-      var card = $('#adminLock');
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
-      try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
-    }
-  }
-  function lockAdmin() {
-    writeAdminSession(false);
-    state.studyAdminAll = false;
-    state.publishDraft = null;
-    var err = $('#pinError'); if (err) err.textContent = '';
-    var input = $('#pinInput'); if (input) input.value = '';
-    closeQbankEditor();
-    renderTabs(); renderHeader(); renderStudy(); renderAdmin(); renderQuiz();
-    showToast('관리자를 잠갔습니다');
   }
 
   // ---------- study publish (팀원 공개 교육 회차) ----------
@@ -3883,35 +3798,6 @@
     if (embedNavEl) embedNavEl.addEventListener('click', function (e) {
       var b = e.target.closest('.seg-btn'); if (b) switchTab(b.dataset.tab);
     });
-    var qAdmin = $('#quietAdminLink');
-    if (qAdmin) qAdmin.addEventListener('click', function () { switchTab('admin'); });
-
-    // admin PIN lock
-    $('#btnAdminLock').addEventListener('click', lockAdmin);
-    $('#btnPinBack').addEventListener('click', function () { switchTab('study'); });
-    $('#pinKeypad').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-pin]'); if (!b) return;
-      var k = b.dataset.pin;
-      var input = $('#pinInput');
-      if (k === 'del') { input.value = String(input.value || '').slice(0, -1); $('#pinError').textContent = ''; return; }
-      if (k === 'ok') { tryUnlockAdminPin(); return; }
-      if (/^\d$/.test(k)) {
-        var v = String(input.value || '').replace(/\D/g, '');
-        if (v.length >= 4) return;
-        input.value = (v + k).slice(0, 4);
-        $('#pinError').textContent = '';
-        if (input.value.length === 4) tryUnlockAdminPin();
-      }
-    });
-    $('#pinInput').addEventListener('input', function (e) {
-      var v = String(e.target.value || '').replace(/\D/g, '').slice(0, 4);
-      if (v !== e.target.value) e.target.value = v;
-      if (v.length === 4) tryUnlockAdminPin();
-    });
-    $('#pinInput').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); tryUnlockAdminPin(); }
-    });
-
     // study
     $('#weekPresetChips').addEventListener('click', onWeekPresetClick);
     $('#studyDayChips').addEventListener('click', onStudyDayChipClick);
@@ -4263,10 +4149,11 @@
     initThemeSync();
     if (state.embed) document.documentElement.setAttribute('data-embed', '1');
     loadStore();
-    state.adminUnlocked = readAdminSession();
+    initTeam4AdminSync();     // v1.5.2: 관리자 상태는 TEAM 4 옵션(postMessage) 전용 · 기본 false
     applySettingsToQuizCfg();
     resetQuizState();
     parseURLParams();
+    if (state.tab === 'admin' && !state.adminUnlocked) { state.adminRequested = true; state.tab = 'study'; }
     syncQuizScope();
     state.sampleResults = makeSampleResults();
     if (META.version) $('#footVersion').textContent = 'v' + META.version + ' · ' + (META.built || '');
@@ -4278,9 +4165,6 @@
         var el = document.querySelector('.day-card[data-day="' + state.focusDay + '"]');
         if (el) el.scrollIntoView({ block: 'start' });
       }, 150);
-    }
-    if (state.tab === 'admin' && !state.adminUnlocked) {
-      setTimeout(function () { try { $('#pinInput').focus(); } catch (e) {} }, 80);
     }
     if (state.settings.api) {
       pingRemote(true).then(function (ok) {
@@ -4297,7 +4181,7 @@
   window.__cotecEdu = {
     state: state, applyTheme: applyTheme, switchTab: switchTab, buildSeatSets: buildSeatSets, resolveSlot: resolveSlot, presentQuestions: presentQuestions, getPool: getPool,
     parseRosterPaste: parseRosterPaste, makeSampleResults: makeSampleResults, renderAll: renderAll,
-    sha256Hex: sha256Hex, verifyAdminPin: verifyAdminPin, effectiveQuestions: effectiveQuestions, normDayList: normDayList,
+    applyTeam4Admin: applyTeam4Admin, TEAM4_ORIGIN: TEAM4_ORIGIN, effectiveQuestions: effectiveQuestions, normDayList: normDayList,
     getPublicStudyDays: getPublicStudyDays, fetchSharedConfig: fetchSharedConfig, cancelQuizRun: cancelQuizRun,
     // v1.4.1 자동 오픈 스케줄 (단위 테스트용)
     kstMonthMondays: kstMonthMondays, weekRole: weekRole, eduOpenMondaysUntil: eduOpenMondaysUntil,
