@@ -1,4 +1,10 @@
-/* 생산4팀 도금교육 — app.js (v1.5.6)
+/* 생산4팀 도금교육 — app.js (v1.6.0)
+ * v1.6.0: 문제은행 1,040문항(13회차 × 80) · 난이도 3단계 배정(쉬움 30% · 보통 50% · 어려움 20%) —
+ *         월간 정기 10문항 = 쉬움 3 · 보통 5 · 어려움 2 / 6월·12월 통합 30문항 = 쉬움 9 · 보통 15 · 어려움 6
+ *         (라인별 출제 범위 · 신규 70% / 기존 30% 규칙 위에 겹쳐 배정). 시험 중에는 난이도를 숨기고
+ *         관리자 미리보기·문제은행·결과 해설에서만 배지로 표시. 회차 내 0중복 우선, 10명 초과 시에만
+ *         가장 적게 쓴 문항을 최소 재사용(한 사람 안 중복은 절대 금지, 오류·문항 부족 없음).
+ *         기본 시험 기간 2일 유지. Code.gs v1.5 변경 없음(assign은 확정 문항 ID를 잠금·기록만 함).
  * v1.5.2: TEAM 4 완전 통합 — EDU 자체 관리자 PIN 잠금을 완전히 제거. 관리자 인증은 TEAM 4 옵션 한 곳에서만 하며,
  *         TEAM 4 부모 창이 검증된 origin(https://team4.rusicalis.workers.dev)의 postMessage {type:'team4-admin', admin}로 상태를 알려주면
  *         그때만 관리자 탭·관리자 기능이 열린다(기본 false / 부모 없이 직접 열면 관리자 숨김 · 잠금 아이콘·PIN 화면 없음)
@@ -56,9 +62,22 @@
     if (ln === '무전해') return '무전해 (은·변색·동산세 제외)';
     return '전 공정';
   }
+  // v1.6.0: 난이도 3단계 — 쉬움 30%(회차당 24) · 보통 50%(40) · 어려움 20%(16)
+  var DIFFS = ['easy', 'normal', 'hard'];
+  var DIFF_LABELS = { easy: '쉬움', normal: '보통', hard: '어려움' };
+  function normDifficulty(v) { v = String(v == null ? '' : v).toLowerCase(); return DIFFS.indexOf(v) >= 0 ? v : 'normal'; }
+  function difficultyLabel(v) { return DIFF_LABELS[normDifficulty(v)] || '보통'; }
+  // 문항 수에 맞춘 난이도 배정 — 10문항=쉬움3·보통5·어려움2, 30문항=쉬움9·보통15·어려움6
+  function difficultyForCount(count) {
+    var c = Math.max(1, count | 0);
+    var easy = Math.round(c * 0.3);
+    var hard = Math.round(c * 0.2);
+    if (easy + hard > c) hard = c - easy;
+    return { easy: easy, normal: c - easy - hard, hard: hard };
+  }
   var ALL_Q = LESSONS.reduce(function (acc, l) {
     l.quiz.forEach(function (q) {
-      acc.push({ id: q.id, day: l.day, scope: normScope(q.scope), topic: q.topic || TOPIC_BY_DAY[l.day] || '', question: q.question, options: q.options, answerIndex: q.answerIndex, explanation: q.explanation });
+      acc.push({ id: q.id, day: l.day, scope: normScope(q.scope), difficulty: normDifficulty(q.difficulty), topic: q.topic || TOPIC_BY_DAY[l.day] || '', question: q.question, options: q.options, answerIndex: q.answerIndex, explanation: q.explanation });
     });
     return acc;
   }, []);
@@ -492,7 +511,8 @@
       type: type, setting: setting, label: examTypeLabel(type), shortLabel: examTypeShort(type),
       monthKey: monthKey, year: y, month: m, atMs: atMs,
       count: count, scopeDays: scopeDays, newDays: newDays, oldDays: oldDays,
-      newQuota: newQuota, oldQuota: oldQuota, ratioNew: ratioNew
+      newQuota: newQuota, oldQuota: oldQuota, ratioNew: ratioNew,
+      diffQuota: difficultyForCount(count)
     };
   }
   // 계획별 문제은행 풀(출제 가능 문항만) — line을 주면 그 라인(역할)의 출제 범위 태그만 통과시킨다
@@ -1066,7 +1086,7 @@
     ALL_Q.forEach(function (q) {
       var diff = qb.editedQuestions && qb.editedQuestions[q.id];
       var m = {
-        id: q.id, day: q.day, scope: normScope(q.scope), question: q.question, options: q.options.slice(), answerIndex: q.answerIndex, explanation: q.explanation,
+        id: q.id, day: q.day, scope: normScope(q.scope), difficulty: normDifficulty(q.difficulty), question: q.question, options: q.options.slice(), answerIndex: q.answerIndex, explanation: q.explanation,
         custom: false, edited: !!diff, active: qb.disabledQuestionIds.indexOf(q.id) < 0
       };
       if (diff) {
@@ -1076,12 +1096,13 @@
         if (diff.answerIndex !== undefined) m.answerIndex = diff.answerIndex;
         if (diff.explanation !== undefined) m.explanation = diff.explanation;
         if (diff.scope !== undefined) m.scope = normScope(diff.scope);
+        if (diff.difficulty !== undefined) m.difficulty = normDifficulty(diff.difficulty);
       }
       out.push(m);
     });
     (qb.customQuestions || []).forEach(function (q) {
       out.push({
-        id: q.id, day: q.day, scope: normScope(q.scope), question: q.question, options: q.options.slice(), answerIndex: q.answerIndex, explanation: q.explanation,
+        id: q.id, day: q.day, scope: normScope(q.scope), difficulty: normDifficulty(q.difficulty), question: q.question, options: q.options.slice(), answerIndex: q.answerIndex, explanation: q.explanation,
         custom: true, edited: false, active: qb.disabledQuestionIds.indexOf(q.id) < 0
       });
     });
@@ -1129,7 +1150,7 @@
     return seatSet.questions.map(function (q) {
       var shift = hashStr(session + '|' + name + '|' + q.id) % 4;
       return {
-        qid: q.id, day: q.day, question: q.question,
+        qid: q.id, day: q.day, difficulty: normDifficulty(q.difficulty), question: q.question,
         options: q.options.map(function (_, j) { return q.options[(j + shift) % 4]; }),
         answerIndex: (q.answerIndex - shift + 4) % 4,
         explanation: q.explanation
@@ -1190,45 +1211,149 @@
     var total = Math.max(1, (state.quizCfg && state.quizCfg.seats) || 1);
     return Math.max(1, total - Object.keys(assigned).length);
   }
+  // v1.6.0: 세션 사용횟수 맵(다른 응시자에게 몇 번 나갔는지) — 최소 재사용(>10명) 판단용
+  function buildUsageMap(session, questionsOverride) {
+    var usage = {};
+    var sess = String(session || '');
+    function add(ids) { (ids || []).forEach(function (id) { if (id) usage[id] = (usage[id] || 0) + 1; }); }
+    var lists = [state.results || []];
+    if (Array.isArray(state.remoteResults) && state.remoteResults.length) lists.push(state.remoteResults);
+    lists.forEach(function (list) {
+      (list || []).forEach(function (r) { if (!r || String(r.session || '') !== sess) return; add(recordAssignedIds(r)); });
+    });
+    var res = state.sessionReservations && state.sessionReservations[sess];
+    if (res && typeof res === 'object') Object.keys(res).forEach(function (k) { add(res[k]); });
+    return usage;
+  }
+  // v1.6.0: 이 응시자(이름+라인)가 이전 회차에서 이미 푼 문항 — 배정 시 뒤로 미룬다
+  function priorAnsweredIds(name, line) {
+    var out = {};
+    var nm = String(name || '').trim(), ln = normalizeLine(line || '기타');
+    var lists = [state.results || []];
+    if (Array.isArray(state.remoteResults) && state.remoteResults.length) lists.push(state.remoteResults);
+    lists.forEach(function (list) {
+      (list || []).forEach(function (r) {
+        if (!r || String(r.name || '').trim() !== nm || normalizeLine(r.line || '기타') !== ln) return;
+        recordDetail(r).forEach(function (d) { if (d && d.qid) out[d.qid] = true; });
+      });
+    });
+    return out;
+  }
+  // v1.6.0 난이도 배정 엔진
+  //  · 순서: 라인(역할)별 출제 범위 통과 → 신규 70% / 기존 30% → 난이도 쉬움·보통·어려움(3/5/2 · 9/15/6)
+  //  · 회차 내 다른 응시자에게 이미 배정된 문항(used)은 0중복 우선(미사용 먼저).
+  //  · 정원이 넘어(>10명 등) 미사용 문항이 부족하면, 가장 적게 쓴 문항부터 최소 재사용한다.
+  //    10명까지는 미사용 풀로 충분하므로 0중복이 유지되고, 한 사람 안 중복은 절대 없다.
+  //  · 풀이 아예 모자라지 않는 한 목표 문항 수를 줄이지 않는다(shortfall은 진짜 풀<정원일 때만).
   function assignFromPool(plan, usedIds, name, line, session, questionsOverride, opts) {
     var qb = questionsOverride || effectiveQuestions();
     var used = usedIds || {};
     var g = countPoolByPlan(plan, qb, line);
+    var count = Math.max(1, plan.count | 0);
+    var dq = plan.diffQuota || difficultyForCount(count);
+    var tiers = ['easy', 'normal', 'hard'];
+    var wantN = Math.max(0, Math.min(count, plan.newQuota == null ? count : (plan.newQuota | 0)));
     var specific = normalizeLine(line || '기타') === '은도금' || normalizeLine(line || '기타') === '무전해';
     var seed = String(session || '') + '|' + String(name || '') + '|' + normalizeLine(line || '기타');
-    var availNew = interleaveByDay(g.newPool.filter(function (q) { return !used[q.id]; }), 'N|' + seed, specific);
-    var availOld = interleaveByDay(g.oldPool.filter(function (q) { return !used[q.id]; }), 'O|' + seed, false);
-    var wantN = Math.max(0, plan.newQuota | 0), wantO = Math.max(0, plan.oldQuota | 0);
-    // 공정 배분: 남은 인원이 나눠 쓸 신규 문항이 목표 비율보다 적으면 1인당 공평한 몫으로 상한을 낮추고,
-    // 그만큼(부족분)은 기존 누적에서 채운다 (신규를 앞사람이 독식하지 않도록)
-    var targetNew = wantN;
-    var remPeople = opts && opts.remainingPeople ? Math.max(1, opts.remainingPeople | 0) : 0;
-    if (remPeople > 0) {
-      var fairN = Math.floor(availNew.length / remPeople);
-      if (fairN < targetNew) targetNew = fairN;
+    var usage = (opts && opts.usage) ? opts.usage : buildUsageMap(session);
+    var prior = (opts && opts.priorAnswered) ? opts.priorAnswered : priorAnsweredIds(name, line);
+
+    function classify(pool, isNew) {
+      var by = { easy: [], normal: [], hard: [] };
+      pool.forEach(function (q) {
+        var d = normDifficulty(q.difficulty);
+        var sc = normScope(q.scope);
+        by[d].push({ q: q, isNew: isNew, used: !!used[q.id], u: usage[q.id] || 0, prior: !!prior[q.id], spec: (sc !== 'common' && sc !== 'both') });
+      });
+      tiers.forEach(function (d) {
+        var order = seededShuffle(by[d], hashStr(seed + '|' + (isNew ? 'N' : 'O') + '|' + d));
+        // 안정 정렬: ① 미사용(0중복) 먼저 ② 역할 전용 문항 먼저 ③ 개인 기출 뒤로 ④ 적게 쓴 문항 먼저
+        order.sort(function (a, b) {
+          if (a.used !== b.used) return a.used ? 1 : -1;
+          if (specific && a.spec !== b.spec) return a.spec ? -1 : 1;
+          if (a.prior !== b.prior) return a.prior ? 1 : -1;
+          if (a.u !== b.u) return a.u - b.u;
+          return 0;
+        });
+        by[d] = order;
+      });
+      return by;
     }
-    var targetOld = Math.max(wantO, plan.count - targetNew);
-    var chosenN = availNew.slice(0, Math.min(targetNew, availNew.length));
-    var chosenO = availOld.slice(0, Math.min(targetOld, availOld.length));
-    var deficit = plan.count - chosenN.length - chosenO.length;
+    var newBy = classify(g.newPool, true);
+    var oldBy = classify(g.oldPool, false);
+    var chosen = {};
+    function take(list, k) {
+      var out = [];
+      for (var i = 0; i < list.length && out.length < k; i++) {
+        var it = list[i];
+        if (chosen[it.q.id]) continue;
+        chosen[it.q.id] = it; out.push(it);
+      }
+      return out;
+    }
+    // 신규/기존 목표를 난이도 티어에 비례 배분(최대잔여법) — 월간 10문항: 쉬움 2신규·1기존 / 보통 4·1 / 어려움 1·1
+    var newTarget = { easy: 0, normal: 0, hard: 0 };
+    (function () {
+      var baseSum = 0, fracs = [];
+      tiers.forEach(function (d) {
+        var exact = dq[d] * wantN / Math.max(1, count);
+        var b = Math.floor(exact);
+        newTarget[d] = b; baseSum += b; fracs.push({ d: d, f: exact - b });
+      });
+      fracs.sort(function (a, b) { return b.f - a.f; });
+      var left = wantN - baseSum;
+      for (var i = 0; i < fracs.length && left > 0; i++) {
+        if (newTarget[fracs[i].d] < dq[fracs[i].d]) { newTarget[fracs[i].d]++; left--; }
+      }
+    })();
+    var pickedNew = [], pickedOld = [];
+    tiers.forEach(function (d) {
+      pickedNew = pickedNew.concat(take(newBy[d], newTarget[d]));
+      pickedOld = pickedOld.concat(take(oldBy[d], dq[d] - newTarget[d]));
+    });
+    var total = pickedNew.length + pickedOld.length;
+    var deficit = count - total;
+    // 1차 충원: 티어별 목표(dq[d])를 지키며 같은 티어 안의 남은 후보(미사용 → 최소 사용 재사용)로 채운다
     if (deficit > 0) {
-      // 한쪽 풀이 마자/부족할 때만 다른 쪽에서 충원한다
-      var remO = availOld.slice(chosenO.length);
-      var tO = Math.min(deficit, remO.length);
-      chosenO = chosenO.concat(remO.slice(0, tO)); deficit -= tO;
-      var remN = availNew.slice(chosenN.length);
-      var tN = Math.min(deficit, remN.length);
-      chosenN = chosenN.concat(remN.slice(0, tN)); deficit -= tN;
+      tiers.forEach(function (d) {
+        if (deficit <= 0) return;
+        var have = 0;
+        pickedNew.concat(pickedOld).forEach(function (it) { if (normDifficulty(it.q.difficulty) === d) have++; });
+        var need = Math.min(deficit, dq[d] - have);
+        if (need <= 0) return;
+        var rem = newBy[d].concat(oldBy[d]);
+        var more = take(rem, need);
+        more.forEach(function (it) { if (it.isNew) pickedNew.push(it); else pickedOld.push(it); });
+        deficit -= more.length;
+      });
     }
-    var total = chosenN.length + chosenO.length;
-    var all = chosenN.concat(chosenO);
-    // 출제 순서는 사람마다 섞되, 배정 집합은 결정적이다
+    // 2차 충원: 티어까지 모자라면 남은 전체에서 채운다 (미사용 → 적게 쓴 순 → 신규 우선) — 목표 문항 수 절대 유지
+    if (deficit > 0) {
+      var rest = [];
+      tiers.forEach(function (d) { rest = rest.concat(newBy[d], oldBy[d]); });
+      rest.sort(function (a, b) {
+        if (a.used !== b.used) return a.used ? 1 : -1;
+        if (a.u !== b.u) return a.u - b.u;
+        if (a.isNew !== b.isNew) return a.isNew ? -1 : 1;
+        return 0;
+      });
+      var more2 = take(rest, deficit);
+      more2.forEach(function (it) { if (it.isNew) pickedNew.push(it); else pickedOld.push(it); });
+      deficit -= more2.length;
+    }
+    var all = pickedNew.concat(pickedOld);
+    var diffCount = { easy: 0, normal: 0, hard: 0 };
+    var reuseCount = 0;
+    all.forEach(function (it) { diffCount[normDifficulty(it.q.difficulty)]++; if (it.used) reuseCount++; });
     var ordered = seededShuffle(all, hashStr('ord|' + seed));
     return {
-      assignedIds: ordered.map(function (q) { return q.id; }),
-      newCount: chosenN.length, oldCount: chosenO.length,
-      shortfall: Math.max(0, plan.count - total), needed: plan.count,
-      available: availNew.length + availOld.length,
+      assignedIds: ordered.map(function (it) { return it.q.id; }),
+      newIds: pickedNew.map(function (it) { return it.q.id; }),
+      oldIds: pickedOld.map(function (it) { return it.q.id; }),
+      newCount: pickedNew.length, oldCount: pickedOld.length,
+      diffCount: diffCount, reuseCount: reuseCount,
+      shortfall: Math.max(0, count - all.length), needed: count,
+      available: g.newPool.filter(function (q) { return !used[q.id]; }).length + g.oldPool.filter(function (q) { return !used[q.id]; }).length,
       poolTotal: g.pool.length
     };
   }
@@ -1242,7 +1367,7 @@
     return questionsByIds(ids, questionsOverride).map(function (q) {
       var shift = hashStr(session + '|' + name + '|' + q.id) % 4;
       return {
-        qid: q.id, day: q.day, topic: TOPIC_BY_DAY[q.day] || (q.day + '회차'), scope: normScope(q.scope), question: q.question,
+        qid: q.id, day: q.day, topic: TOPIC_BY_DAY[q.day] || (q.day + '회차'), scope: normScope(q.scope), difficulty: normDifficulty(q.difficulty), question: q.question,
         options: q.options.map(function (_, j) { return q.options[(j + shift) % 4]; }),
         answerIndex: (q.answerIndex - shift + 4) % 4,
         explanation: q.explanation
@@ -1319,32 +1444,27 @@
     if (!state.sessionReservations[sess]) state.sessionReservations[sess] = {};
     state.sessionReservations[sess][String(name || '').trim() + '|' + normalizeLine(line || '기타')] = (ids || []).slice();
   }
-  // v1.5.0 서버 배정(LockService) — 구 v1.4 배포본이면 {ok:false, fallback:true}로 돌아와 로컬 배정으로 넘어간다
-  function assignExamRemote(plan, p) {
+  // v1.6.0 서버 배정 — 클라이언트가 난이도까지 계산해 확정한 문항 ID(newIds/oldIds)를 그대로 보내
+  //  Code.gs v1.5 assign(변경 없음)이 LockService로 잠그고, 다른 기기가 먼저 쓴 문항이 없으면 그대로 기록한다.
+  //  재사용(reuseCount>0) 배정은 서버 '미사용' 규칙과 충돌하므로 서버 호출 없이 로컬 배정으로 처리한다.
+  //  서버가 부분 응답(동시 접속 경합)이나 오류를 주면 로컬 배정으로 완주한다 (assignedIds/detail 형식 그대로).
+  function assignExamRemote(plan, p, local) {
     if (!state.settings.api) return Promise.resolve({ ok: false, fallback: true });
-    var g = countPoolByPlan(plan, effectiveQuestions(), p.line || '기타');
-    var newPool = g.newPool.slice();
-    if (normalizeLine(p.line || '기타') === '은도금' || normalizeLine(p.line || '기타') === '무전해') {
-      // 역할 전용 문항을 앞에 두어, 서버가 고를 때도 공통 문항을 아끼도록 한다
-      newPool.sort(function (a, b) {
-        var sa = (normScope(a.scope) === 'common' || normScope(a.scope) === 'both') ? 1 : 0;
-        var sb = (normScope(b.scope) === 'common' || normScope(b.scope) === 'both') ? 1 : 0;
-        return sa - sb;
-      });
-    }
+    if (!local || !local.assignedIds || local.assignedIds.length < plan.count) return Promise.resolve({ ok: false, fallback: true });
+    if (local.reuseCount > 0) return Promise.resolve({ ok: false, fallback: true, reused: true });
     var payload = {
       action: 'assign',
       session: String(state.quizCfg.session || ''),
       name: p.name, line: p.line || '기타',
-      examType: plan.type, count: plan.count, newQuota: plan.newQuota, oldQuota: plan.oldQuota,
-      remainingPeople: remainingExamineesForSession(state.quizCfg.session, p.name, p.line),
+      examType: plan.type, count: plan.count,
+      newQuota: local.newCount, oldQuota: local.oldCount, remainingPeople: 0,
       scopeDays: plan.scopeDays, newDays: plan.newDays, oldDays: plan.oldDays,
-      newIds: newPool.map(function (q) { return q.id; }),
-      oldIds: g.oldPool.map(function (q) { return q.id; })
+      newIds: local.newIds.map(String), oldIds: local.oldIds.map(String),
+      difficulty: local.diffCount
     };
     return postJson(state.settings.api, payload).then(function (j) {
-      if (j && j.ok === true && Array.isArray(j.assignedIds)) {
-        return { ok: true, assignedIds: j.assignedIds.map(String), shortfall: +j.shortfall || 0, newCount: +j.newCount || 0, oldCount: +j.oldCount || 0, source: 'server' };
+      if (j && j.ok === true && Array.isArray(j.assignedIds) && j.assignedIds.length >= plan.count) {
+        return { ok: true, assignedIds: j.assignedIds.slice(0, plan.count).map(String), shortfall: +j.shortfall || 0, newCount: +j.newCount || 0, oldCount: +j.oldCount || 0, source: 'server' };
       }
       return { ok: false, fallback: true, error: (j && j.error) || 'assign unavailable' };
     }).catch(function (e) { return { ok: false, fallback: true, error: String(e) }; });
@@ -1829,6 +1949,8 @@
     } else {
       parts.push('🧩 <b>직접 설정</b> · 선택 범위 <b>' + esc(rangeLabel(plan.scopeDays)) + '</b>에서 ' + plan.count + '문항 출제');
     }
+    var dqNote = plan.diffQuota || difficultyForCount(plan.count);
+    parts.push('난이도 배정: <b>쉬움 ' + dqNote.easy + ' · 보통 ' + dqNote.normal + ' · 어려움 ' + dqNote.hard + '</b> (쉬움 30% · 보통 50% · 어려움 20%)');
     parts.push('라인별 범위: 라인장=전 공정 / 은도금=은도금(무전해·크롬산실링 제외) / 무전해=무전해(은도금·변색방지·동산세 제외)');
     return parts.join('<br>');
   }
@@ -1961,11 +2083,12 @@
         var gp = countPoolByPlan(plan, null, p.line || '기타');
         var rem = gp.pool.filter(function (x) { return !used[x.id]; }).length;
         var canN = Math.floor(rem / Math.max(1, plan.count));
-        roleShort = rem < plan.count;
+        roleShort = gp.pool.length < plan.count;   // v1.6.0: 풀 자체가 모자랄 때만 차단(넘치면 최소 재사용으로 채움)
         roleNote.classList.remove('hidden');
         roleNote.innerHTML = '👤 <b>' + esc(p.name) + '</b> · ' + esc(p.line || '기타') + ' — 출제 범위: ' + esc(lineScopeSummary(p.line)) +
-          '<br>이 회차 남은 미중복 문항: <b>' + rem + '문항</b> (약 ' + canN + '명 추가 배정 가능 · ' + plan.count + '문항/명)' +
-          (roleShort ? '<br><b>⚠️ 중복 없는 배정에 ' + (plan.count - rem) + '문항 부족 (문제은행 추가 필요)</b>' : '');
+          '<br>이 회차 남은 미중복 문항: <b>' + rem + '문항</b> (약 ' + canN + '명 추가 배정 가능 · ' + plan.count + '문항/명' +
+          (rem < plan.count && !roleShort ? ' · 초과 인원은 가장 적게 쓴 문항을 최소 재사용' : '') + ')' +
+          (roleShort ? '<br><b>⚠️ 배정 가능한 문항이 ' + (plan.count - gp.pool.length) + '문항 부족 (문제은행 추가 필요)</b>' : '');
       } else {
         roleNote.classList.add('hidden'); roleNote.innerHTML = '';
       }
@@ -1997,20 +2120,24 @@
     var startBtn = $('#btnQuizStart');
     state.quiz.assigning = true;
     if (startBtn) { startBtn.dataset.label = startBtn.textContent; startBtn.textContent = '중복 없는 문제 배정 중…'; startBtn.disabled = true; }
-    var finishAssign = function (res) {
+    var finishAssign = function (res, local) {
       state.quiz.assigning = false;
       if (startBtn) { startBtn.textContent = startBtn.dataset.label || '시험 시작'; }
-      var ids = null, src = 'local', serverShort = 0;
-      if (res && res.ok && Array.isArray(res.assignedIds)) { ids = res.assignedIds; src = 'server'; serverShort = res.shortfall || 0; }
+      var ids = null, src = 'local';
+      if (res && res.ok && Array.isArray(res.assignedIds) && res.assignedIds.length >= plan.count) { ids = res.assignedIds.slice(0, plan.count); src = 'server'; }
       else {
-        var used = collectSessionAssignments(session, p.name, p.line);
-        var local = assignFromPool(plan, used, p.name, p.line, session, null, { remainingPeople: remainingExamineesForSession(session, p.name, p.line) });
+        // 서버 폴백(오프라인·구버전·동시접속 경합·재사용 배정) → v1.6 로컬 난이도 배정
+        if (!local) {
+          var used2 = collectSessionAssignments(session, p.name, p.line);
+          local = assignFromPool(plan, used2, p.name, p.line, session, null, {});
+        }
         ids = local.assignedIds;
+        if (local.reuseCount > 0) src = 'local-reuse';
       }
       var qs = presentQuestionsForIds(ids, p.name, session);
-      if (qs.length < plan.count || serverShort > 0) {
+      if (qs.length < plan.count) {
         var lack = plan.count - qs.length;
-        var msg = '⚠️ 중복 없는 배정에 ' + lack + '문항 부족 (문제은행 추가 필요) — 시험을 시작할 수 없습니다.';
+        var msg = '⚠️ 배정 가능한 문항이 ' + lack + '문항 부족합니다 (문제은행 추가 필요) — 시험을 시작할 수 없습니다.';
         showToast(msg, 4200);
         var ww = $('#quizShortfallWarn');
         if (ww) { ww.classList.remove('hidden'); ww.innerHTML = '<b>' + esc(msg) + '</b>'; }
@@ -2030,8 +2157,16 @@
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    assignExamRemote(plan, p).then(finishAssign).catch(function () {
-      finishAssign({ ok: false, fallback: true });
+    // v1.6.0: 배정 직전에 시트에서 최신 결과(list)·배정(assignments)을 받아 다른 기기 예약까지 겹치지 않게 한다
+    var pre = state.settings.api ? Promise.all([fetchRemoteResults(true), fetchRemoteAssignments(true)]) : Promise.resolve();
+    pre.then(function () {
+      var used = collectSessionAssignments(session, p.name, p.line);
+      var local = assignFromPool(plan, used, p.name, p.line, session, null, {});
+      return assignExamRemote(plan, p, local).then(function (res) { finishAssign(res, local); });
+    }).catch(function () {
+      var local = null;
+      try { local = assignFromPool(plan, collectSessionAssignments(session, p.name, p.line), p.name, p.line, session, null, {}); } catch (e2) {}
+      finishAssign({ ok: false, fallback: true }, local);
     });
   }
   function renderQuizRun() {
@@ -2089,7 +2224,7 @@
         return '<div class="review-opt' + cls + '">' + OPT_MARKS[oi] + '. ' + esc(opt) + mark + '</div>';
       }).join('');
       return '<div class="review-item">' +
-        '<p class="review-q"><span class="rq-badge ' + (d.correct ? 'rq-ok' : 'rq-ng') + '">' + (d.correct ? '정답' : '오답') + '</span>' + (i + 1) + '. ' + esc(d.question) + '</p>' +
+        '<p class="review-q"><span class="rq-badge ' + (d.correct ? 'rq-ok' : 'rq-ng') + '">' + (d.correct ? '정답' : '오답') + '</span>' + (i + 1) + '. ' + '<span class="diff-pill diff-' + normDifficulty(d.difficulty) + '">' + esc(difficultyLabel(d.difficulty)) + '</span> ' + esc(d.question) + '</p>' +
         '<div class="review-opts">' + opts + '</div>' +
         '<p class="review-exp"><b>해설</b> ' + esc(d.explanation) + '</p></div>';
     }).join('') + '</div>' +
@@ -2322,7 +2457,7 @@
       var chosen = q.answers[i];
       var ok = chosen === qq.answerIndex;
       if (ok) correct++;
-      return { qid: qq.qid, day: qq.day, question: qq.question, options: qq.options, answerIndex: qq.answerIndex, explanation: qq.explanation, chosen: chosen, correct: ok };
+      return { qid: qq.qid, day: qq.day, difficulty: normDifficulty(qq.difficulty), scope: normScope(qq.scope), question: qq.question, options: qq.options, answerIndex: qq.answerIndex, explanation: qq.explanation, chosen: chosen, correct: ok };
     });
     var score = Math.round(correct / n * 100);
     var now = new Date();
@@ -2641,6 +2776,7 @@
       if (q.edited) flags += '<span class="qb-flag qb-flag-edited">수정됨</span>';
       if (!q.active) flags += '<span class="qb-flag qb-flag-off">비활성</span>';
       flags += '<span class="qb-flag qb-flag-scope scope-' + esc(normScope(q.scope)) + '" title="출제 범위 태그">' + esc(scopeShort(q.scope)) + '</span>';
+      flags += '<span class="qb-flag qb-flag-diff diff-' + normDifficulty(q.difficulty) + '" title="난이도">' + esc(difficultyLabel(q.difficulty)) + '</span>';
       var opts = q.options.map(function (o, i) {
         return '<span class="qb-opt' + (i === q.answerIndex ? ' correct' : '') + '">' + OPT_MARKS[i] + '. ' + esc(o) + (i === q.answerIndex ? ' ✓' : '') + '</span>';
       }).join('');
@@ -2721,6 +2857,13 @@
       }
       qbScopeSel.value = normScope(editing ? editing.scope : 'common');
     }
+    var qbDiffSel = $('#qbDifficulty');
+    if (qbDiffSel) {
+      if (!qbDiffSel.options.length) {
+        qbDiffSel.innerHTML = DIFFS.map(function (d) { return '<option value="' + d + '">' + esc(difficultyLabel(d)) + '</option>'; }).join('');
+      }
+      qbDiffSel.value = normDifficulty(editing ? editing.difficulty : 'normal');
+    }
     $('#qbError').textContent = '';
     modal.classList.remove('hidden');
     setTimeout(function () { try { $('#qbQuestion').focus(); } catch (e) {} }, 30);
@@ -2737,13 +2880,14 @@
     var answerIndex = clampInt($('#qbAnswer').value, 0, 3, 0);
     var explanation = String($('#qbExplanation').value || '').trim();
     var scope = normScope($('#qbScope') ? $('#qbScope').value : 'common');
+    var difficulty = normDifficulty($('#qbDifficulty') ? $('#qbDifficulty').value : 'normal');
     if (!question) { $('#qbError').textContent = '질문을 입력하세요.'; return; }
     if (opts.some(function (o) { return !o; })) { $('#qbError').textContent = '보기 A~D 4개를 모두 입력하세요.'; return; }
     var id = state.qbankEditing;
     if (!id) return;
     if (id === '__new__') {
       var nid = 'cq' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      state.qbank.customQuestions.push({ id: nid, day: day, scope: scope, question: question, options: opts, answerIndex: answerIndex, explanation: explanation });
+      state.qbank.customQuestions.push({ id: nid, day: day, scope: scope, difficulty: difficulty, question: question, options: opts, answerIndex: answerIndex, explanation: explanation });
       closeQbankEditor();
       persistQbank('새 문제를 추가했습니다');
       return;
@@ -2751,7 +2895,7 @@
     var custom = null;
     for (var i = 0; i < state.qbank.customQuestions.length; i++) if (state.qbank.customQuestions[i].id === id) custom = state.qbank.customQuestions[i];
     if (custom) {
-      custom.day = day; custom.scope = scope; custom.question = question; custom.options = opts; custom.answerIndex = answerIndex; custom.explanation = explanation;
+      custom.day = day; custom.scope = scope; custom.difficulty = difficulty; custom.question = question; custom.options = opts; custom.answerIndex = answerIndex; custom.explanation = explanation;
       closeQbankEditor();
       persistQbank('문제를 수정했습니다');
       return;
@@ -2761,6 +2905,7 @@
     var diff = {};
     if (day !== base.day) diff.day = day;
     if (scope !== normScope(base.scope)) diff.scope = scope;
+    if (difficulty !== normDifficulty(base.difficulty)) diff.difficulty = difficulty;
     if (question !== base.question) diff.question = question;
     if (!sameArr(opts, base.options)) diff.options = opts;
     if (answerIndex !== base.answerIndex) diff.answerIndex = answerIndex;
@@ -2858,6 +3003,11 @@
       return esc(r.line) + ' ' + r.people + '명 · ' + r.need + '/' + r.available + '문항 ' +
         (r.shortfall > 0 ? '<b class="warn-ink">부족 ' + r.shortfall + '</b>' : '여유 ' + (r.available - r.need) + ' ✓');
     }).join(' · '));
+    var allPool = countPoolByPlan(plan, null, null).pool;
+    var dPool = { easy: 0, normal: 0, hard: 0 };
+    allPool.forEach(function (q) { dPool[normDifficulty(q.difficulty)]++; });
+    var dq = plan.diffQuota || difficultyForCount(plan.count);
+    lines.push('난이도 배정: <b>쉬움 ' + dq.easy + ' · 보통 ' + dq.normal + ' · 어려움 ' + dq.hard + '</b> (출제 범위 풀: 쉬움 ' + dPool.easy + ' · 보통 ' + dPool.normal + ' · 어려움 ' + dPool.hard + '문항)');
     lines.push('이번 세션(' + esc(state.quizCfg.session) + ') 배정 <b>' + usedCount + '문항</b>');
     if (box) box.innerHTML = lines.join('<br>');
     if (warn) {
@@ -3308,6 +3458,33 @@
       return false;
     });
   }
+  // v1.6.0: 같은 회차의 다른 기기 배정(예약) 현황 — Code.gs v1.5 GET assignments(변경 없음)
+  function fetchRemoteAssignments(silent) {
+    if (!state.settings.api) return Promise.resolve(false);
+    return jsonpGet(state.settings.api, { action: 'assignments' }, 15000).then(function (j) {
+      if (j && j.ok && Array.isArray(j.assignments)) {
+        var next = {};
+        j.assignments.forEach(function (a) {
+          if (!a || !a.session) return;
+          var sess = String(a.session);
+          var key = String(a.name || '').trim() + '|' + normalizeLine(a.line || '기타');
+          var ids = parseAssignedField(a.assignedIds);
+          if (!ids.length) return;
+          if (!next[sess]) next[sess] = {};
+          next[sess][key] = ids;
+        });
+        var local = state.sessionReservations || {};
+        Object.keys(local).forEach(function (sess) {
+          if (!next[sess]) next[sess] = {};
+          Object.keys(local[sess]).forEach(function (k) { if (!next[sess][k]) next[sess][k] = local[sess][k]; });
+        });
+        state.sessionReservations = next;
+        if (!silent) showToast('배정 현황 ' + j.assignments.length + '건을 불러왔습니다');
+        return true;
+      }
+      return false;
+    }).catch(function () { return false; });
+  }
   function fetchRemoteResults(silent) {
     if (!state.settings.api) { if (!silent) showToast('Google 시트 URL을 먼저 저장하세요'); return; }
     return jsonpGet(state.settings.api, { action: 'list' }, 15000).then(function (j) {
@@ -3540,7 +3717,17 @@
     });
     var teamByLineOut = {};
     Object.keys(teamByLine).forEach(function (ln) { teamByLineOut[ln] = sortWeak(teamByLine[ln]); });
-    return { persons: personRows, teamTopics: teamTopics, teamByLine: teamByLineOut, hasDetail: personRows.length > 0 };
+    // v1.6.0: 난이도별 정답률 (쉬움/보통/어려움) — 결과 분석 화면용
+    var dMap = {};
+    effectiveQuestions().forEach(function (q) { dMap[q.id] = normDifficulty(q.difficulty); });
+    var diffStats = { easy: { attempted: 0, correct: 0 }, normal: { attempted: 0, correct: 0 }, hard: { attempted: 0, correct: 0 } };
+    (results || []).forEach(function (r) {
+      recordDetail(r).forEach(function (d) {
+        var df = dMap[d.qid] || 'normal';
+        diffStats[df].attempted++; if (d.correct) diffStats[df].correct++;
+      });
+    });
+    return { persons: personRows, teamTopics: teamTopics, teamByLine: teamByLineOut, difficultyStats: diffStats, hasDetail: personRows.length > 0 };
   }
   function renderWeakness(filtered) {
     var w = buildWeakness(filtered);
@@ -3566,6 +3753,16 @@
               '</div>';
           }).join('');
       }
+    }
+    var dsEl = $('#difficultyStats');
+    if (dsEl) {
+      if (!w.hasDetail) dsEl.innerHTML = '';
+      else dsEl.innerHTML = '<div class="weak-team-title">난이도별 정답률 <span class="muted small">쉬움 30% · 보통 50% · 어려움 20%</span></div><div class="diff-stat-row">' +
+        DIFFS.map(function (d) {
+          var st = w.difficultyStats[d] || { attempted: 0, correct: 0 };
+          var rate = st.attempted ? Math.round(st.correct / st.attempted * 100) : 0;
+          return '<span class="diff-stat diff-' + d + '"><b>' + esc(difficultyLabel(d)) + '</b> ' + rate + '% <em>(' + st.correct + '/' + st.attempted + ')</em></span>';
+        }).join('') + '</div>';
     }
     if (!tbody) return;
     if (!w.hasDetail) {
@@ -4315,6 +4512,9 @@
     normExamType: normExamType, examTypeForMonth: examTypeForMonth, examTypeLabel: examTypeLabel, examTypeShort: examTypeShort,
     getExamMonthKey: getExamMonthKey, getCumulativeExamDays: getCumulativeExamDays, getNewDaysForExamMonth: getNewDaysForExamMonth,
     resolveExamPlan: resolveExamPlan, countPoolByPlan: countPoolByPlan, getPlanShortfall: getPlanShortfall,
+    // v1.6.0 난이도 배정 (단위/시뮬레이션 테스트용)
+    normDifficulty: normDifficulty, difficultyLabel: difficultyLabel, difficultyForCount: difficultyForCount,
+    assignExamRemote: assignExamRemote, fetchRemoteAssignments: fetchRemoteAssignments, buildUsageMap: buildUsageMap, priorAnsweredIds: priorAnsweredIds,
     interleaveByDay: interleaveByDay, assignFromPool: assignFromPool, questionsByIds: questionsByIds, presentQuestionsForIds: presentQuestionsForIds,
     recordDetail: recordDetail, recordAssignedIds: recordAssignedIds, collectSessionAssignments: collectSessionAssignments,
     toSheetRecord: toSheetRecord, fromSheetRecord: fromSheetRecord,

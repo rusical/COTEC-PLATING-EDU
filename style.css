@@ -955,3 +955,17 @@ input[type="date"], input[type="datetime-local"], input[type="time"], input[type
 /* v1.5.4: 활성 버튼은 기본으로 자체 초록 알약 배경 유지 — 인디케이터가 실제 배치 완료(ind-ready)됐을 때만 투명으로(흰 글자 온백 보이지 않게) */
 .embed-nav.ind-ready.has-indicator .seg-btn.active, .tabbar-track.ind-ready.has-indicator .tabbtn.active { background: transparent; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .pill-indicator { transition: opacity .01s linear !important; -webkit-transition: opacity .01s linear !important; } }
+
+/* v1.6.0 난이도 배지 (시험 중에는 숨김 · 관리자 미리보기·문제은행·결과 해설·난이도별 정답률에서만 표시) */
+.diff-pill { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; margin: 0 3px 0 0; vertical-align: 1px; letter-spacing: -0.01em; }
+.qb-flag-diff { font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.diff-pill.diff-easy, .qb-flag-diff.diff-easy, .diff-stat.diff-easy { background: #e3f1ea; color: #0b6b3a; border: 1px solid #bfe2d0; }
+.diff-pill.diff-normal, .qb-flag-diff.diff-normal, .diff-stat.diff-normal { background: #e8eef4; color: #33475a; border: 1px solid #cbd8e4; }
+.diff-pill.diff-hard, .qb-flag-diff.diff-hard, .diff-stat.diff-hard { background: #fde8e8; color: #9b1c1c; border: 1px solid #f3c4c4; }
+:root[data-theme="dark"] .diff-pill.diff-easy, :root[data-theme="dark"] .qb-flag-diff.diff-easy, :root[data-theme="dark"] .diff-stat.diff-easy { background: rgba(53,208,122,.16); color: #7ff0a8; }
+:root[data-theme="dark"] .diff-pill.diff-normal, :root[data-theme="dark"] .qb-flag-diff.diff-normal, :root[data-theme="dark"] .diff-stat.diff-normal { background: rgba(148,163,184,.2); color: #cbd5e1; }
+:root[data-theme="dark"] .diff-pill.diff-hard, :root[data-theme="dark"] .qb-flag-diff.diff-hard, :root[data-theme="dark"] .diff-stat.diff-hard { background: rgba(255,107,107,.18); color: #ffa8a8; }
+.difficulty-stats { margin-top: 6px; }
+.diff-stat-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.diff-stat { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.diff-stat em { font-style: normal; font-weight: 600; opacity: .75; font-size: .74rem; }

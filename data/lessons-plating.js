@@ -1,10 +1,10 @@
 /* TEAM 4 EDU — 학습 자료 + 문제은행 + 2년 48회차 로드맵 (자동 생성: 2026-12-28) */
 window.PLATING_META = {
-  "version": "1.5.3",
+  "version": "1.6.0",
   "built": "2026-12-28",
   "title": "TEAM 4 EDU",
   "totalLessons": 13,
-  "totalQuestions": 375,
+  "totalQuestions": 1040,
   "roadmapRounds": 48,
   "roadmapReady": 13,
   "roadmapStart": "2027-01-04",
@@ -57,6 +57,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "원자를 이루는 세 입자 중에서 전하가 없어 전기적으로 중성(0)인 것은?",
         "options": [
           "전자 (−)",
@@ -72,6 +73,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "원소의 종류를 정하는 ‘신분증’ 역할을 하는 것은?",
         "options": [
           "전자의 수",
@@ -87,6 +89,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "평소 원자가 전기적으로 0(중성)인 까닭은?",
         "options": [
           "전자가 원자핵 안에 있기 때문에",
@@ -102,6 +105,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금조에서 정류기로 전기를 걸 때, 실제로 옮겨 다니며 도금 반응을 일으키는 입자는?",
         "options": [
           "원자핵",
@@ -117,6 +121,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금 현장에서 전자가 반응의 주인공인 이유로 가장 알맞은 것은?",
         "options": [
           "양성자와 중성자는 원자핵에 고정되어 있고, 가벼운 전자만 이동할 수 있기 때문에",
@@ -132,6 +137,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은(Ag) 원자의 양성자 수는 몇 개인가?",
         "options": [
           "29개",
@@ -147,6 +153,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "구리(Cu)의 원자 번호는?",
         "options": [
           "29",
@@ -162,6 +169,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "니켈(Ni) 원자의 양성자 수는?",
         "options": [
           "13개",
@@ -177,6 +185,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알루미늄(Al) 원자의 양성자 수는?",
         "options": [
           "28개",
@@ -192,6 +201,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "원자 전체 질량의 99.9% 이상을 차지하는 부분은?",
         "options": [
           "전자 껍질 사이의 빈 공간",
@@ -207,6 +217,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "원자 안에서 질량이 가장 가벼운 입자는?",
         "options": [
           "원자핵",
@@ -222,6 +233,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전자 1개와 양성자 1개의 무게를 비교한 것으로 가장 알맞은 것은?",
         "options": [
           "거의 같다",
@@ -237,6 +249,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "원자핵 안에 꽉 뭉쳐 있는 두 입자는?",
         "options": [
           "양성자와 중성자",
@@ -252,6 +265,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "원자 안에서 양성자가 하는 일로 알맞은 것은?",
         "options": [
           "도금액 속에서 금속으로 변한다",
@@ -267,6 +281,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은(Ag) 원자의 양성자 47개, 전자 47개일 때 이 원자의 전기 상태는?",
         "options": [
           "전자 2개를 더 가진 상태",
@@ -282,6 +297,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "easy",
         "question": "원자에서 전자가 쉽게 떠나거나 붙을 수 있는 이유는?",
         "options": [
           "전자가 가볍고 원자 바깥에 있기 때문",
@@ -297,6 +313,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전선 속을 흐르는 전류의 실제 모습은?",
         "options": [
           "전자들이 한 방향으로 줄지어 이동한다",
@@ -312,6 +329,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금조에 전기를 거는 일을 한 문장으로 바르게 설명한 것은?",
         "options": [
           "도금액의 온도를 높이는 일",
@@ -327,6 +345,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "다음 중 전기를 띠지 않는 입자(전하 0)는?",
         "options": [
           "수산화 이온",
@@ -342,6 +361,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전류의 방향과 전자의 이동 방향은?",
         "options": [
           "같은 방향이다",
@@ -357,6 +377,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기 은도금조에서 전자가 지나가는 순서로 바른 것은?",
         "options": [
           "은판 → 정류기 → 전선 → 로딩바 → 접점 → 제품",
@@ -372,6 +393,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "은도금 전에 로딩바와 접점에 녹이나 오염이 있으면 생기기 쉬운 문제는?",
         "options": [
           "은판이 더 빨리 녹는다",
@@ -387,6 +409,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "로딩바와 접점을 도금 전에 어떻게 관리해야 하는가?",
         "options": [
           "연결을 느슨하게 푼다",
@@ -402,6 +425,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 니켈 도금에서 전기(정류기) 대신 전자를 공급하는 것은?",
         "options": [
           "은판",
@@ -417,6 +441,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 니켈 현장에서 전원·배선 대신 점검의 중심이 되는 것은?",
         "options": [
           "정류기 전압",
@@ -432,6 +457,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금액 속에서 전류를 나르는 것은?",
         "options": [
           "중성자",
@@ -447,6 +473,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기 은도금조에서 (+)극에 연결해야 하는 것은?",
         "options": [
           "정류기 본체",
@@ -462,6 +489,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기 은도금조에서 (−)극에 매다는 것은?",
         "options": [
           "은판",
@@ -477,6 +505,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원소마다 양성자 수가 다르다는 것을 나타내는 말은?",
         "options": [
           "분자량",
@@ -492,6 +521,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "다음 중 양성자 수가 28개인 금속은?",
         "options": [
           "니켈(Ni)",
@@ -507,6 +537,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원자핵이 원자 전체 무게에서 차지하는 비율은?",
         "options": [
           "99.9% 이상",
@@ -522,6 +553,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원자 속에서 가장 넓은 부분을 차지하는 것은?",
         "options": [
           "꽉 찬 물질",
@@ -537,6 +569,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "정류기(교류를 직류로 바꿔 주는 장치)가 전기 은도금에서 하는 일은?",
         "options": [
           "도금액을 식힌다",
@@ -552,6 +585,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "‘도금은 무엇을 옮기는 일이다’라는 말이 가리키는 입자는?",
         "options": [
           "전자(e⁻)",
@@ -567,6 +601,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "평소 원자에서 (+)전하와 (−)전하의 균형이 깨지는 가장 직접적인 이유는?",
         "options": [
           "원자핵이 사라지기 때문",
@@ -582,6 +617,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원자의 세 입자와 전하를 바르게 짝지은 것은?",
         "options": [
           "양성자(−), 중성자(+), 전자(0)",
@@ -597,6 +633,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "접점에 녹(오염)이 생겼을 때 나타나는 현상으로 알맞지 않은 것은?",
         "options": [
           "버닝이 생기기 쉽다",
@@ -612,6 +649,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전선 속 전류와 도금액 속 전류를 바르게 설명한 것은?",
         "options": [
           "둘 다 양성자가 나른다",
@@ -627,6 +665,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기적으로 중성인 은 원자 1개에 들어 있는 전자의 수는?",
         "options": [
           "13개",
@@ -642,6 +681,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원자 번호 29번 원소의 이름은?",
         "options": [
           "은(Ag)",
@@ -657,6 +697,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "다음 중 원소의 종류를 완전히 다른 원소로 바꾸는 것은?",
         "options": [
           "양성자 수의 변화",
@@ -672,6 +713,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 니켈 도금에서 ‘전자 배달부’ 역할을 하는 약품은?",
         "options": [
           "산화제",
@@ -687,6 +729,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금 전에 정류기 극성(+, −)을 확인해야 하는 이유로 가장 알맞은 것은?",
         "options": [
           "교류를 쓰기 때문",
@@ -702,6 +745,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원자핵 속에서 전기가 없는 입자는?",
         "options": [
           "양성자",
@@ -717,6 +761,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "다음 중 (+) 전하를 띤 입자는?",
         "options": [
           "양성자",
@@ -732,6 +777,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "은도금 현장에서 전류가 제품까지 가는 길을 막는 요인으로 가장 알맞은 것은?",
         "options": [
           "녹슬고 헐거운 접점",
@@ -747,6 +793,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원자(atom)를 가장 잘 설명한 것은?",
         "options": [
           "양성자만 뭉쳐 있는 구슬",
@@ -762,6 +809,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금액 속 은 이온(Ag⁺)이 전자를 받으면 어떻게 되는가?",
         "options": [
           "더 잘게 쪼개진다",
@@ -777,6 +825,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "정류기를 켜면 전기 은도금조에서 가장 먼저 일어나는 일은?",
         "options": [
           "제품 표면의 은이 녹아 나온다",
@@ -792,6 +841,7 @@ window.PLATING_LESSONS = [
         "day": 1,
         "topic": "원자 구조·전자",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금을 ‘전자를 옮기는 일’이라고 할 때, 전자를 ‘받는 쪽’은 누구인가?",
         "options": [
           "정류기 본체",
@@ -801,6 +851,486 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 3,
         "explanation": "제품(−) 표면에 온 금속 이온이 전자를 받아 금속으로 바뀌어 붙습니다. 전자를 주는 쪽은 양극(은판)이나 환원제예요."
+      },
+      {
+        "id": "d1q51",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전기 은도금조에서 ‘전류를 여러 제품에 나눠 주는 구리봉’을 무엇이라고 하는가?",
+        "options": [
+          "정류기",
+          "접점",
+          "로딩바",
+          "양극백"
+        ],
+        "answerIndex": 2,
+        "explanation": "정류기에서 온 전류를 여러 제품에 나눠 주는 구리봉이 로딩바입니다. 전자는 정류기 → 전선 → 로딩바 → 접점 → 제품 순서로 지나갑니다."
+      },
+      {
+        "id": "d1q52",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "정류기가 하는 일로 가장 알맞은 것은?",
+        "options": [
+          "직류를 교류로 바꿔 전자를 막아 준다",
+          "도금액 속 금속 이온을 없앤다",
+          "교류를 직류로 바꿔 전자를 제품 쪽으로 밀어 준다",
+          "접점의 녹을 화학적으로 녹인다"
+        ],
+        "answerIndex": 2,
+        "explanation": "정류기는 교류를 직류로 바꿔 주는 전원 장치로, 전자(−)를 제품 쪽으로 계속 밀어 줍니다. 접점의 녹은 사포·브러시와 탈지로 없앱니다."
+      },
+      {
+        "id": "d1q53",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "‘양성자 = 신분증, 전자 = ○○’에서 빈칸에 들어갈 말로 가장 알맞은 것은?",
+        "options": [
+          "고정된 닻",
+          "빈 공간",
+          "움직이는 일꾼",
+          "도금 두께"
+        ],
+        "answerIndex": 2,
+        "explanation": "원소가 무엇인지는 양성자 수(신분증)가 정하고, 실제로 옮겨 다니며 도금 반응을 일으키는 것은 전자(움직이는 일꾼)입니다."
+      },
+      {
+        "id": "d1q54",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전기 은도금조에서 제품 표면에 달라붙는 금속은?",
+        "options": [
+          "니켈(Ni)",
+          "알루미늄(Al)",
+          "은(Ag)",
+          "구리(Cu)"
+        ],
+        "answerIndex": 2,
+        "explanation": "은도금액 속 은 이온(Ag⁺)이 전자를 받아 중성 은(Ag)이 되면서 제품 표면에 달라붙습니다."
+      },
+      {
+        "id": "d1q55",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "도금액에 녹아 있는 은 이온을 바르게 나타낸 것은?",
+        "options": [
+          "Ag²⁺",
+          "Ag⁻",
+          "Ag⁺",
+          "Ag₀"
+        ],
+        "answerIndex": 2,
+        "explanation": "은 이온은 Ag⁺로 씁니다. 은도금액 속에서 은은 Ag⁺ 상태로 녹아 있다가 전자를 받아 은 금속(Ag)이 됩니다."
+      },
+      {
+        "id": "d1q56",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "무전해 니켈 도금액에 넣어 두는 환원제의 예로 알맞은 것은?",
+        "options": [
+          "질산은",
+          "황산구리",
+          "차아인산나트륨",
+          "수산화나트륨"
+        ],
+        "answerIndex": 2,
+        "explanation": "차아인산나트륨은 전자를 내놓는 환원제입니다. 무전해 니켈에서는 정류기 대신 이 환원제가 전자를 대신 배달합니다."
+      },
+      {
+        "id": "d1q57",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "원자 안 (+)전하와 (−)전하의 균형이 깨진 상태를 다음 시간에 무엇이라고 배우는가?",
+        "options": [
+          "원자핵",
+          "전류",
+          "이온",
+          "분자"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자가 쉽게 떠나거나 붙으면 (+)와 (−)의 균형이 깨지는데, 이 상태를 ‘이온’이라고 부릅니다. 4강에서 자세히 배웁니다."
+      },
+      {
+        "id": "d1q58",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "TEAM 4의 무전해 니켈 도금조에 없는 것은?",
+        "options": [
+          "환원제",
+          "온도·pH 관리",
+          "정류기와 전선",
+          "도금액"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 전선도 정류기도 없이, 도금액에 녹인 환원제가 전자를 대신 배달합니다. 그래서 온도·pH·환원제 보충이 점검의 중심입니다."
+      },
+      {
+        "id": "d1q59",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 전자가 정류기 → 전선 → 로딩바 다음에 거치는 곳은?",
+        "options": [
+          "도금액 속 이온",
+          "은판",
+          "접점",
+          "정류기 본체"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자는 정류기 → 전선 → 로딩바 → 접점 → 제품 순서로 지나갑니다. 그래서 접점이 깨끗하고 단단히 물려 있어야 합니다."
+      },
+      {
+        "id": "d1q60",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전선 속에서 전자가 빠져나와 정류기를 거쳐 흘러가는 쪽은?",
+        "options": [
+          "도금액 속 이온",
+          "음극(제품)",
+          "양극(은판)",
+          "원자핵"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자는 양극(+, 은판)에서 빠져나와 정류기를 거쳐 음극(−, 제품) 쪽으로 흐릅니다. 전류의 약속된 방향은 이와 반대입니다."
+      },
+      {
+        "id": "d1q61",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "원자 안에서 전자가 움직이는 자리는?",
+        "options": [
+          "원자핵 바깥",
+          "전선 속",
+          "도금액 속",
+          "원자핵 안"
+        ],
+        "answerIndex": 0,
+        "explanation": "양성자와 중성자는 원자핵 안에 고정되어 있고, 전자는 그 바깥을 빙글빙글 돌며 움직입니다."
+      },
+      {
+        "id": "d1q62",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "은도금 전에 로딩바와 접점을 사포·브러시로 닦고 탈지하는 목적은?",
+        "options": [
+          "녹·오염을 없애 전자가 제품까지 잘 지나가게 하려고",
+          "도금액 온도를 낮추려고",
+          "제품 무게를 가볍게 하려고",
+          "은판을 두껍게 만들려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "로딩바와 접점의 녹·오염은 전자가 지나가는 길을 막아 두께 부족과 버닝을 만듭니다. 깨끗이 닦고 탈지한 뒤 단단히 물려야 합니다."
+      },
+      {
+        "id": "d1q63",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금조에서 교류를 직류로 바꿔 주는 전원 장치는?",
+        "options": [
+          "접점",
+          "로딩바",
+          "정류기",
+          "환원제"
+        ],
+        "answerIndex": 2,
+        "explanation": "정류기는 교류를 직류로 바꿔 주면서 전자를 제품 쪽으로 계속 밀어 주는 전원 장치입니다."
+      },
+      {
+        "id": "d1q64",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다음 중 원자 번호(양성자 수)와 원소를 바르게 짝지은 것은?",
+        "options": [
+          "47 - 구리(Cu)",
+          "29 - 은(Ag)",
+          "28 - 니켈(Ni)",
+          "13 - 니켈(Ni)"
+        ],
+        "answerIndex": 2,
+        "explanation": "양성자 47개는 은(Ag), 29개는 구리(Cu), 28개는 니켈(Ni), 13개는 알루미늄(Al)입니다."
+      },
+      {
+        "id": "d1q65",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금과 무전해 니켈의 ‘전자 공급원’을 바르게 짝지은 것은?",
+        "options": [
+          "전기 은도금: 정류기, 무전해 니켈: 환원제",
+          "둘 다 정류기",
+          "둘 다 환원제",
+          "전기 은도금: 환원제, 무전해 니켈: 정류기"
+        ],
+        "answerIndex": 0,
+        "explanation": "전기 은도금은 정류기가, 무전해 니켈은 도금액 속 환원제(차아인산나트륨 등)가 전자를 공급합니다."
+      },
+      {
+        "id": "d1q66",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "양성자 47개인 은 원자에서 전자 1개가 떨어져 나가면 양성자와 전자 수는 각각 어떻게 되는가?",
+        "options": [
+          "양성자 47개, 전자 46개",
+          "양성자 48개, 전자 47개",
+          "양성자 47개, 전자 48개",
+          "양성자 46개, 전자 46개"
+        ],
+        "answerIndex": 0,
+        "explanation": "평소에는 양성자 47개와 전자 47개가 균형을 이룹니다. 전자 1개가 떠나면 (+)가 (−)보다 하나 많아져 균형이 깨집니다."
+      },
+      {
+        "id": "d1q67",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전선 속에서는 전자가, 도금액 속에서는 이온이 전류를 나릅니다. 그 까닭으로 가장 알맞은 것은?",
+        "options": [
+          "도금액 속에서는 전류가 흐르지 않기 때문",
+          "도금액 속에는 전자가 전선보다 훨씬 많이 들어 있기 때문",
+          "전선에서는 전자가 이동하고, 도금액 속에서는 Ag⁺·Ni²⁺ 같은 이온이 이동하기 때문",
+          "양성자가 전선과 도금액을 모두 나르기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "전선 속 전류는 가벼운 전자가 한 방향으로 줄지어 이동하는 것이고, 도금액 속 전류는 Ag⁺·Ni²⁺ 같은 이온이 나릅니다."
+      },
+      {
+        "id": "d1q68",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전자가 정류기 → 전선 → 로딩바 → 접점 → 제품 순서로 가는데 접점이 헐거우면 나타나는 현상으로 가장 알맞은 것은?",
+        "options": [
+          "전자가 더 빨리 지나가 두께가 두꺼워진다",
+          "그 자리에서 전자가 잘 지나가지 못해 두께가 덜 나오고 버닝이 생긴다",
+          "도금액이 맑아진다",
+          "은판이 빨리 녹아 없어진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "접점이 헐거우면 접촉 저항이 커져 전자가 잘 지나가지 못합니다. 그 자리 제품의 두께가 덜 나오고 버닝이 생깁니다."
+      },
+      {
+        "id": "d1q69",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈 현장에서 점검의 중심이 정류기·로딩바가 아니라 온도·pH·환원제 보충인 이유로 가장 알맞은 것은?",
+        "options": [
+          "무전해 니켈은 전기가 아예 통하지 않기 때문",
+          "무전해 니켈은 도금액이 필요 없기 때문",
+          "전선과 정류기 없이 도금액 속 환원제가 전자를 공급하기 때문",
+          "로딩바가 있어도 접점이 없기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 정류기와 전선 없이 환원제가 전자를 대신 배달합니다. 그래서 온도·pH·환원제 보충이 점검의 중심이 됩니다."
+      },
+      {
+        "id": "d1q70",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "‘도금 현장에서 양성자를 제품까지 옮겨 금속을 붙인다’는 설명이 틀린 까닭은?",
+        "options": [
+          "양성자는 원자핵 안에 고정되어 이동하지 못하고, 실제로 옮겨지는 것은 전자이기 때문",
+          "전자는 원자핵 안에 고정되어 있기 때문",
+          "양성자는 전선을 아주 빠르게 따라 이동하기 때문",
+          "중성자가 전자를 대신 옮기기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "양성자는 원자핵 안에 꽁꽁 묶여 전선을 따라 이동할 수 없습니다. 바깥의 가벼운 전자만 움직여 도금 반응을 일으킵니다."
+      },
+      {
+        "id": "d1q71",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "‘도금은 전자를 옮기는 일이다’라는 문장을 가장 잘 설명한 것은?",
+        "options": [
+          "도금액의 온도를 높여 금속을 굳히는 일",
+          "정류기(또는 환원제)가 금속 이온에 전자를 건네 주어 중성 금속으로 제품 표면에 입히는 일",
+          "양성자를 도금액으로 옮겨 금속 이온을 만드는 일",
+          "중성자를 제품 표면에 뿌려 막을 입히는 일"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자를 받은 금속 이온은 중성 금속이 되어 제품에 달라붙습니다. 정류기가 밀어 주는 전자, 또는 환원제가 내놓는 전자가 그 일을 합니다."
+      },
+      {
+        "id": "d1q72",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "은 이온(Ag⁺)이 전자를 받기 전과 받은 후의 상태를 바르게 비교한 것은?",
+        "options": [
+          "전: 은 금속으로 제품에 붙음, 후: 도금액 속 이온",
+          "전: 도금액 속 이온, 후: 중성 은 금속이 되어 제품 표면에 달라붙음",
+          "전: 양성자, 후: 중성자",
+          "전: 중성 은 금속, 후: Ag⁺ 이온"
+        ],
+        "answerIndex": 1,
+        "explanation": "은 이온(Ag⁺)은 전자를 받으면 전하를 잃고 중성 은 금속(Ag)이 되어 제품 표면에 달라붙습니다."
+      },
+      {
+        "id": "d1q73",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금 현장의 전류에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "도금액 속에서도 전자가 직접 금속 이온을 나른다",
+          "전류의 약속된 방향은 전자 이동 방향과 반대이다",
+          "도금액 속에서는 Ag⁺·Ni²⁺ 같은 이온이 전류를 나른다",
+          "전선 속 전류는 전자가 한 방향으로 줄지어 이동하는 것이다"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금액 속에서는 전자가 아니라 Ag⁺·Ni²⁺ 같은 이온이 전류를 나릅니다. 전자가 전류를 나르는 곳은 전선 속입니다."
+      },
+      {
+        "id": "d1q74",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전류의 방향과 전자의 이동 방향을 바르게 설명한 것은?",
+        "options": [
+          "전자는 양극(은판)에서 빠져나와 정류기를 거쳐 음극(제품) 쪽으로 가고, 약속된 전류 방향은 그 반대이다",
+          "전자가 흐르면 전류는 항상 위쪽 방향이다",
+          "전류와 전자 모두 양극에서 음극 쪽으로 같은 방향으로 간다",
+          "전류는 음극에서 양극 쪽으로, 전자도 음극에서 양극 쪽으로 간다"
+        ],
+        "answerIndex": 0,
+        "explanation": "전자는 (−) 전하를 띠기 때문에 전류의 약속된 방향과 반대입니다. 전자는 양극(+, 은판)에서 빠져나와 정류기를 거쳐 음극(−, 제품)으로 흐릅니다."
+      },
+      {
+        "id": "d1q75",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "접점에 녹이 생겨 두께가 덜 나온 제품을 발견했을 때 조치로 가장 알맞은 것은?",
+        "options": [
+          "접점에 물만 뿌리고 그대로 쓴다",
+          "사포·브러시로 접점을 닦고 탈지한 뒤 단단히 다시 물린다",
+          "정류기 전압을 낮추고 그대로 둔다",
+          "도금 시간을 줄이고 접점을 느슨하게 푼다"
+        ],
+        "answerIndex": 1,
+        "explanation": "접점의 녹·오염은 접촉 저항을 높여 전자가 못 가게 합니다. 사포·브러시로 닦고 탈지한 뒤 단단히 물려야 두께 부족과 버닝을 막습니다."
+      },
+      {
+        "id": "d1q76",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈조에서는 정류기 극성이나 로딩바·접점을 점검하지 않아도 되는 이유로 가장 알맞은 것은?",
+        "options": [
+          "무전해 니켈은 은보다 전기가 더 잘 통하기 때문",
+          "무전해 니켈은 접점이 아주 많기 때문",
+          "무전해 니켈은 환원제가 필요 없기 때문",
+          "전선·정류기·로딩바 없이 도금액 속 환원제가 전자를 대신 배달하기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈은 전원·배선 없이 환원제가 전자를 공급합니다. 그래서 현장에서는 온도·pH·환원제 보충을 챙깁니다."
+      },
+      {
+        "id": "d1q77",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "원자의 구조에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "원자핵 안에는 양성자와 중성자가 있다",
+          "전자는 양성자보다 약 1,836배 무겁다",
+          "원자핵은 움직이지 못하고 고정되어 있고, 전자만 쉽게 떠나거나 붙는다",
+          "원자핵의 질량이 원자 전체 무게의 99.9% 이상을 차지한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자는 양성자보다 약 1,836배 ‘가볍습니다’. 야구공과 모래알 정도의 차이입니다."
+      },
+      {
+        "id": "d1q78",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금 전 현장 실무 체크 항목을 바르게 묶은 것은?",
+        "options": [
+          "① 정류기 극성이 양극(은판)·음극(제품)에 맞는지 ② 로딩바·접점의 녹·오염·헐거움 ③ 정류기 전선·단자 체결 상태",
+          "도금액의 색깔만 확인한다",
+          "정류기 극성(+, −) 연결만 확인한다",
+          "로딩바·접점의 녹·오염만 확인한다"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금 전에는 ① 정류기 극성 ② 로딩바·접점의 녹·오염·헐거움 ③ 정류기 전선·단자 체결 상태를 모두 확인합니다."
+      },
+      {
+        "id": "d1q79",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "은도금 전에 정류기 극성·접점·전선·단자를 모두 점검하는 이유로 가장 알맞은 것은?",
+        "options": [
+          "제품의 무게를 줄이기 때문",
+          "전자가 정류기 → 전선 → 로딩바 → 접점 → 제품으로 끊김 없이 이동해야 두께 부족·버닝을 막을 수 있기 때문",
+          "은판을 더 많이 녹여 도금액을 진하게 만들기 때문",
+          "도금액의 pH를 높이기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자가 가는 길 중 하나라도 막히면 그 자리 제품의 두께가 덜 나오고 버닝이 생깁니다. 그래서 극성·접점·전선·단자를 도금 전에 함께 확인합니다."
+      },
+      {
+        "id": "d1q80",
+        "day": 1,
+        "topic": "원자 구조·전자",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금조의 극성과 전자 흐름을 바르게 설명한 것은?",
+        "options": [
+          "(+)극 제품에 연결되어 전자가 제품에서 은판으로 흐른다",
+          "(+)극과 (−)극 어디에 연결해도 도금 결과는 똑같다",
+          "(−)극에 은판을 매달고 (+)극에 제품을 연결한다",
+          "(+)극에는 은판, (−)극에는 제품을 연결하며 전자는 양극(은판)에서 빠져나와 정류기를 거쳐 음극(제품)으로 흐른다"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기 은도금은 (+)극에 은판(양극), (−)극에 제품(음극)을 연결합니다. 전자는 양극에서 빠져나와 정류기를 거쳐 음극(제품)으로 흐릅니다."
       }
     ]
   },
@@ -850,6 +1380,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "주기율표의 가로줄(주기)이 뜻하는 것은?",
         "options": [
           "양성자의 전하",
@@ -865,6 +1396,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "구리(Cu, 29번)와 같은 11족 세로줄에 속하며 전기 전도성이 금속 중 가장 뛰어난 도금 금속은?",
         "options": [
           "철 (Fe)",
@@ -880,6 +1412,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "금속의 공통된 성질로 가장 알맞은 것은?",
         "options": [
           "바깥 전자를 붙잡아 두려는 성질이 강하다",
@@ -895,6 +1428,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알루미늄(Al)이 다른 금속보다 은도금·무전해 니켈 전처리가 까다로운 이유는?",
         "options": [
           "표면에 아주 단단한 산화막(Al₂O₃)을 순식간에 만들기 때문에",
@@ -910,6 +1444,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은도금 전 하지(밑도금)로 니켈(Ni)이 많이 쓰이는 까닭은?",
         "options": [
           "표면에 산화막이 전혀 생기지 않아서",
@@ -925,6 +1460,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "주기율표에서 세로줄(족)이 같은 원소들의 공통점은?",
         "options": [
           "모두 비금속이다",
@@ -940,6 +1476,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "구리(Cu)와 은(Ag)이 같은 11족에 속한다는 것은 무엇을 뜻하는가?",
         "options": [
           "둘 다 가장 바깥 전자가 1개라 성질이 닮았다",
@@ -955,6 +1492,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "주기율표 전체에서 금속이 차지하는 비율은 대략 어느 정도인가?",
         "options": [
           "약 50%",
@@ -970,6 +1508,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "주기율표에서 비금속이 주로 모여 있는 곳은?",
         "options": [
           "오른쪽 위",
@@ -985,6 +1524,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "비금속(산소·염소 등)의 성질로 가장 알맞은 것은?",
         "options": [
           "두드리면 얇게 펴진다",
@@ -1000,6 +1540,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "금속이 전기가 잘 통하는 이유는?",
         "options": [
           "바깥 전자를 잘 내어주고 그 전자들이 자유롭게 돌아다니기 때문에",
@@ -1015,6 +1556,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "금속을 망치로 두드려도 깨지지 않고 얇게 펴지는 성질은?",
         "options": [
           "취성",
@@ -1030,6 +1572,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전기 은도금에서 가장 흔한 모재(바탕 금속)는?",
         "options": [
           "플라스틱",
@@ -1045,6 +1588,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "구리(Cu)의 원자 번호와 주기율표 족을 바르게 짝지은 것은?",
         "options": [
           "13번, 13족",
@@ -1060,6 +1604,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은(Ag)의 원자 번호와 주기율표 족을 바르게 짝지은 것은?",
         "options": [
           "29번, 11족",
@@ -1075,6 +1620,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "easy",
         "question": "니켈(Ni)의 원자 번호와 족을 바르게 짝지은 것은?",
         "options": [
           "29번, 11족",
@@ -1090,6 +1636,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄(Al)의 원자 번호는?",
         "options": [
           "29",
@@ -1105,6 +1652,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "금속 중 전기 전도성이 가장 뛰어난 금속은?",
         "options": [
           "알루미늄(Al)",
@@ -1120,6 +1668,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "금속 중 전기 전도성이 2위인 금속은?",
         "options": [
           "은(Ag)",
@@ -1135,6 +1684,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄 표면에 생기는 단단한 산화막의 화학식은?",
         "options": [
           "NaCl",
@@ -1150,6 +1700,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄 파이프에 무전해 니켈을 입히기 전에 먼저 하는 대표 전처리는?",
         "options": [
           "에칭만 하고 바로 도금",
@@ -1165,6 +1716,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "아연 치환(징케이트)은 어떤 도금인가?",
         "options": [
           "도금 후 마무리 광택 처리",
@@ -1180,6 +1732,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄 무전해 니켈 전처리 순서로 가장 알맞은 것은?",
         "options": [
           "탈지 → 산세 → 아연 치환 → 촉매 활성화 → 무전해 니켈",
@@ -1195,6 +1748,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "스테인리스 모재에 도금할 때 특히 필요한 것은?",
         "options": [
           "아무 전처리 없이 바로 도금",
@@ -1210,6 +1764,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "구리 모재에 전기 은도금을 할 때 전처리의 특징은?",
         "options": [
           "알칼리 탈지가 필요 없다",
@@ -1225,6 +1780,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금을 시작하기 전에 가장 먼저 확인해야 할 질문은?",
         "options": [
           "정류기의 색깔은 무엇인가?",
@@ -1240,6 +1796,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "니켈 하지 위에 은도금을 할 때 주의할 점은?",
         "options": [
           "‘니켈 위에 은’이므로 밀착력과 전처리 기준이 구리 위에 할 때와 달라진다",
@@ -1255,6 +1812,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄은 겉이 산화막으로 덮여 있지만 속은 어떤 성질인가?",
         "options": [
           "전기를 통하지 않는 비금속이다",
@@ -1270,6 +1828,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "‘모재(substrate)’가 뜻하는 것은?",
         "options": [
           "정류기의 전압",
@@ -1285,6 +1844,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "하지(밑도금)를 하는 이유로 가장 알맞은 것은?",
         "options": [
           "전류를 전혀 흐르지 않게 하려고",
@@ -1300,6 +1860,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "다음 중 원자 번호 순서가 작은 것부터 바르게 나열된 것은?",
         "options": [
           "알루미늄(13) < 니켈(28) < 구리(29) < 은(47)",
@@ -1315,6 +1876,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "은(Ag)이 구리(Cu) 표면에 잘 붙는 까닭을 주기율표로 설명한 것은?",
         "options": [
           "은이 비금속이라서",
@@ -1330,6 +1892,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "니켈(Ni)을 ‘단단한 갑옷’에 비유하는 까닭은?",
         "options": [
           "무르고 잘 긁히기 때문에",
@@ -1345,6 +1908,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄이 ‘가볍고 가공이 쉬운’ 금속이라고 할 때, 도금에서 주의할 점은?",
         "options": [
           "열을 가하면 도금이 자동으로 된다",
@@ -1360,6 +1924,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "다음 중 비금속은?",
         "options": [
           "산소(O)",
@@ -1375,6 +1940,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기 은도금에서 ‘하지’로 니켈을 깔 때 얻는 이점이 아닌 것은?",
         "options": [
           "은도금층을 받쳐 준다",
@@ -1390,6 +1956,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "주기율표를 ‘원소들의 아파트 배치도’라고 부르는 이유는?",
         "options": [
           "층수가 100층이 넘기 때문",
@@ -1405,6 +1972,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "황동(구리+아연 합금) 파이프에 전기 은도금을 할 때 가장 중요한 점검은?",
         "options": [
           "황동은 스테인리스이므로 활성화 공정이 필수다",
@@ -1420,6 +1988,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄 파이프에 바로 전기 은도금을 하면 생기기 쉬운 문제는?",
         "options": [
           "산화막 때문에 밀착이 나빠 쉽게 들뜨거나 벗겨진다",
@@ -1435,6 +2004,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "같은 11족인 구리와 은의 바깥 껍질 전자 수는?",
         "options": [
           "각각 2개",
@@ -1450,6 +2020,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "금속이 반짝이는 광택이 나는 이유로 가장 알맞은 것은?",
         "options": [
           "중성자가 빛을 내기 때문",
@@ -1465,6 +2036,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "니켈(Ni)이 구리(Cu) 바로 옆 번호(28번)인 사실과 관련해 맞는 설명은?",
         "options": [
           "니켈은 알루미늄과 같은 원소다",
@@ -1480,6 +2052,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "모재가 바뀌었을 때 해야 할 일로 가장 알맞은 것은?",
         "options": [
           "약품·침적 시간·전처리 공정을 모재에 맞게 다시 확인한다",
@@ -1495,6 +2068,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "주기율표에서 원소를 ‘닮은 원소를 찾아 주는 지도’라고 한 이유는?",
         "options": [
           "원소의 가격이 적혀 있기 때문",
@@ -1510,6 +2084,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "알루미늄 표면의 산화막(Al₂O₃)이 도금하는 사람에게 ‘문제’가 되는 까닭은?",
         "options": [
           "전기를 너무 잘 통하게 하기 때문",
@@ -1525,6 +2100,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 니켈(EN) 피막의 주인공 금속은?",
         "options": [
           "알루미늄(Al)",
@@ -1540,6 +2116,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금액의 ‘전기 잘 통하는 사촌’ 금속 두 가지로 묶인 것은?",
         "options": [
           "구리와 은",
@@ -1555,6 +2132,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "스테인리스·알루미늄·구리의 전처리를 바르게 짝지은 것은?",
         "options": [
           "구리=아연 치환, 알루미늄=산세만, 스테인리스=탈지만",
@@ -1570,6 +2148,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "니켈이 ‘무전해 니켈의 주인공이자 단단한 갑옷’이라고 불리는 이유는?",
         "options": [
           "알루미늄보다 가볍기 때문",
@@ -1585,6 +2164,7 @@ window.PLATING_LESSONS = [
         "day": 2,
         "topic": "원소·주기율표",
         "scope": "common",
+        "difficulty": "normal",
         "question": "은(Ag)의 반사율이 금속 중 가장 높다는 것은 어떤 성질과 관련이 있나?",
         "options": [
           "두드리면 부서진다",
@@ -1594,6 +2174,486 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 1,
         "explanation": "은은 전도성 1위이면서 반사율도 가장 높아 빛을 잘 반사합니다. 그래서 거울이나 반사 장치에도 쓰여요."
+      },
+      {
+        "id": "d2q51",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "주기율표에 실린 원소는 모두 몇 가지인가?",
+        "options": [
+          "47가지",
+          "80가지",
+          "118가지",
+          "13가지"
+        ],
+        "answerIndex": 2,
+        "explanation": "세상의 모든 원소 118가지를 성질이 비슷한 것끼리 줄 세워 놓은 표가 주기율표입니다."
+      },
+      {
+        "id": "d2q52",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "주기율표의 세로줄(족)이 뜻하는 것은?",
+        "options": [
+          "성격이 닮은 ‘가족’",
+          "원자의 무게",
+          "양성자의 전하",
+          "전자 껍질의 층수"
+        ],
+        "answerIndex": 0,
+        "explanation": "가로줄(주기)은 전자가 사는 층수이고, 세로줄(족)은 성격이 닮은 가족입니다."
+      },
+      {
+        "id": "d2q53",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "금속 중에서도 바깥 전자를 ‘특히 잘 주는’ 금속 두 가지로 묶인 것은?",
+        "options": [
+          "산소와 염소",
+          "은과 염소",
+          "은과 구리",
+          "니켈과 알루미늄"
+        ],
+        "answerIndex": 2,
+        "explanation": "금속은 모두 전자를 잘 내어주지만, 그중에서도 은(Ag)과 구리(Cu)가 특히 잘 줍니다."
+      },
+      {
+        "id": "d2q54",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "알루미늄 무전해 니켈 전처리에서 촉매 활성화 다음에 오는 단계는?",
+        "options": [
+          "무전해 니켈",
+          "아연 치환",
+          "산세",
+          "탈지"
+        ],
+        "answerIndex": 0,
+        "explanation": "알루미늄 전처리는 탈지 → 산세 → 아연 치환(징케이트) → 촉매 활성화 → 무전해 니켈 순서입니다."
+      },
+      {
+        "id": "d2q55",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "알루미늄 전처리 5단계 중 기름을 빼는 단계는?",
+        "options": [
+          "산세",
+          "아연 치환",
+          "탈지",
+          "촉매 활성화"
+        ],
+        "answerIndex": 2,
+        "explanation": "알루미늄 전처리도 탈지로 기름을 빼는 것부터 시작합니다. 그다음 산세로 산화막을 벗깁니다."
+      },
+      {
+        "id": "d2q56",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "알루미늄 전처리에서 산화막(Al₂O₃)을 벗기는 단계는?",
+        "options": [
+          "탈지",
+          "아연 치환",
+          "촉매 활성화",
+          "산세"
+        ],
+        "answerIndex": 3,
+        "explanation": "산세는 금속 표면의 산화막을 벗겨내는 단계입니다. 알루미늄은 이 산세 뒤에 아연 치환이 더 필요합니다."
+      },
+      {
+        "id": "d2q57",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "알루미늄 표면에 새 바탕을 만드는 ‘아연 치환’의 다른 이름은?",
+        "options": [
+          "촉매 활성화",
+          "전해 탈지",
+          "은 치환",
+          "징케이트"
+        ],
+        "answerIndex": 3,
+        "explanation": "아연 치환은 징케이트(zincate)라고도 부릅니다. 알루미늄 무전해 니켈 전처리에서 꼭 거치는 단계입니다."
+      },
+      {
+        "id": "d2q58",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "다음 중 원자 번호가 26번인 금속은?",
+        "options": [
+          "알루미늄(Al)",
+          "니켈(Ni)",
+          "구리(Cu)",
+          "철(Fe)"
+        ],
+        "answerIndex": 3,
+        "explanation": "철은 26번이고, 바로 옆이 니켈(28번), 그다음이 구리(29번)입니다. 니켈(28)은 철(26) 바로 옆, 구리(29) 바로 앞입니다."
+      },
+      {
+        "id": "d2q59",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금 파이프의 모재가 구리·황동일 때 전처리는 어떤가?",
+        "options": [
+          "비교적 단순하다",
+          "반드시 아연 치환이 필요하다",
+          "활성화 공정이 필수다",
+          "전처리가 전혀 필요 없다"
+        ],
+        "answerIndex": 0,
+        "explanation": "구리·황동이면 산화막이 약해 전처리가 비교적 단순합니다. 산세만 잘해도 전기 은도금이 잘 붙습니다."
+      },
+      {
+        "id": "d2q60",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "스테인리스 모재에 도금할 때 표면에서 반드시 벗겨야 하는 것은?",
+        "options": [
+          "표면의 단단한 산화막",
+          "아연 치환층",
+          "은 도금층",
+          "기름기만"
+        ],
+        "answerIndex": 0,
+        "explanation": "스테인리스는 표면의 단단한 산화막을 벗기고 활성화하는 별도 공정이 필요합니다."
+      },
+      {
+        "id": "d2q61",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다음 중 주기율표 10족에 속하는 금속은?",
+        "options": [
+          "알루미늄(Al)",
+          "니켈(Ni)",
+          "구리(Cu)",
+          "은(Ag)"
+        ],
+        "answerIndex": 1,
+        "explanation": "니켈(Ni)은 28번, 10족으로 구리 옆 자리입니다. 단단하고 녹에 강해 무전해 니켈 피막의 주인공입니다."
+      },
+      {
+        "id": "d2q62",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "알루미늄(13)·니켈(28)·구리(29)·은(47) 중 원자 번호가 가장 큰 금속은?",
+        "options": [
+          "은(Ag)",
+          "알루미늄(Al)",
+          "니켈(Ni)",
+          "구리(Cu)"
+        ],
+        "answerIndex": 0,
+        "explanation": "원자 번호는 알루미늄 13 < 니켈 28 < 구리 29 < 은 47 순서로 커집니다."
+      },
+      {
+        "id": "d2q63",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "알루미늄 표면에 생기는 산화막(Al₂O₃)의 성질로 알맞은 것은?",
+        "options": [
+          "얇고 단단하며 치밀하다",
+          "두껍고 무르다",
+          "물에 녹는 기름막이다",
+          "전기가 통하지 않는 종이 같다"
+        ],
+        "answerIndex": 0,
+        "explanation": "알루미늄의 산화막(Al₂O₃)은 얇고 단단하며 치밀해서 금속을 스스로 보호합니다."
+      },
+      {
+        "id": "d2q64",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "주기율표의 왼쪽과 가운데에 주로 앉아 있는 원소는?",
+        "options": [
+          "비금속",
+          "액체",
+          "기체",
+          "금속"
+        ],
+        "answerIndex": 3,
+        "explanation": "주기율표 왼쪽·가운데는 금속이고, 오른쪽 위는 산소(O)·염소(Cl) 같은 비금속이 모여 있습니다."
+      },
+      {
+        "id": "d2q65",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "구리와 은이 같은 11족으로서 전도성과 도금되는 방식까지 닮은 까닭을 가장 잘 설명한 것은?",
+        "options": [
+          "둘 다 비금속이기 때문",
+          "둘 다 산화막이 아주 단단하기 때문",
+          "둘 다 양성자 수가 같기 때문",
+          "같은 세로줄이라 가장 바깥 껍질의 전자 수가 같아 전자의 ‘겉모습’이 비슷하기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "같은 세로줄(족)의 원소들은 가장 바깥 껍질의 전자 수가 같습니다. 구리도 은도 바깥 전자가 1개라 화학 성질·전도성·도금 방식이 닮습니다."
+      },
+      {
+        "id": "d2q66",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "알루미늄 파이프에 무전해 니켈을 입히기 직전, 마지막으로 거치는 전처리 단계는?",
+        "options": [
+          "아연 치환",
+          "탈지",
+          "산세",
+          "촉매 활성화"
+        ],
+        "answerIndex": 3,
+        "explanation": "탈지 → 산세 → 아연 치환(징케이트) → 촉매 활성화 뒤에 무전해 니켈을 입힙니다. 무전해 니켈 바로 전 단계는 촉매 활성화입니다."
+      },
+      {
+        "id": "d2q67",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "금속이 전기가 잘 통하고, 반짝이며, 망치로 두드려도 얇게 펴지는 성질을 한 가지 원인으로 묶은 것은?",
+        "options": [
+          "양성자가 자유롭게 돌아다니기 때문",
+          "중성자가 전기를 띠기 때문",
+          "전자가 원자핵 안에 고정되어 있기 때문",
+          "바깥 전자를 잘 내어주고, 그 전자들이 금속 안을 자유롭게 돌아다니기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "금속은 바깥 전자를 잘 내어놓고 그 전자들이 자유롭게 돌아다녀 전도성·광택·전성·연성을 모두 가집니다."
+      },
+      {
+        "id": "d2q68",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "금속과 비금속의 성질 차이를 가장 잘 설명한 것은?",
+        "options": [
+          "금속은 바깥 전자를 잘 내어주고, 비금속(산소·염소)은 전자를 더 뺏어 오려는 성질이 강하다",
+          "비금속은 전자를 잘 내어준다",
+          "금속은 전자를 뺏으려 하고 비금속은 전자를 준다",
+          "둘 다 전자를 잘 내어준다"
+        ],
+        "answerIndex": 0,
+        "explanation": "금속은 바깥 전자를 잘 내어주고, 오른쪽 위 비금속은 전자를 하나라도 더 뺏어 오려는 성질이 강합니다."
+      },
+      {
+        "id": "d2q69",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "작업지시서에 ‘알루미늄 파이프에 무전해 니켈’이라고 적혀 있다. 가장 먼저 해야 할 판단은?",
+        "options": [
+          "스테인리스이므로 활성화만 하면 된다",
+          "비금속이므로 도금을 포기한다",
+          "모재가 알루미늄임을 확인하고 아연 치환이 포함된 전처리를 준비한다",
+          "구리이므로 산세만 하고 바로 도금액에 넣는다"
+        ],
+        "answerIndex": 2,
+        "explanation": "알루미늄은 산화막(Al₂O₃) 때문에 탈지 → 산세 → 아연 치환 → 촉매 활성화 → 무전해 니켈 순서의 전처리가 꼭 필요합니다."
+      },
+      {
+        "id": "d2q70",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "같은 파이프인데 모재가 구리에서 알루미늄으로 바뀌었다. 현장에서 다시 확인할 것은?",
+        "options": [
+          "은판의 무게만 확인한다",
+          "아무것도 바꾸지 않고 그대로 도금한다",
+          "정류기의 색깔만 본다",
+          "약품·침적 시간·전처리 공정을 모재에 맞게 다시 확인한다"
+        ],
+        "answerIndex": 3,
+        "explanation": "같은 파이프라도 모재가 바뀌면 약품·침적 시간·전처리 공정을 다시 확인해야 합니다."
+      },
+      {
+        "id": "d2q71",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "알루미늄이 금속이면서도 겉으로는 전도성이 잘 드러나지 않는 까닭은?",
+        "options": [
+          "속이 비비금속이기 때문",
+          "표면의 얇고 단단한 산화막(Al₂O₃)이 막고 있기 때문",
+          "전자가 하나도 없기 때문",
+          "액체 상태이기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "알루미늄도 속은 전도성이 좋은 금속입니다. 다만 겉의 얇은 산화막(Al₂O₃)이 도금과 전도성을 가려 문제가 됩니다."
+      },
+      {
+        "id": "d2q72",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "주기율표에서 원소가 어느 자리에 앉아 있는지만 보고 바로 읽을 수 있는 것은?",
+        "options": [
+          "전자를 좋아하는지 싫어하는지, 금속인지 아닌지",
+          "도금 두께",
+          "정류기 전압",
+          "그 원소의 가격"
+        ],
+        "answerIndex": 0,
+        "explanation": "주기율표에서 어느 자리에 앉아 있는지 보면 전자를 좋아하는지 싫어하는지, 금속인지 아닌지를 바로 읽을 수 있습니다."
+      },
+      {
+        "id": "d2q73",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "금속의 성질에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "금속은 모두 전자를 똑같이 잘 주고, 알루미늄도 겉으로 전자를 잘 준다",
+          "알루미늄은 산화막 때문에 전자가 겉으로 잘 드러나지 않는다",
+          "금속은 바깥 전자를 잘 내어준다",
+          "은과 구리는 금속 중에서도 전자를 특히 잘 준다"
+        ],
+        "answerIndex": 0,
+        "explanation": "‘금속은 모두 전자를 잘 준다’는 상대적인 말입니다. 은·구리가 특히 잘 주고, 알루미늄은 산화막에 가려 겉으로 드러나지 않습니다."
+      },
+      {
+        "id": "d2q74",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "알루미늄에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "알루미늄은 가볍고 가공이 쉽다",
+          "알루미늄은 금속이다",
+          "알루미늄은 비금속이라 도금이 안 된다",
+          "알루미늄 표면에는 Al₂O₃ 산화막이 생긴다"
+        ],
+        "answerIndex": 2,
+        "explanation": "알루미늄은 금속입니다. 겉의 얇은 산화막만 문제일 뿐, 막을 벗기면 전도성도 좋은 금속입니다."
+      },
+      {
+        "id": "d2q75",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "주기율표에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "가로줄(주기)은 전자가 사는 층수(전자 껍질 수)를 뜻한다",
+          "세로줄(족)은 성격이 닮은 가족을 뜻한다",
+          "세로줄(족)은 전자 껍질의 수를 뜻한다",
+          "같은 족은 가장 바깥 껍질의 전자 수가 같다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자 껍질의 수(층수)는 가로줄(주기)이 나타냅니다. 세로줄(족)은 성격이 닮은 가족입니다."
+      },
+      {
+        "id": "d2q76",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "구리·황동 파이프에 전기 은도금을 하려 한다. 가장 알맞은 판단은?",
+        "options": [
+          "스테인리스이므로 활성화 공정이 필수다",
+          "구리 계열이므로 산화막이 약해 산세만 잘해도 은이 잘 붙는다",
+          "비금속이므로 전처리 없이 도금액에 담근다",
+          "알루미늄이므로 아연 치환을 먼저 한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "구리·황동은 산화막이 약해 산세만 잘해도 전기 은도금이 잘 붙습니다. 아연 치환은 알루미늄 모재에 필요한 전처리입니다."
+      },
+      {
+        "id": "d2q77",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "니켈·구리·철·은의 주기율표 위치 관계로 옳은 것은?",
+        "options": [
+          "구리(29)는 알루미늄(13) 바로 옆이다",
+          "은(47)은 구리(29) 바로 위에 있다",
+          "니켈(28)은 철(26) 바로 옆, 구리(29) 바로 앞이다",
+          "니켈(28)은 은(47) 바로 옆이다"
+        ],
+        "answerIndex": 2,
+        "explanation": "니켈(28)은 철(26) 바로 옆이자 구리(29) 바로 앞입니다. 은(47)은 같은 11족으로 구리 바로 아래에 있습니다."
+      },
+      {
+        "id": "d2q78",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "알루미늄 표면의 산화막(Al₂O₃)에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "물에 잘 녹아 없어지는 무른 막이다",
+          "공기 중 산소와 만나면 순식간에 생긴다",
+          "화학식은 Al₂O₃이다",
+          "얇고 단단하며 치밀하다"
+        ],
+        "answerIndex": 0,
+        "explanation": "알루미늄의 산화막(Al₂O₃)은 얇고 단단하며 치밀한 막입니다. 그래서 금속을 보호하지만, 도금이 붙을 자리를 막아 전처리가 까다롭습니다."
+      },
+      {
+        "id": "d2q79",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금 현장에서 모재가 바뀌었을 때의 처리로 옳지 않은 것은?",
+        "options": [
+          "약품을 모재에 맞게 다시 확인한다",
+          "침적 시간을 다시 확인한다",
+          "전처리 공정을 다시 확인한다",
+          "같은 파이프라면 모재가 바뀌어도 약품과 침적 시간을 그대로 써도 된다"
+        ],
+        "answerIndex": 3,
+        "explanation": "같은 파이프라도 모재가 바뀌면 약품·침적 시간을 다시 확인해야 합니다. 모재마다 필요한 전처리가 다릅니다."
+      },
+      {
+        "id": "d2q80",
+        "day": 2,
+        "topic": "원소·주기율표",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금을 시작하기 전에 늘 먼저 확인해야 할 두 가지로 가장 알맞은 것은?",
+        "options": [
+          "오늘 날씨와 은판 가격",
+          "정류기의 색과 로딩바 개수",
+          "도금 후 두께와 제품 무게",
+          "이 제품의 바탕 금속(모재)과 전기 은도금인지 무전해 니켈인지"
+        ],
+        "answerIndex": 3,
+        "explanation": "도금 전 첫 질문은 늘 같습니다. ‘이 제품의 바탕 금속이 무엇이고, 전기 은도금인가 무전해 니켈인가?’입니다."
       }
     ]
   },
@@ -1643,6 +2703,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "옥텟 규칙(octet)에 대한 설명으로 가장 알맞은 것은?",
         "options": [
           "원자 8개가 모여야 반응한다",
@@ -1658,6 +2719,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "나트륨(Na, 전자 11개 = 2+8+1)이 Na⁺가 되기 쉬운 이유는?",
         "options": [
           "7개를 더 받는 것보다 1개를 내어주는 편이 훨씬 쉬워서",
@@ -1673,6 +2735,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "염소(Cl, 최외각 전자 7개)가 전자 1개를 받아 Cl⁻가 되려는 까닭을 옥텟 규칙으로 바르게 설명한 것은?",
         "options": [
           "1개만 더 받으면 바깥층이 8개 만석이 되기 때문에",
@@ -1688,6 +2751,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알루미늄(Al, 전자 13개 = 2+8+3)이 안정한 이온이 될 때의 형태는?",
         "options": [
           "Al³⁺",
@@ -1703,6 +2767,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "금속이 전자를 잘 내어주는 두 가지 이유를 바르게 묶은 것은?",
         "options": [
           "전자 껍질이 한 겹뿐이고, 전자가 8개다",
@@ -1718,6 +2783,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전자 껍질의 정원을 아래층부터 바르게 나열한 것은?",
         "options": [
           "1층 2개, 2층 8개, 3층 8개",
@@ -1733,6 +2799,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "‘최외각 전자’를 가장 잘 설명한 것은?",
         "options": [
           "원자핵 안에 있는 전자",
@@ -1748,6 +2815,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "헬륨·네온·아르곤 같은 비활성 기체가 어디에도 잘 붙지 않는 이유는?",
         "options": [
           "전자가 아예 없기 때문",
@@ -1763,6 +2831,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "산소(O, 전자 8개 = 2+6)가 안정한 이온이 될 때의 형태는?",
         "options": [
           "O (그대로 중성)",
@@ -1778,6 +2847,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은(Ag)의 바깥 껍질 전자 수와 그것이 만드는 이온은?",
         "options": [
           "바깥 전자 1개 → Ag⁺",
@@ -1793,6 +2863,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "니켈(Ni)이 도금액 속에서 Ni²⁺가 되는 까닭은?",
         "options": [
           "전자 2개를 받기 때문",
@@ -1808,6 +2879,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "구리가 수용액에서 주로 Cu²⁺가 되는 까닭으로 가장 알맞은 것은?",
         "options": [
           "양성자가 2개이기 때문",
@@ -1823,6 +2895,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "금속이 전자를 내어주면 왜 (+) 전하를 띠게 되는가?",
         "options": [
           "전자를 얻으면 (−)가 되기 때문",
@@ -1838,6 +2911,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "염소(Cl)가 전자 1개를 받으면?",
         "options": [
           "Cl⁻ 음이온이 된다",
@@ -1853,6 +2927,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금액 속 금속 이온(Ag⁺·Ni²⁺)의 농도가 부족할 때 나타나기 쉬운 현상은?",
         "options": [
           "도금이 빨라지고 광택이 좋아진다",
@@ -1868,6 +2943,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "easy",
         "question": "현장에서 도금액 속 금속 이온을 관리하는 방법으로 가장 알맞은 것은?",
         "options": [
           "도금액을 절대 보충하지 않는다",
@@ -1883,6 +2959,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "바깥층 전자가 적은(1~3개) 원소는 어떻게 되기 쉬운가?",
         "options": [
           "항상 비활성 기체가 된다",
@@ -1898,6 +2975,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "바깥층 전자가 많은(5~7개) 원소는 어떻게 되기 쉬운가?",
         "options": [
           "전자를 받아 음이온(−)이 되기 쉽다",
@@ -1913,6 +2991,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "원자가 전자를 주고받는 개수를 결정하는 것은?",
         "options": [
           "양성자의 무게",
@@ -1928,6 +3007,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "금속이 전자를 잘 내놓는 이유 중 ‘핵의 잡아당김’과 관련된 것으로 알맞은 것은?",
         "options": [
           "핵에 양성자가 없어서 잡아당김이 없다",
@@ -1943,6 +3023,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금액 속 Ag⁺ 이온이 제품 표면에서 전자를 받으면?",
         "options": [
           "가스가 되어 날아간다",
@@ -1958,6 +3039,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "다음 중 최외각 전자가 1개인 원소로만 묶인 것은?",
         "options": [
           "나트륨(Na), 은(Ag)",
@@ -1973,6 +3055,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전자 껍질을 ‘아파트 층’, 바깥층을 ‘8칸 주차장’에 비유한 이유는?",
         "options": [
           "주차장에는 전자가 주차하기 때문",
@@ -1988,6 +3071,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 니켈액에서 Ni²⁺가 Ni 금속이 되려면 전자 몇 개가 필요한가?",
         "options": [
           "3개",
@@ -2003,6 +3087,7 @@ window.PLATING_LESSONS = [
         "day": 3,
         "topic": "최외각 전자·옥텟",
         "scope": "common",
+        "difficulty": "normal",
         "question": "금속 이온 농도 부족을 알려 주는 현장 신호로 가장 알맞은 것은?",
         "options": [
           "정류기 전압이 0이 됨",
@@ -2012,6 +3097,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 1,
         "explanation": "금속 이온이 부족하면 버닝·거친 도금이 생기고 도금 속도가 느려집니다. 이때는 액 분석으로 농도를 확인해야 해요."
+      },
+      {
+        "id": "d3q26",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전자는 원자핵 둘레에서 어떻게 움직이는가?",
+        "options": [
+          "아무렇게나 자유롭게 날아다닌다",
+          "정해진 층(전자 껍질)에만 자리를 잡는다",
+          "원자핵 안에 박혀 있다",
+          "전선 속에서만 움직인다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자는 원자핵 둘레를 아무렇게나 날아다니지 않고 정해진 층(전자 껍질)에만 자리를 잡습니다."
+      },
+      {
+        "id": "d3q27",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전자 껍질은 어느 층부터 채워지는가?",
+        "options": [
+          "위층부터",
+          "아래층부터 차곡차곡",
+          "층과 상관없이 아무렇게나",
+          "바깥층부터 무작위로"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자 껍질은 아파트처럼 아래층부터 차곡차곡 채워집니다. 가장 바깥층에 사는 전자가 최외각 전자입니다."
+      },
+      {
+        "id": "d3q28",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전자 껍질 1층의 전자 정원은?",
+        "options": [
+          "8명",
+          "2명",
+          "18명",
+          "4명"
+        ],
+        "answerIndex": 1,
+        "explanation": "1층 정원은 2명, 2층은 8명, 3층은 8명입니다. 1층뿐인 원자는 2개로 만석일 때 안정합니다."
+      },
+      {
+        "id": "d3q29",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전자 껍질 2층의 전자 정원은?",
+        "options": [
+          "18명",
+          "8명",
+          "6명",
+          "2명"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자 껍질은 1층 2명, 2층 8명, 3층 8명 순서로 정원이 있습니다."
+      },
+      {
+        "id": "d3q30",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "나트륨(Na) 원자의 전자 수는 모두 몇 개인가?",
+        "options": [
+          "10개",
+          "12개",
+          "11개",
+          "47개"
+        ],
+        "answerIndex": 2,
+        "explanation": "나트륨은 전자 11개로 1층 2 + 2층 8 + 3층 1입니다. 바깥층 8칸 주차장에 1대만 세워 둔 모양입니다."
+      },
+      {
+        "id": "d3q31",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "은(Ag) 원자의 전자 수는 모두 몇 개인가?",
+        "options": [
+          "47개",
+          "28개",
+          "13개",
+          "29개"
+        ],
+        "answerIndex": 0,
+        "explanation": "은 원자는 양성자 47개, 전자 47개입니다. 니켈은 28개, 구리는 29개, 알루미늄은 13개입니다."
+      },
+      {
+        "id": "d3q32",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "은(Ag) 원자의 전자 배치를 바르게 나타낸 것은?",
+        "options": [
+          "2·8·18·1",
+          "2·8·18·18·8",
+          "2·8·18·18·1",
+          "2·8·8·8"
+        ],
+        "answerIndex": 2,
+        "explanation": "은은 전자 47개가 2·8·18·18·1로 채워집니다. 5겹 껍질이지만 가장 바깥층에는 1개뿐입니다."
+      },
+      {
+        "id": "d3q33",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "은(Ag) 원자는 전자 껍질이 모두 몇 겹인가?",
+        "options": [
+          "7겹",
+          "5겹",
+          "4겹",
+          "3겹"
+        ],
+        "answerIndex": 1,
+        "explanation": "은은 2·8·18·18·1로 5겹 껍질이지만 바깥 전자는 1개입니다. 그래서 Ag⁺가 되기 쉽습니다."
+      },
+      {
+        "id": "d3q34",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "구리 모재가 녹아 나갈 때 만들어지는 이온으로 알맞은 것은?",
+        "options": [
+          "Cu⁺",
+          "Cu²⁺",
+          "Cu⁻",
+          "Cu³⁺"
+        ],
+        "answerIndex": 1,
+        "explanation": "구리는 바깥 전자 1개(4s)와 안쪽 전자 1개(3d)를 함께 내놓아 Cu²⁺가 되는 경우가 많습니다. 구리 모재가 녹아 나갈 때 만들어지는 이온입니다."
+      },
+      {
+        "id": "d3q35",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전자를 얻는 반응의 이름은?",
+        "options": [
+          "증발",
+          "환원",
+          "석출",
+          "산화"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자를 얻는 반응이 환원, 잃는 반응이 산화입니다. ‘산화=잃음, 환원=얻음’으로 기억하세요."
+      },
+      {
+        "id": "d3q36",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전자를 잃는 반응의 이름은?",
+        "options": [
+          "중화",
+          "석출",
+          "산화",
+          "환원"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자를 잃는 반응이 산화입니다. 전자는 (−) 전하 덩어리라 잃으면 (+) 전하가 남습니다."
+      },
+      {
+        "id": "d3q37",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금액에서 은 이온이 시안화 이온과 묶여 헤엄치는 형태는?",
+        "options": [
+          "Ni²⁺",
+          "[Ag(CN)₂]⁻",
+          "AgCl",
+          "AgNO₃"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기 은도금액 속 은은 Ag⁺ 상태로, 정확히는 시안화 이온과 묶여 [Ag(CN)₂]⁻로 녹아 헤엄칩니다."
+      },
+      {
+        "id": "d3q38",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈 도금액에서 Ni²⁺에게 전자 2개를 내놓는 것은?",
+        "options": [
+          "정류기",
+          "환원제",
+          "양극",
+          "은판"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈에서는 환원제가 Ni²⁺에게 전자 2개를 건네 Ni 금속으로 만듭니다."
+      },
+      {
+        "id": "d3q39",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "은도금액 정기 액 분석에서 관리하는 농도는?",
+        "options": [
+          "Fe 농도",
+          "황산 농도",
+          "염소 농도",
+          "Ag 농도"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기 은도금액은 정기 액 분석으로 Ag 농도를 확인하고 금속 보충 기록을 남깁니다."
+      },
+      {
+        "id": "d3q40",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈액 정기 액 분석에서 관리하는 농도는?",
+        "options": [
+          "Ni·차아인산 농도",
+          "질산 농도",
+          "Ag 농도",
+          "Cu 농도"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈액에서는 Ni와 차아인산 농도를 정기 액 분석으로 관리합니다."
+      },
+      {
+        "id": "d3q41",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 Ni 보충과 함께 확인해야 하는 것은?",
+        "options": [
+          "pH",
+          "정류기 전압",
+          "로딩바",
+          "은판 무게"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈은 Ni 보충과 pH를 함께 확인해야 합니다."
+      },
+      {
+        "id": "d3q42",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금이 잘 되려면 ① 도금액에 금속 이온이 충분히 있고 ② 무엇을 계속할 수 있어야 하는가?",
+        "options": [
+          "전자를 계속 공급할 수 있어야 한다",
+          "도금액의 색을 바꾸어야 한다",
+          "양성자를 공급해야 한다",
+          "중성자를 늘려야 한다"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금이 잘 되려면 ① 금속 이온이 충분히 있고 ② 전자를 계속 공급할 수 있어야 합니다."
+      },
+      {
+        "id": "d3q43",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 전자를 제품 쪽으로 밀어 넣는 장치는?",
+        "options": [
+          "정류기",
+          "여과기",
+          "환원제",
+          "은판"
+        ],
+        "answerIndex": 0,
+        "explanation": "정류기로 전기를 걸어 제품(음극) 쪽으로 전자를 밀어 넣습니다."
+      },
+      {
+        "id": "d3q44",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "구리 이온 중 수용액에서 더 안정한 것은?",
+        "options": [
+          "Cu²⁺",
+          "둘 다 같다",
+          "Cu⁺",
+          "Cu³⁺"
+        ],
+        "answerIndex": 0,
+        "explanation": "구리는 바깥 전자 1개만 떼면 Cu⁺지만, 수용액에서는 2개를 내놓아 Cu²⁺가 더 안정합니다."
+      },
+      {
+        "id": "d3q45",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "Ag⁺는 은 원자가 바깥 전자를 몇 개 내어주고 들어온 것인가?",
+        "options": [
+          "3개",
+          "0개",
+          "1개",
+          "2개"
+        ],
+        "answerIndex": 2,
+        "explanation": "Ag⁺는 ‘바깥 전자를 하나 내어주고 들어온 은’입니다. 은은 바깥 전자가 1개라 Ag⁺가 되기 쉽습니다."
+      },
+      {
+        "id": "d3q46",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "‘원자가 전자’라고도 부르는 것은?",
+        "options": [
+          "최외각 전자",
+          "중성자",
+          "원자핵",
+          "양성자"
+        ],
+        "answerIndex": 3,
+        "explanation": "최외각 전자는 ‘원자가 전자’라고도 부르며, 바깥층에서 도금 반응에 실제로 드나드는 전자입니다."
+      },
+      {
+        "id": "d3q47",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 제품(음극)으로 밀려 들어간 전자를 받는 것은?",
+        "options": [
+          "은판의 은 원자",
+          "정류기 본체",
+          "환원제",
+          "도금액 속 Ag⁺ 계열 이온"
+        ],
+        "answerIndex": 3,
+        "explanation": "제품 쪽으로 전자를 밀어 넣으면 도금액 속 Ag⁺ 계열 이온이 전자를 받아 중성 Ag로 돌아와 표면에 달라붙습니다."
+      },
+      {
+        "id": "d3q48",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 전자가 밀려 들어가는 극은?",
+        "options": [
+          "정류기 본체",
+          "도금액 속 이온",
+          "은판(양극)",
+          "제품(음극)"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기 은도금에서는 제품(음극) 쪽으로 전자를 밀어 넣어 은 이온이 은 금속으로 돌아와 달라붙게 합니다."
+      },
+      {
+        "id": "d3q49",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다음 중 최외각 전자가 3개인 금속은?",
+        "options": [
+          "은(Ag)",
+          "나트륨(Na)",
+          "염소(Cl)",
+          "알루미늄(Al)"
+        ],
+        "answerIndex": 3,
+        "explanation": "알루미늄은 전자 13개(2+8+3)로 바깥 전자가 3개입니다. 나트륨·은은 1개, 염소는 7개입니다."
+      },
+      {
+        "id": "d3q50",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액에 금속 이온이 충분히 있어야 하는 이유로 가장 알맞은 것은?",
+        "options": [
+          "전자를 받아 금속이 되어 표면에 달라붙을 재료이기 때문",
+          "도금액 색을 예쁘게 하려고",
+          "전류를 막으려고",
+          "도금액 온도를 낮추려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "금속 이온은 전자를 받아 중성 금속으로 돌아와 표면에 달라붙는 재료입니다. 이온이 부족하면 도금이 잘 되지 않습니다."
+      },
+      {
+        "id": "d3q51",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 Ni²⁺가 Ni로 바뀐 뒤 반응이 계속 이어지는 곳은?",
+        "options": [
+          "은판 표면",
+          "정류기 안",
+          "도금액 바닥",
+          "Ni 금속이 된 표면 위"
+        ],
+        "answerIndex": 3,
+        "explanation": "Ni²⁺가 환원제에게서 전자 2개를 받아 Ni 금속이 되고, 그 표면 위에서 반응이 계속 이어집니다."
+      },
+      {
+        "id": "d3q52",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기도금의 ‘심장’이라고 하는 짝은?",
+        "options": [
+          "탈지와 산세",
+          "여과와 교반",
+          "산화와 환원의 짝",
+          "양성자와 중성자의 짝"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자를 얻는 환원과 잃는 산화, 이 둘의 짝이 전기도금의 심장입니다."
+      },
+      {
+        "id": "d3q53",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액 속 Ag⁺가 전자를 받는 반응은?",
+        "options": [
+          "환원",
+          "산화",
+          "중화",
+          "증발"
+        ],
+        "answerIndex": 0,
+        "explanation": "전자를 얻는 반응은 환원입니다. Ag⁺는 전자를 받아 중성 은 금속으로 돌아옵니다."
+      },
+      {
+        "id": "d3q54",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "금속이 전자를 잃어 이온으로 녹아 나가는 반응은?",
+        "options": [
+          "환원",
+          "산화",
+          "증발",
+          "석출"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자를 잃는 반응은 산화입니다. 전자는 (−) 전하 덩어리라 잃으면 (+) 전하가 남습니다."
+      },
+      {
+        "id": "d3q55",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액 속 금속 이온 농도를 확인하는 방법으로 가장 알맞은 것은?",
+        "options": [
+          "정기 액 분석을 한다",
+          "온도만 잰다",
+          "아무 확인 없이 둔다",
+          "눈으로 색만 본다"
+        ],
+        "answerIndex": 0,
+        "explanation": "현장에서는 정기 액 분석(은도금액 Ag 농도, 무전해 니켈액 Ni·차아인산 농도)으로 이온을 관리합니다."
+      },
+      {
+        "id": "d3q56",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "제품 표면에 은이 달라붙으려면 도금액에 무엇이 있어야 하는가?",
+        "options": [
+          "기름",
+          "모래",
+          "금속 이온(Ag⁺)",
+          "중성자"
+        ],
+        "answerIndex": 2,
+        "explanation": "도금액 속 금속 이온(Ag⁺)이 전자를 받아 중성 금속이 되어 제품 표면에 달라붙습니다."
+      },
+      {
+        "id": "d3q57",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다음 중 전자를 받아 음이온이 되기 쉬운 원소로만 묶인 것은?",
+        "options": [
+          "알루미늄·은",
+          "나트륨·알루미늄",
+          "은·구리",
+          "염소·산소"
+        ],
+        "answerIndex": 3,
+        "explanation": "최외각 전자가 많은(5~7개) 염소·산소는 전자를 받아 음이온(−)이 되기 쉽습니다. 나트륨·알루미늄·은·구리는 양이온이 되기 쉽습니다."
+      },
+      {
+        "id": "d3q58",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "나트륨(Na) 원자의 전자 배치를 바르게 나타낸 것은?",
+        "options": [
+          "2·8·1",
+          "2·8·8",
+          "2·8",
+          "2·7·2"
+        ],
+        "answerIndex": 0,
+        "explanation": "나트륨은 전자 11개가 1층 2 + 2층 8 + 3층 1로 채워집니다. 바깥 전자가 1개뿐이라 1개를 내어 Na⁺가 되기 쉽습니다."
+      },
+      {
+        "id": "d3q59",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 은 이온이 환원되어 실제로 달라붙는 곳은?",
+        "options": [
+          "정류기 안",
+          "제품 표면",
+          "여과기 안",
+          "은판 표면"
+        ],
+        "answerIndex": 1,
+        "explanation": "도금액 속 은 이온이 제품(음극) 표면에서 전자를 받아 중성 은 금속이 되어 달라붙습니다."
+      },
+      {
+        "id": "d3q60",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "알루미늄(Al)이 5개를 받는 대신 3개를 내어주는 까닭으로 가장 알맞은 것은?",
+        "options": [
+          "3개를 내주면 아래층 8개가 바깥층이 되어 안정해지기 때문",
+          "전자를 내주면 음이온이 되기 때문",
+          "5개 받는 편이 훨씬 쉬워서",
+          "바깥 전자가 7개라서"
+        ],
+        "answerIndex": 0,
+        "explanation": "알루미늄은 2+8+3으로 바깥 전자가 3개뿐입니다. 5개를 받는 대신 3개를 내어주면 아래층 8개가 바깥층이 되어 안정해지고 Al³⁺가 됩니다."
+      },
+      {
+        "id": "d3q61",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "염소(Cl, 2+8+7)가 7개를 내어주기보다 1개를 받는 쪽이 압도적으로 쉽다. 그 이유는?",
+        "options": [
+          "전자를 받으면 양성자가 되기 때문",
+          "7개를 한꺼번에 내주는 것이 더 쉬워서",
+          "만석까지 딱 1개만 모자라기 때문",
+          "바깥 전자가 1개라서"
+        ],
+        "answerIndex": 2,
+        "explanation": "염소는 바깥층이 7개로, 8개 만석까지 딱 1개가 모자랍니다. 그래서 1개를 받아 Cl⁻가 되기 쉽습니다."
+      },
+      {
+        "id": "d3q62",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금액에서 시안화 이온과 묶여 [Ag(CN)₂]⁻로 있던 은이 제품에서 전자를 받으면?",
+        "options": [
+          "시안화 이온이 은으로 변한다",
+          "은이 도금액 밖으로 증발한다",
+          "Ag²⁺가 된다",
+          "전자를 받아 중성 Ag 금속으로 돌아와 제품 표면에 달라붙는다"
+        ],
+        "answerIndex": 3,
+        "explanation": "정류기로 전자를 밀어 넣으면 [Ag(CN)₂]⁻의 Ag⁺ 계열 이온이 전자를 받아 중성 금속 Ag로 돌아와 표면에 달라붙습니다."
+      },
+      {
+        "id": "d3q63",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금이 잘 되려면 ① 금속 이온이 충분하고 ② 전자를 계속 공급해야 한다. 두 가지가 모두 필요한 까닭은?",
+        "options": [
+          "이온은 온도를 맞추는 데만 필요하고 전자는 상관없기 때문",
+          "전자는 이온을 녹이는 데만 쓰이기 때문",
+          "둘 다 도금액 색을 맞추기 위한 것이다",
+          "이온이 재료이고, 전자가 있어야 이온이 중성 금속으로 바뀌어 달라붙기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "금속 이온은 달라붙을 재료이고, 전자를 받아야 중성 금속으로 바뀌어 표면에 붙습니다. 그래서 둘 다 필요합니다."
+      },
+      {
+        "id": "d3q64",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 Ni²⁺가 Ni 금속이 된 뒤에도 반응이 계속 이어지는 까닭은?",
+        "options": [
+          "Ni²⁺가 환원제에게서 전자 2개를 받아 Ni 금속이 되고, 그 Ni 표면 위에서 반응이 계속 이어지기 때문",
+          "도금액이 얼기 때문",
+          "정류기가 계속 전자를 밀어 주기 때문",
+          "은판이 전자를 공급하기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈은 Ni²⁺가 환원제에게서 전자 2개를 받아 Ni 금속이 되고, 그 표면 위에서 반응이 계속 이어집니다."
+      },
+      {
+        "id": "d3q65",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "Ag⁺와 Ni²⁺가 만들어지는 과정을 바르게 짝지은 것은?",
+        "options": [
+          "Ag는 전자 1개를 얻어 Ag⁺, Ni는 전자 2개를 얻어 Ni²⁺",
+          "Ag는 전자 2개를 잃어 Ag⁺, Ni는 전자 1개를 잃어 Ni²⁺",
+          "Ag는 전자 1개를 잃어 Ag⁺, Ni는 전자 2개를 잃어 Ni²⁺",
+          "Ag와 Ni 모두 전자를 1개씩 받아 양이온이 된다"
+        ],
+        "answerIndex": 2,
+        "explanation": "은은 바깥 전자 1개를 잃어 Ag⁺가 되고, 니켈은 전자 2개를 잃어 Ni²⁺가 됩니다."
+      },
+      {
+        "id": "d3q66",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "금속이 전자를 잘 내어주는 두 가지 이유 중 ‘내주는 게 수지가 맞다’는 뜻은?",
+        "options": [
+          "바깥 전자가 5~7개라 받을 수가 없어서",
+          "바깥 전자가 핵에 아주 세게 잡혀 있어서",
+          "양성자가 없어서",
+          "바깥 전자가 1~3개로 적어 빈자리를 채우기보다 내어주는 편이 쉽고 에너지가 덜 들기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "바깥 전자가 1~3개로 적으면 8개 만석까지 채우려면 에너지가 많이 들지만, 가진 전자를 내어주면 바로 아래층이 만석이 되어 편안해집니다."
+      },
+      {
+        "id": "d3q67",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "은은 전자가 47개나 되는데도 Ag⁺가 되기 쉬운 까닭은?",
+        "options": [
+          "전자 47개가 모두 바깥층에 있어서",
+          "원자핵이 없어서",
+          "바깥층 전자가 7개라서",
+          "5겹 껍질 중 가장 바깥층에 전자가 1개뿐이라"
+        ],
+        "answerIndex": 3,
+        "explanation": "은은 2·8·18·18·1로 5겹 껍질이지만 가장 바깥층에 전자가 1개뿐입니다. 그래서 전자 1개를 내어 Ag⁺가 되기 쉽습니다."
+      },
+      {
+        "id": "d3q68",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "현장에서 버닝·거친 도금·도금 속도 저하가 보이면 가장 먼저 의심하고 확인할 것은?",
+        "options": [
+          "제품의 무게",
+          "로딩바의 길이",
+          "정류기의 색깔",
+          "도금액 금속 이온 부족 — 정기 액 분석과 금속 보충"
+        ],
+        "answerIndex": 3,
+        "explanation": "버닝·거친 도금·도금 속도 저하는 금속 이온 부족 신호입니다. 액 분석으로 농도를 확인하고 금속을 보충해야 합니다."
+      },
+      {
+        "id": "d3q69",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "산화와 환원을 바르게 짝지은 것은?",
+        "options": [
+          "산화=중성자 얻음, 환원=양성자 잃음",
+          "산화=전자를 얻음, 환원=전자를 잃음",
+          "산화=전자를 잃음, 환원=전자를 잃음",
+          "산화=전자를 잃음, 환원=전자를 얻음"
+        ],
+        "answerIndex": 3,
+        "explanation": "전자를 잃는 반응이 산화, 전자를 얻는 반응이 환원입니다. ‘산화=잃음, 환원=얻음’으로 기억하세요."
+      },
+      {
+        "id": "d3q70",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "Ag⁺와 Ni²⁺가 중성 금속이 되려면 각각 전자를 몇 개 받아야 하는가?",
+        "options": [
+          "Ag⁺ 1개, Ni²⁺ 2개",
+          "Ag⁺ 2개, Ni²⁺ 1개",
+          "둘 다 1개",
+          "둘 다 2개"
+        ],
+        "answerIndex": 0,
+        "explanation": "Ag⁺는 전자 1개를 잃어 (+) 1이 되었으니 1개, Ni²⁺는 전자 2개를 잃었으니 2개를 받아야 중성 금속이 됩니다."
+      },
+      {
+        "id": "d3q71",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "알루미늄이 전자 3개를 잃으면 Al³⁺가 된다. 전하 균형으로 바르게 설명한 것은?",
+        "options": [
+          "전자 3개를 잃으면 (−) 전하가 3개 늘어난다",
+          "전자 3개를 잃으면 중성자가 3개 생긴다",
+          "(−) 전하 3개가 빠지므로 (+) 전하 3개가 남는다",
+          "전자를 잃으면 전하가 0이 된다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자는 (−) 전하를 띱니다. (−) 3개가 빠지면 (+) 전하가 3개 남아 Al³⁺가 됩니다."
+      },
+      {
+        "id": "d3q72",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "염소(2+8+7)와 산소(2+6)를 비교한 것으로 가장 알맞은 것은?",
+        "options": [
+          "둘 다 전자를 받지 않는다",
+          "염소는 2개, 산소는 1개를 받는다",
+          "둘 다 전자를 내어 양이온이 된다",
+          "둘 다 전자를 받아 음이온이 되며, 염소는 1개, 산소는 2개를 받는다"
+        ],
+        "answerIndex": 3,
+        "explanation": "염소는 1개를 받아 Cl⁻, 산소는 2개를 받아 O²⁻가 됩니다. 둘 다 전자를 받아 음이온이 됩니다."
+      },
+      {
+        "id": "d3q73",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "옥텟 규칙에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "만석이 아닌 원자는 전자를 주거나 받아 만석에 가까워지려 한다",
+          "바깥층 전자가 8개로 꽉 찼을 때 가장 안정하다",
+          "바깥층 전자가 1개일 때 가장 안정하다",
+          "1층뿐인 원자는 2개일 때 만석이다"
+        ],
+        "answerIndex": 2,
+        "explanation": "원자는 바깥층 전자가 8개(1층뿐이면 2개)로 꽉 찼을 때 가장 안정합니다. 1개일 때가 가장 불안정합니다."
+      },
+      {
+        "id": "d3q74",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전자를 주고받은 뒤 전하에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "전자를 잃으면 (+) 전하가 남는다",
+          "전자는 (−) 전하를 띤다",
+          "전자를 잃으면 (−) 전하가 남는다",
+          "전자를 얻으면 (−) 전하가 늘어난다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자는 (−) 전하를 띠므로 전자를 잃으면 (−)를 잃고 (+) 전하가 남습니다."
+      },
+      {
+        "id": "d3q75",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "원소가 이온이 되는 과정에 대한 설명으로 옳은 것은?",
+        "options": [
+          "금속 원자는 전자를 받아 음이온이 되기 쉽다",
+          "비금속 원자는 전자를 내어주어 양이온이 되기 쉽다",
+          "전자를 잃으면 음이온, 얻으면 양이온이 된다",
+          "금속 원자는 전자를 내어주어 양이온이 되기 쉽다"
+        ],
+        "answerIndex": 3,
+        "explanation": "최외각 전자가 적은(1~3개) 금속 원자는 전자를 내어주어 양이온(+)이 되기 쉽고, 최외각 전자가 많은(5~7개) 비금속 원자는 전자를 받아 음이온(−)이 되기 쉽습니다."
+      },
+      {
+        "id": "d3q76",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "구리 이온에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "구리 모재가 녹아 나갈 때 Cu²⁺가 만들어지곤 한다",
+          "수용액에서는 Cu²⁺가 더 안정하다",
+          "구리는 바깥 전자 1개만 떼어 Cu⁺로만 존재한다",
+          "구리는 바깥 전자 1개(4s)와 안쪽 전자 1개(3d)를 함께 내놓아 Cu²⁺가 되는 경우가 많다"
+        ],
+        "answerIndex": 2,
+        "explanation": "구리는 바깥 전자 1개만 떼면 Cu⁺지만, 수용액에서는 2개를 내놓아 Cu²⁺가 더 안정합니다. 구리 모재가 녹아 나갈 때 만들어지는 이온도 Cu²⁺입니다."
+      },
+      {
+        "id": "d3q77",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "옥텟 규칙의 예외(1층만 있는 원자)에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "헬륨·네온·아르곤 같은 비활성 기체는 이미 바깥층이 만석이다",
+          "1층만 있는 원자는 바깥층 전자가 2개일 때 만석이다",
+          "헬륨은 1층이 2개로 만석이다",
+          "1층뿐인 원자는 바깥층 전자가 8개여야 안정하다"
+        ],
+        "answerIndex": 3,
+        "explanation": "1층뿐인 원자는 2개로 만석일 때 가장 안정합니다. 8개는 2층부터의 이야기입니다."
+      },
+      {
+        "id": "d3q78",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금액 속 금속 이온이 부족할 때 나타나는 현상으로 옳지 않은 것은?",
+        "options": [
+          "버닝이 생기기 쉽다",
+          "광택이 좋아지고 두께가 균일해진다",
+          "거친 도금이 생긴다",
+          "도금 속도가 저하된다"
+        ],
+        "answerIndex": 1,
+        "explanation": "금속 이온이 부족하면 버닝·거친 도금·도금 속도 저하가 나타납니다. 광택이 좋아지고 두께가 균일해지는 것은 금속 이온이 충분할 때의 좋은 예입니다."
+      },
+      {
+        "id": "d3q79",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금액 속 Ag⁺가 제품 표면에서 전자를 받아 Ag가 되는 과정에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "전자를 잃는 환원 반응이며 도금액으로 녹아 나간다",
+          "전자를 받는 산화 반응이며 가스가 된다",
+          "전자를 받는 환원 반응이며 중성 은 금속이 되어 제품 표면에 달라붙는다",
+          "전자를 잃는 산화 반응이며 은 이온으로 바뀐다"
+        ],
+        "answerIndex": 2,
+        "explanation": "Ag⁺가 전자를 받는 것은 환원 반응입니다. 중성 은 금속(Ag)으로 돌아와 제품 표면에 달라붙습니다."
+      },
+      {
+        "id": "d3q80",
+        "day": 3,
+        "topic": "최외각 전자·옥텟",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "구리가 Cu²⁺가 될 때 잃는 전자 수와 그 전하를 바르게 짝지은 것은?",
+        "options": [
+          "전자 2개를 얻고 (−) 2 전하",
+          "전자 3개를 잃고 (+) 3 전하",
+          "전자 2개를 잃고 (+) 2 전하",
+          "전자 1개를 잃고 (+) 1 전하"
+        ],
+        "answerIndex": 2,
+        "explanation": "구리는 바깥 전자 1개(4s)와 안쪽 전자 1개(3d)를 함께 내놓아 전자 2개를 잃고 Cu²⁺((+) 2 전하)가 됩니다."
       }
     ]
   },
@@ -2061,6 +4026,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은 원자(Ag)가 전자 1개를 내어주면 어떤 이온이 되는가?",
         "options": [
           "Ag⁻",
@@ -2076,6 +4042,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "Cu²⁺의 위첨자 ‘2+’가 뜻하는 것은?",
         "options": [
           "중성자 2개를 잃었다",
@@ -2091,6 +4058,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은 도금액에 전기를 걸었을 때 은 이온(Ag⁺)은 어느 쪽으로 이동하는가?",
         "options": [
           "양쪽으로 골고루 멈춰 있는다",
@@ -2106,6 +4074,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전해질(electrolyte)에 대한 설명으로 가장 알맞은 것은?",
         "options": [
           "산소만 녹아 있는 순수한 물",
@@ -2121,6 +4090,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금액 속 금속 이온(Ag⁺ 등) 농도가 떨어지면 나타나기 쉬운 현상은?",
         "options": [
           "도금 속도가 빨라지고 광택이 좋아진다",
@@ -2136,6 +4106,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전자를 잃어 (+) 전하를 띤 이온을 부르는 말은?",
         "options": [
           "음이온(anion)",
@@ -2151,6 +4122,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전자를 받아 (−) 전하를 띤 이온을 부르는 말은?",
         "options": [
           "원자핵",
@@ -2166,6 +4138,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "니켈이 Ni²⁺가 될 때 전자 몇 개를 내어주는가?",
         "options": [
           "4개",
@@ -2181,6 +4154,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알루미늄이 만드는 대표 양이온은?",
         "options": [
           "Al³⁺",
@@ -2196,6 +4170,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "수산화 이온(OH⁻)은 어떤 이온인가?",
         "options": [
           "금속 양이온",
@@ -2211,6 +4186,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "시안화 이온의 화학식은?",
         "options": [
           "OH⁻",
@@ -2226,6 +4202,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "[Ag(CN)₂]⁻ 착이온의 전체 전하를 바르게 계산한 것은?",
         "options": [
           "Ag⁺(+2) + CN⁻(−1) = +1",
@@ -2241,6 +4218,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "순수한 물과 도금액의 전기 전도성을 비교한 것으로 바르게 설명한 것은?",
         "options": [
           "순수한 물은 전기가 거의 안 통하고, 금속염이 녹은 도금액은 이온이 있어 전기가 통한다",
@@ -2256,6 +4234,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전기를 건 도금액에서 음이온이 움직이는 방향은?",
         "options": [
           "(−)극 쪽으로 간다",
@@ -2271,6 +4250,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은도금액에서 실제로 존재하는 은의 모습에 가장 가까운 것은?",
         "options": [
           "산소 가스",
@@ -2286,6 +4266,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금액 속 이온이 부족할 때 생기기 쉬운 문제로 가장 알맞은 것은?",
         "options": [
           "이온이 저절로 새로 생긴다",
@@ -2301,6 +4282,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "교반(도금액을 계속 움직여 주는 것)이 약할 때 생기기 쉬운 문제는?",
         "options": [
           "제품 표면에 금속 이온 공급이 부족해 핀홀 등 불량이 생기기 쉽다",
@@ -2316,6 +4298,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "교반이 너무 셀 때 생기기 쉬운 문제는?",
         "options": [
           "도금액이 완전히 맑아진다",
@@ -2331,6 +4314,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "현장에서 도금액의 금속 이온 농도를 유지하는 방법으로 가장 알맞은 것은?",
         "options": [
           "물만 계속 부어 묽게 한다",
@@ -2346,6 +4330,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "황산 이온(SO₄²⁻)처럼 여러 원자가 한 팀이 된 이온을 부르는 말은?",
         "options": [
           "비전해질",
@@ -2361,6 +4346,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "소금(NaCl)이 물에 녹으면 어떻게 되는가?",
         "options": [
           "(+) 양이온과 (−) 음이온이 뿔뿔이 흩어져 물속을 헤엄친다",
@@ -2376,6 +4362,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금액 속에서 전류가 흐르는 까닭은?",
         "options": [
           "양성자가 도금액 밖으로 나가기 때문",
@@ -2391,6 +4378,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "은도금액에 있는 [Ag(CN)₂]⁻가 음극(제품)에서 전자를 받아 금속이 되는 과정을 바르게 설명한 것은?",
         "options": [
           "Ag⁺가 전자를 잃고 사라진다",
@@ -2406,6 +4394,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기 은도금의 극성 연결로 바른 것은?",
         "options": [
           "극성은 상관없다",
@@ -2421,6 +4410,7 @@ window.PLATING_LESSONS = [
         "day": 4,
         "topic": "양이온·음이온·전해질",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금액의 온도·pH를 기록하는 이유로 가장 알맞은 것은?",
         "options": [
           "도금 품질과 이온 상태가 온도·pH에 민감해 변화를 빨리 알아차리기 위해서",
@@ -2430,6 +4420,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 0,
         "explanation": "도금액의 온도·pH는 이온 상태와 도금 품질을 좌우합니다. 매일 기록해 두면 이상을 빨리 찾아낼 수 있어요."
+      },
+      {
+        "id": "d4q26",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "이온(ion)을 가장 잘 설명한 것은?",
+        "options": [
+          "전기를 띤 알갱이(원자 또는 원자 덩어리)",
+          "전자만 있는 입자",
+          "중성자 덩어리",
+          "전기를 띠지 않는 원자"
+        ],
+        "answerIndex": 0,
+        "explanation": "전자를 주거나 받아 균형이 깨지면 전기를 띠게 되는데, 이렇게 전기를 띤 원자(또는 원자 덩어리)를 이온이라고 부릅니다."
+      },
+      {
+        "id": "d4q27",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전자를 잃거나 얻어 전기를 띤 원자(또는 원자 덩어리)가 생기는 까닭은?",
+        "options": [
+          "중성자가 늘어나서",
+          "원자핵이 사라져서",
+          "옥텟 규칙 때문에 전자를 주거나 받아 균형이 깨져서",
+          "양성자 수가 바뀌어서"
+        ],
+        "answerIndex": 2,
+        "explanation": "평소 원자는 양성자 수와 전자 수가 같아 중성입니다. 옥텟 규칙 때문에 전자를 남에게 주거나 받으면 이 균형이 깨져 전기를 띠게 되고, 이를 이온이라고 부릅니다."
+      },
+      {
+        "id": "d4q28",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전자를 잃으면 드는 ‘티켓’은?",
+        "options": [
+          "중성자 티켓",
+          "(−) 티켓",
+          "0 티켓",
+          "(+) 티켓"
+        ],
+        "answerIndex": 3,
+        "explanation": "전자는 (−) 성질을 띱니다. 전자를 잃으면 (−)를 잃고 (+) 티켓을 들게 됩니다."
+      },
+      {
+        "id": "d4q29",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전자를 얻으면 드는 ‘티켓’은?",
+        "options": [
+          "(+) 티켓",
+          "(−) 티켓",
+          "0 티켓",
+          "양성자 티켓"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자를 얻으면 (−) 성질이 하나 늘어 (−) 티켓을 듭니다. 그래서 음이온이 됩니다."
+      },
+      {
+        "id": "d4q30",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "현장에서 말하는 ‘도금액(plating bath)’은 화학적으로 무엇과 같은가?",
+        "options": [
+          "순수한 물",
+          "고체 금속",
+          "전해질",
+          "절연 액체"
+        ],
+        "answerIndex": 2,
+        "explanation": "물에 녹아 이온으로 나뉜 액체가 전해질이고, 현장에서 말하는 도금액이 바로 이것입니다."
+      },
+      {
+        "id": "d4q31",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "고체 상태의 소금(NaCl)에서 이온은 어떻게 있는가?",
+        "options": [
+          "전자만 남는다",
+          "중성자만 남는다",
+          "(+) 양이온과 (−) 음이온이 자석처럼 꽉 붙어 움직이지 못한다",
+          "물속을 자유롭게 헤엄친다"
+        ],
+        "answerIndex": 2,
+        "explanation": "고체 상태에서는 (+)와 (−) 이온이 자석처럼 꽉 붙어 있어 움직이지 못합니다. 물에 녹는 순간 뿔뿔이 흩어져 헤엄칩니다."
+      },
+      {
+        "id": "d4q32",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "전기 은도금조의 양극(+)에서 일어나는 대표적인 일은?",
+        "options": [
+          "물이 얼어붙는다",
+          "제품에 은이 달라붙는다",
+          "전자가 사라진다",
+          "은판이 녹아 양이온이 된다"
+        ],
+        "answerIndex": 3,
+        "explanation": "양극에서는 은판이 녹아 양이온이 되거나, 음이온이 산화 반응에 관여합니다. 제품에 은이 붙는 곳은 음극입니다."
+      },
+      {
+        "id": "d4q33",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "착이온을 자세히 배우는 회차는?",
+        "options": [
+          "6강",
+          "9강",
+          "11강",
+          "13강"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기 은도금액의 [Ag(CN)₂]⁻ 같은 착이온은 9강에서 자세히 배웁니다. 4강에서는 전체 전하를 합쳐 쓴다는 점만 기억하면 됩니다."
+      },
+      {
+        "id": "d4q34",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈액에서 Ni²⁺를 둘러싸고 차분히 녹아 있게 하는 것은?",
+        "options": [
+          "정류기",
+          "은판",
+          "로딩바",
+          "킬레이트제(금속 이온을 감싸는 분자)"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈액의 Ni²⁺는 킬레이트제(금속 이온을 감싸는 분자)에 둘러싸여 차분히 녹아 있습니다."
+      },
+      {
+        "id": "d4q35",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "금속 이온이 전자를 받는 순간 무엇으로 바뀌는가?",
+        "options": [
+          "전해질",
+          "금속 피막",
+          "중성자",
+          "양성자"
+        ],
+        "answerIndex": 1,
+        "explanation": "어느 쪽이든 금속이 이온 상태로 녹아 있다가 전자를 받는 순간 금속 피막으로 바뀝니다."
+      },
+      {
+        "id": "d4q36",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "제품 표면에 금속 이온이 끊임없이 공급되게 도금액을 계속 움직여 주는 것은?",
+        "options": [
+          "액 분석",
+          "정류기",
+          "교반",
+          "여과"
+        ],
+        "answerIndex": 2,
+        "explanation": "현장에서는 교반으로 도금액을 계속 움직여 제품 표면에 금속 이온이 끊임없이 공급되게 합니다."
+      },
+      {
+        "id": "d4q37",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "현장에서 교반을 하는 방법으로 알맞은 것은?",
+        "options": [
+          "도금액을 얼린다",
+          "전원을 끈다",
+          "공기 또는 액순환",
+          "은판을 꺼낸다"
+        ],
+        "answerIndex": 2,
+        "explanation": "교반은 공기 또는 액순환으로 합니다. 세기와 위치가 중요합니다."
+      },
+      {
+        "id": "d4q38",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "SO₄²⁻의 ‘2−’가 뜻하는 것은?",
+        "options": [
+          "원자 2개가 있다는 뜻",
+          "양성자가 2개 많다는 뜻",
+          "전하가 없다는 뜻",
+          "팀 전체가 전자 2개를 더 가진 것"
+        ],
+        "answerIndex": 3,
+        "explanation": "이온의 전하 숫자는 잃거나 얻은 전자 수입니다. SO₄²⁻는 팀 전체 기준으로 전자 2개를 더 가진 것입니다."
+      },
+      {
+        "id": "d4q39",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "[Ag(CN)₂]⁻에서 은(Ag)이 띠는 전하는?",
+        "options": [
+          "−1",
+          "0",
+          "+2",
+          "+1"
+        ],
+        "answerIndex": 3,
+        "explanation": "[Ag(CN)₂]⁻는 Ag⁺(+1) 하나와 CN⁻(−1) 둘이 묶인 착이온입니다. 은은 Ag⁺ 상태입니다."
+      },
+      {
+        "id": "d4q40",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "[Ag(CN)₂]⁻에 들어 있는 시안화 이온(CN⁻)의 개수는?",
+        "options": [
+          "2개",
+          "1개",
+          "3개",
+          "0개"
+        ],
+        "answerIndex": 0,
+        "explanation": "Ag⁺ 하나에 CN⁻ 두 개가 양쪽에서 붙어 [Ag(CN)₂]⁻가 됩니다. (+1) + (−2) = −1입니다."
+      },
+      {
+        "id": "d4q41",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "이온의 전하 숫자가 뜻하는 것은?",
+        "options": [
+          "잃거나 얻은 전자 수",
+          "중성자 수",
+          "도금 두께",
+          "온도"
+        ],
+        "answerIndex": 0,
+        "explanation": "이온의 전하 숫자 = 잃거나 얻은 전자 수입니다. Cu²⁺는 전자 2개를 잃은 것입니다."
+      },
+      {
+        "id": "d4q42",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액 속 이온이 부족하면 액의 무엇이 떨어지는가?",
+        "options": [
+          "전도성",
+          "무게",
+          "색",
+          "온도"
+        ],
+        "answerIndex": 0,
+        "explanation": "이온이 부족하면 액의 전도성이 떨어져 도금이 느려지고, 전류가 한쪽으로 쏠려 버닝이 생기기 쉽습니다."
+      },
+      {
+        "id": "d4q43",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전류가 한쪽으로 쏠려 과하게 타서 거칠어지는 불량을 무엇이라고 하는가?",
+        "options": [
+          "버닝",
+          "변색",
+          "핀홀",
+          "거품"
+        ],
+        "answerIndex": 0,
+        "explanation": "전류가 한쪽으로 쏠려 거칠게 타는 불량이 버닝입니다. 이온 부족이나 접점 불량 때 생기기 쉽습니다."
+      },
+      {
+        "id": "d4q44",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "양이온이 제품 표면에서 전자를 받아 금속으로 바뀌어 달라붙는 현상을 무엇이라고 하는가?",
+        "options": [
+          "석출",
+          "증발",
+          "산화",
+          "여과"
+        ],
+        "answerIndex": 0,
+        "explanation": "양이온이 전자를 받아 중성 금속으로 바뀌어 제품 표면에 달라붙는 것을 석출이라고 합니다."
+      },
+      {
+        "id": "d4q45",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "여러 원자가 뭉친 다원자 이온(OH⁻, CN⁻, SO₄²⁻)의 전하는 어떻게 쓰는가?",
+        "options": [
+          "묶음 전체 전하를 합쳐서 쓴다",
+          "가장 큰 원자 하나의 전하만 쓴다",
+          "항상 0으로 쓴다",
+          "적지 않는다"
+        ],
+        "answerIndex": 0,
+        "explanation": "묶음으로 된 이온은 전체 전하를 합쳐서 씁니다. 예: [Ag(CN)₂]⁻ = Ag⁺ 1개 + CN⁻ 2개 = −1 전하."
+      },
+      {
+        "id": "d4q46",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전하가 +1인 이온의 올바른 표기는?",
+        "options": [
+          "Ag⁺",
+          "Ag+1",
+          "Ag⁻",
+          "Ag¹⁺"
+        ],
+        "answerIndex": 0,
+        "explanation": "숫자 1은 보통 생략해 Ag⁺처럼 씁니다. 위첨자 숫자는 내어준 전자 개수입니다."
+      },
+      {
+        "id": "d4q47",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다음 중 양이온(+)은?",
+        "options": [
+          "Ag⁺",
+          "SO₄²⁻",
+          "Cl⁻",
+          "OH⁻"
+        ],
+        "answerIndex": 0,
+        "explanation": "Ag⁺는 은 원자가 전자 1개를 잃어 (+)가 된 양이온입니다. Cl⁻·OH⁻·SO₄²⁻는 음이온입니다."
+      },
+      {
+        "id": "d4q48",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다음 중 음이온(−)은?",
+        "options": [
+          "CN⁻",
+          "Ag⁺",
+          "Cu²⁺",
+          "Ni²⁺"
+        ],
+        "answerIndex": 0,
+        "explanation": "CN⁻는 시안화 이온으로 (−) 전하를 띤 음이온입니다. Ag⁺·Cu²⁺·Ni²⁺는 금속 양이온입니다."
+      },
+      {
+        "id": "d4q49",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "순수한 물에 금속염이 녹아 이온이 생기면 어떻게 되는가?",
+        "options": [
+          "전기가 흐를 수 있다",
+          "전기가 전혀 통하지 않는다",
+          "이온이 다시 고체로 굳는다",
+          "물이 전해질이 아니게 된다"
+        ],
+        "answerIndex": 0,
+        "explanation": "순수한 물은 전기가 거의 안 통하지만, 금속염이 녹아 이온이 생기면 전기가 흐를 수 있습니다."
+      },
+      {
+        "id": "d4q50",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다음 중 한 원자로 된 이온은?",
+        "options": [
+          "Cl⁻",
+          "CN⁻",
+          "SO₄²⁻",
+          "OH⁻"
+        ],
+        "answerIndex": 0,
+        "explanation": "Cl⁻는 염소 원자 하나가 전자를 받아 된 이온입니다. OH⁻·CN⁻·SO₄²⁻는 여러 원자가 한 팀이 된 다원자 이온입니다."
+      },
+      {
+        "id": "d4q51",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액에 전기를 걸면 양이온이 몰려드는 극은?",
+        "options": [
+          "양쪽 모두",
+          "어느 쪽도 아니다",
+          "(−)극(음극, 제품)",
+          "(+)극(양극)"
+        ],
+        "answerIndex": 2,
+        "explanation": "(+) 전기를 띤 양이온은 반대 극성인 (−)극(음극, 제품)으로 끌려갑니다. (+)극으로 가는 것은 음이온입니다."
+      },
+      {
+        "id": "d4q52",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "양극(+)에서 음이온이 하는 일은?",
+        "options": [
+          "중성자가 된다",
+          "아무 일도 하지 않는다",
+          "전자를 받아 금속이 된다",
+          "산화 반응에 관여한다"
+        ],
+        "answerIndex": 3,
+        "explanation": "양극에서는 은판이 녹아 양이온이 되거나, 음이온이 산화 반응에 관여합니다."
+      },
+      {
+        "id": "d4q53",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액 속 은 이온이 제품 표면으로 몰려드는 까닭은?",
+        "options": [
+          "양이온이라 (−)극(음극, 제품)으로 끌려서",
+          "음이온이라 (+)극으로 끌려서",
+          "중성이라 움직이지 않아서",
+          "전자가 없어서"
+        ],
+        "answerIndex": 0,
+        "explanation": "은 이온은 (+) 양이온이라 반대 극성인 (−)극(음극, 제품)으로 끌려와 제품 표면에 몰립니다."
+      },
+      {
+        "id": "d4q54",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "양이온이 몰려들어 전자를 받고 금속으로 석출되는 곳은?",
+        "options": [
+          "양극의 은판",
+          "정류기 안",
+          "여과기 안",
+          "음극에 매단 제품 표면"
+        ],
+        "answerIndex": 3,
+        "explanation": "음극에 매단 제품 표면에 양이온(Ag⁺·Ni²⁺)이 몰려들어 전자를 받고 금속으로 석출됩니다."
+      },
+      {
+        "id": "d4q55",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "은도금액에 전기를 걸면 (−)극(제품)으로 몰려가는 이온은?",
+        "options": [
+          "중성자",
+          "전자",
+          "음이온(CN⁻ 등)",
+          "양이온(Ag⁺ 계열)"
+        ],
+        "answerIndex": 3,
+        "explanation": "은도금액에서는 양이온인 Ag⁺ 계열 이온이 (−)극(제품)으로 몰려들어 전자를 받고 은으로 석출됩니다."
+      },
+      {
+        "id": "d4q56",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "[Ag(CN)₂]⁻ 착이온이 띠는 전체 전하는?",
+        "options": [
+          "−2",
+          "+1",
+          "0",
+          "−1"
+        ],
+        "answerIndex": 3,
+        "explanation": "[Ag(CN)₂]⁻는 Ag⁺(+1) 하나와 CN⁻(−1) 둘이 묶여 (+1) + (−2) = −1 전하를 띱니다."
+      },
+      {
+        "id": "d4q57",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액 속에 이온이 많을수록 액의 전도성은?",
+        "options": [
+          "낮아진다",
+          "높아진다",
+          "변하지 않는다",
+          "항상 0이 된다"
+        ],
+        "answerIndex": 1,
+        "explanation": "이온이 부족하면 전도성이 떨어지고, 이온이 충분하면 전도성이 높아져 전류가 잘 흐릅니다."
+      },
+      {
+        "id": "d4q58",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액에서 음이온이 산화 반응에 관여하는 극은?",
+        "options": [
+          "(−)극(음극, 제품)",
+          "양쪽 모두",
+          "어느 쪽도 아니다",
+          "(+)극(양극)"
+        ],
+        "answerIndex": 3,
+        "explanation": "양극(+)에서는 은판이 녹아 양이온이 되거나, 음이온이 산화 반응에 관여합니다."
+      },
+      {
+        "id": "d4q59",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액에 전기를 걸었을 때 양이온과 음이온의 이동 방향을 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 (−)극으로 간다",
+          "둘 다 움직이지 않는다",
+          "양이온 → (+)극, 음이온 → (−)극",
+          "양이온 → (−)극(음극), 음이온 → (+)극(양극)"
+        ],
+        "answerIndex": 3,
+        "explanation": "(+) 전기를 띤 양이온은 반대 극성인 (−)극(음극)으로, (−) 음이온은 (+)극(양극)으로 줄지어 이동합니다."
+      },
+      {
+        "id": "d4q60",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "음극에 매단 제품 표면에서 일어나는 과정을 순서대로 바르게 설명한 것은?",
+        "options": [
+          "중성자가 제품에 달라붙는다",
+          "양이온(Ag⁺·Ni²⁺)이 몰려들어 전자를 받고 금속으로 석출된다",
+          "음이온이 몰려들어 전자를 잃고 금속이 된다",
+          "전자가 제품에서 도금액으로 나간다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기를 걸면 양이온이 (−)극(음극)인 제품 표면에 몰려들고, 전자를 받아 금속으로 석출되어 달라붙습니다."
+      },
+      {
+        "id": "d4q61",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액 속 이온이 부족할 때 일어나는 일의 연결로 가장 알맞은 것은?",
+        "options": [
+          "전도성이 떨어져 도금이 느려지고, 전류가 한쪽으로 쏠려 버닝이 생긴다",
+          "전도성이 높아져 도금이 빨라지고 광택이 좋아진다",
+          "이온이 저절로 새로 생겨 문제가 없다",
+          "전류가 흐르지 않아 두께가 두꺼워진다"
+        ],
+        "answerIndex": 0,
+        "explanation": "이온이 부족하면 액의 전도성이 떨어져 도금이 느려지고, 전류가 한쪽으로 쏠려 거칠게 타는 버닝이 생깁니다."
+      },
+      {
+        "id": "d4q62",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금액 속에서 전류가 흐르는 원리를 바르게 설명한 것은?",
+        "options": [
+          "양이온은 (+)극으로, 음이온은 (−)극으로 이동한다",
+          "양이온은 (−)극으로, 음이온은 (+)극으로 줄지어 이동한다",
+          "양성자가 도금액 밖으로 나간다",
+          "전자가 도금액 속을 따라 흐른다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전선 속은 전자가 전류를 나르지만, 도금액 속에서는 전자가 아니라 양이온(−극으로)과 음이온(+극으로)이 전류를 나릅니다."
+      },
+      {
+        "id": "d4q63",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈액에서 킬레이트제에 둘러싸여 녹아 있는 Ni²⁺가 전자를 받으면?",
+        "options": [
+          "그대로 이온으로 남는다",
+          "금속 니켈 피막으로 바뀐다",
+          "중성자가 된다",
+          "음이온이 된다"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ni²⁺는 킬레이트제에 둘러싸여 이온 상태로 녹아 있다가 전자를 받는 순간 금속 니켈 피막으로 바뀝니다."
+      },
+      {
+        "id": "d4q64",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금액의 [Ag(CN)₂]⁻와 무전해 니켈액의 Ni²⁺의 공통점으로 가장 알맞은 것은?",
+        "options": [
+          "둘 다 전자를 전혀 받지 않는다",
+          "둘 다 전기를 띠지 않는 중성 입자다",
+          "둘 다 금속이 이온 상태로 녹아 있고, 전자를 받는 순간 금속 피막으로 바뀐다",
+          "둘 다 고체 금속 덩어리다"
+        ],
+        "answerIndex": 2,
+        "explanation": "어느 쪽이든 금속이 이온 상태로 녹아 있다가 전자를 받는 순간 금속 피막으로 바뀝니다. 은이온은 착이온 [Ag(CN)₂]⁻로, Ni²⁺는 킬레이트제에 둘러싸여 있습니다."
+      },
+      {
+        "id": "d4q65",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "Cu²⁺와 SO₄²⁻의 전하 숫자가 뜻하는 것을 바르게 비교한 것은?",
+        "options": [
+          "Cu²⁺는 전자 2개를 얻은 것, SO₄²⁻는 전자 2개를 잃은 것",
+          "Cu²⁺는 전자 2개를 잃은 것, SO₄²⁻는 팀 전체가 전자 2개를 더 가진 것",
+          "둘 다 전자 2개를 잃은 것",
+          "둘 다 아무 전자도 주고받지 않은 것"
+        ],
+        "answerIndex": 1,
+        "explanation": "이온의 전하 숫자 = 잃거나 얻은 전자 수입니다. Cu²⁺는 전자를 2개 잃은 것이고, SO₄²⁻는 팀 전체 기준으로 전자 2개를 더 가진 것입니다."
+      },
+      {
+        "id": "d4q66",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "교반으로 제품 표면에 금속 이온을 끊임없이 공급해야 하는 이유는?",
+        "options": [
+          "도금액을 얼리려고",
+          "전류를 막으려고",
+          "은판을 없애려고",
+          "이온이 제품 표면에서 부족해지지 않게 하려고"
+        ],
+        "answerIndex": 3,
+        "explanation": "교반으로 도금액을 계속 움직여 제품 표면에 금속 이온이 끊임없이 공급되게 합니다. 약하면 이온 공급이 부족해 핀홀 등 불량이 생깁니다."
+      },
+      {
+        "id": "d4q67",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금 양극(+)에서 일어나는 일로 가장 알맞은 것은?",
+        "options": [
+          "전자가 도금액 밖으로 새어 나간다",
+          "물이 수소로 변해 사라진다",
+          "은판이 녹아 양이온이 되거나 음이온이 산화 반응에 관여한다",
+          "제품 표면에 은이 석출된다"
+        ],
+        "answerIndex": 2,
+        "explanation": "양극에서는 은판이 녹아 양이온이 되거나, 음이온이 산화 반응에 관여합니다. 제품에 은이 석출되는 곳은 음극입니다."
+      },
+      {
+        "id": "d4q68",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "고체 소금(NaCl)은 전기가 잘 통하지 않는데, 물에 녹이면 잘 통하는 까닭은?",
+        "options": [
+          "중성자가 이동하기 때문",
+          "물에 녹는 순간 (+)와 (−) 이온이 뿔뿔이 흩어져 전류를 나르기 때문",
+          "고체보다 물이 전자를 더 많이 만들기 때문",
+          "소금이 전자로 변하기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "고체 상태에서는 이온이 자석처럼 붙어 움직이지 못합니다. 물에 녹아 뿔뿔이 흩어지면 이온이 전류를 나르는 전해질이 됩니다."
+      },
+      {
+        "id": "d4q69",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "제품(음극) 표면에 금속이 쌓이는 원리를 가장 알맞게 설명한 것은?",
+        "options": [
+          "(+) 양이온이 (−)극으로 끌려가 전자를 받아 중성 금속으로 석출된다",
+          "(−) 음이온이 (−)극으로 끌려가 양성자가 된다",
+          "양이온이 (+)극으로 끌려가 전자를 잃는다",
+          "중성자가 전자를 받아 금속이 된다"
+        ],
+        "answerIndex": 0,
+        "explanation": "양이온은 반대 극성인 (−)극(음극)으로 끌려가 전자를 받고, 중성 금속으로 석출되어 제품 표면에 달라붙습니다."
+      },
+      {
+        "id": "d4q70",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "다음 이온의 전하와 잃거나 얻은 전자 수를 바르게 짝지은 것은?",
+        "options": [
+          "Cu²⁺=전자 2개 얻음, Al³⁺=전자 3개 얻음, O²⁻=전자 2개 잃음, Cl⁻=전자 1개 잃음",
+          "Cu²⁺=전자 1개 잃음, Al³⁺=전자 2개 잃음, O²⁻=전자 1개 얻음, Cl⁻=전자 2개 얻음",
+          "모두 전자를 잃는다",
+          "Cu²⁺=전자 2개 잃음, Al³⁺=전자 3개 잃음, O²⁻=전자 2개 얻음, Cl⁻=전자 1개 얻음"
+        ],
+        "answerIndex": 3,
+        "explanation": "이온의 전하 숫자 = 잃거나 얻은 전자 수입니다. 금속 양이온은 잃은 수, 비금속 음이온은 얻은 수만큼의 전하를 띱니다."
+      },
+      {
+        "id": "d4q71",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금액 교반이 약할 때와 너무 셀 때 생기기 쉬운 문제를 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 이온이 두 배로 늘어난다",
+          "둘 다 도금이 정지된다",
+          "약하면 거품·불균일, 세면 이온 공급 부족·핀홀",
+          "약하면 이온 공급 부족·핀홀, 세면 거품·불균일"
+        ],
+        "answerIndex": 3,
+        "explanation": "교반이 약하면 제품 표면에 금속 이온 공급이 부족해 핀홀 등 불량이 생기고, 세면 거품이 생기고 도금이 불균일해질 수 있습니다."
+      },
+      {
+        "id": "d4q72",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "은도금액과 무전해 니켈액에서 금속 이온 농도 분석·보충 주기로 관리하는 대상을 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 Cl",
+          "은도금액 Ag, 무전해 니켈액 Ni",
+          "은도금액 Ni, 무전해 니켈액 Ag",
+          "둘 다 Cu"
+        ],
+        "answerIndex": 1,
+        "explanation": "현장 실무 체크 ①입니다. 전기 은도금액은 Ag, 무전해 니켈액은 Ni의 금속 이온 농도를 분석·보충 주기로 관리합니다."
+      },
+      {
+        "id": "d4q73",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금액 속 이온의 이동에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "양이온은 (−)극(음극)으로 끌려간다",
+          "양이온은 (+)극으로 끌려간다",
+          "음이온은 (+)극(양극)으로 이동한다",
+          "전기를 걸면 양이온과 음이온이 각각 반대 극성으로 줄지어 이동한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "(+) 전기를 띤 양이온은 반대 극성인 (−)극(음극, 제품)으로 끌려갑니다. (+)극으로 가는 것은 (−) 음이온입니다."
+      },
+      {
+        "id": "d4q74",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전자를 주고받았을 때의 전하에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "전자를 잃으면 (−) 전하가 빠진다",
+          "전자를 잃어 (+)가 된 금속 이온은 (−)극으로 끌려간다",
+          "전자를 얻으면 (+) 티켓을 든다",
+          "전자를 얻으면 (−) 티켓을 든다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자를 얻으면 (−) 성질이 늘어 (−) 티켓을 들고 음이온이 됩니다. (+) 티켓은 전자를 잃었을 때 듭니다."
+      },
+      {
+        "id": "d4q75",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "[Ag(CN)₂]⁻ 착이온에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "은이 2개 들어 있어 전체 전하가 +1이다",
+          "은 이온 한 개가 들어 있는데도 전체는 (−) 전하를 띤다",
+          "은 이온(Ag⁺) 하나와 시안화 이온(CN⁻) 두 개가 묶여 있다",
+          "Ag⁺(+1) 하나와 CN⁻(−1) 둘이 합쳐져 전체 전하가 −1이다"
+        ],
+        "answerIndex": 0,
+        "explanation": "[Ag(CN)₂]⁻는 은 이온(Ag⁺) ‘한 개’와 CN⁻ ‘두 개’가 묶인 착이온입니다. (+1) + (−2) = −1 전하입니다."
+      },
+      {
+        "id": "d4q76",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "이온의 전하 숫자에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "SO₄²⁻는 팀 전체가 전자 2개를 더 가진 것이다",
+          "이온의 전하 숫자 = 잃거나 얻은 전자 수",
+          "Cu²⁺는 전자 2개를 잃은 것이다",
+          "SO₄²⁻는 전자 2개를 잃은 것이다"
+        ],
+        "answerIndex": 3,
+        "explanation": "SO₄²⁻의 ‘2−’는 전자를 2개 잃은 것이 아니라 팀 전체 기준으로 전자 2개를 더 가진 것입니다."
+      },
+      {
+        "id": "d4q77",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금액 속 전류에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "전선 속에서는 전자가 전류를 나른다",
+          "도금액 속에서도 전자가 전류를 나른다",
+          "도금액 속에서는 이온들이 전류를 나른다",
+          "도금액에 전기를 걸면 양이온과 음이온이 반대 극성으로 이동한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "도금액 속에서는 전자가 아니라 이온들이 전류를 나릅니다. 전자가 전류를 나르는 곳은 전선 속입니다."
+      },
+      {
+        "id": "d4q78",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금액 속 이온 부족과 교반에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "이온이 부족하면 전류가 한쪽으로 쏠려 버닝이 생기기 쉽다",
+          "이온이 부족하면 전도성이 높아져 도금이 빨라진다",
+          "교반이 약하면 금속 이온 공급이 부족해 핀홀이 생기기 쉽다",
+          "이온이 부족하면 액의 전도성이 떨어진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "이온이 부족하면 전도성이 ‘떨어져’ 도금이 느려지고 버닝이 생깁니다. 이온이 충분할 때 전도성이 높습니다."
+      },
+      {
+        "id": "d4q79",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈액의 Ni²⁺에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "음이온이라 (+)극으로 끌려간다",
+          "전자를 주면 금속이 된다",
+          "킬레이트제에 둘러싸여 차분히 녹아 있고, 전자를 받으면 금속 니켈 피막이 된다",
+          "고체 니켈 덩어리로 가라앉아 있다"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈액의 Ni²⁺는 킬레이트제(금속 이온을 감싸는 분자)에 둘러싸여 차분히 녹아 있습니다. 전자를 받는 순간 금속 니켈 피막으로 바뀝니다."
+      },
+      {
+        "id": "d4q80",
+        "day": 4,
+        "topic": "양이온·음이온·전해질",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금조의 극성 연결과 이온 이동을 모두 바르게 설명한 것은?",
+        "options": [
+          "극성과 이온 이동은 서로 관계없다",
+          "(+)극에는 제품, (−)극에는 은판을 연결하고 양이온이 (+)극으로 간다",
+          "(+)극에는 은판, (−)극에는 제품을 연결하고 양이온이 (+)극(은판)으로 몰린다",
+          "(+)극에는 은판, (−)극에는 로딩바·제품을 연결하고, 음이온은 (+)극(은판)으로, 양이온(Ag⁺·Ni²⁺)은 (−)극(제품)으로 몰린다"
+        ],
+        "answerIndex": 3,
+        "explanation": "(+)극에는 은판, (−)극에는 로딩바·제품을 연결합니다. 음이온은 (+)극(양극)으로, 양이온인 Ag⁺·Ni²⁺는 (−)극(제품)으로 몰려들어 전자를 받고 금속으로 석출됩니다."
       }
     ]
   },
@@ -2479,6 +5349,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금·화학에서 ‘환원(Reduction)’의 기준은?",
         "options": [
           "전자를 얻는 반응",
@@ -2494,6 +5365,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "산화(Oxidation)를 바르게 설명한 것은?",
         "options": [
           "중성자가 늘어나는 반응",
@@ -2509,6 +5381,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은 전기도금조의 (+)극 은판에서 일어나는 반응 Ag → Ag⁺ + e⁻는 무엇인가?",
         "options": [
           "침전",
@@ -2524,6 +5397,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금층이 제품 표면에 입혀지는 순간(Ag⁺ + e⁻ → Ag)에 대한 설명으로 옳은 것은?",
         "options": [
           "양극(+)에서 산화 반응으로 일어난다",
@@ -2539,6 +5413,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "무전해 도금에서 전기(정류기) 대신 금속 이온에 전자를 계속 공급하는 역할을 하는 것은?",
         "options": [
           "차폐판",
@@ -2554,6 +5429,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "‘산잃 환얻’이 뜻하는 것은?",
         "options": [
           "산은 pH가 높고, 환은 pH가 낮다",
@@ -2569,6 +5445,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금조 안에서 산화와 환원이 항상 함께 일어나는 이유는?",
         "options": [
           "물이 전기로 변하기 때문",
@@ -2584,6 +5461,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은도금조에서 은판(양극)이 하는 반응과 제품(음극)에서 하는 반응을 바르게 짝지은 것은?",
         "options": [
           "은판=산화, 제품=환원",
@@ -2599,6 +5477,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "무전해 니켈에서 환원제(차아인산나트륨)가 하는 일은?",
         "options": [
           "자신이 환원되면서 전자를 가져간다",
@@ -2614,6 +5493,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "무전해 니켈 피막에 함께 들어가는 원소로, 차아인산나트륨을 쓸 때 섞여 드는 것은?",
         "options": [
           "시안화 이온",
@@ -2629,6 +5509,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은(Ag⁺ → Ag)과 니켈(Ni²⁺ → Ni)이 금속으로 될 때 받는 전자 개수를 바르게 짝지은 것은?",
         "options": [
           "둘 다 2개",
@@ -2644,6 +5525,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "금속이 이온으로 녹아 나가는 것(예: Ag → Ag⁺)은 어떤 반응인가?",
         "options": [
           "산화",
@@ -2659,6 +5541,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전기 은도금의 환원을 ‘억지로’ 진행시키는 장치는?",
         "options": [
           "환원제 통",
@@ -2674,6 +5557,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "무전해 니켈이 ‘저절로’ 도금된다고 말하는 이유는?",
         "options": [
           "도금액이 끓고 있기 때문",
@@ -2689,6 +5573,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "은도금조의 양극(은판)이 검게 굳었을 때(부동태) 생기기 쉬운 문제는?",
         "options": [
           "정류기 전압이 자동으로 오른다",
@@ -2704,6 +5589,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "easy",
         "question": "현장에서 은판(양극) 상태를 어떻게 관리하는가?",
         "options": [
           "매일 표면 상태와 양극백을 확인하고, 검게 굳으면 청소·교체한다",
@@ -2719,6 +5605,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 니켈 욕에서 환원제가 반응하면서 쌓이는 부산물은?",
         "options": [
           "시안화 이온",
@@ -2734,6 +5621,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 니켈 현장에서 매일 기록·점검해야 할 묶음으로 가장 알맞은 것은?",
         "options": [
           "은판의 무게만",
@@ -2749,6 +5637,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "‘산화제’를 바르게 설명한 것은?",
         "options": [
           "전하가 없는 입자",
@@ -2764,6 +5653,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "무전해 도금과 전기도금의 차이로 바르게 설명한 것은?",
         "options": [
           "무전해는 환원제가 전자를 공급하고, 전기도금은 정류기가 전자를 공급한다",
@@ -2779,6 +5669,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기 은도금조에서 산화 반응이 일어나는 곳은?",
         "options": [
           "(−)극인 제품",
@@ -2794,6 +5685,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전자를 ‘계좌 이체’에 비유했을 때, 전자를 보낸 쪽과 받은 쪽은 각각 무엇인가?",
         "options": [
           "둘 다 산화",
@@ -2809,6 +5701,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "은도금 현장에서 정류기 극성과 배선을 매일 확인해야 하는 이유는?",
         "options": [
           "도금액 색깔을 맞추기 위해서",
@@ -2824,6 +5717,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기 은도금에서 양극이 부족하거나 막히면(고갈) 나타나는 현상으로 가장 알맞은 것은?",
         "options": [
           "도금액의 은 이온이 고갈되어 버닝·거칠음이 생긴다",
@@ -2839,6 +5733,7 @@ window.PLATING_LESSONS = [
         "day": 5,
         "topic": "산화·환원",
         "scope": "common",
+        "difficulty": "normal",
         "question": "‘도금층이 생기는 순간은 언제나 무엇인가?’에 대한 정답은?",
         "options": [
           "금속 이온이 전자를 잃는 산화 반응",
@@ -2848,6 +5743,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 3,
         "explanation": "도금층은 언제나 금속 이온이 전자를 받아(환원) 금속으로 돌아오는 순간 생깁니다. 전기 은도금이든 무전해 니켈이든 같아요."
+      },
+      {
+        "id": "d5q26",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "영어 약어 OIL RIG가 뜻하는 것은?",
+        "options": [
+          "Oxygen Is Liquid, Reduction Is Gas",
+          "Oxidation Is Light, Reduction Is Green",
+          "Oxidation Is Gain, Reduction Is Loss",
+          "Oxidation Is Loss, Reduction Is Gain"
+        ],
+        "answerIndex": 3,
+        "explanation": "OIL RIG는 ‘산화(Oxidation)는 잃음(Is Loss), 환원(Reduction)은 얻음(Is Gain)’이라는 뜻입니다. 전자를 잃으면 산화, 얻으면 환원입니다."
+      },
+      {
+        "id": "d5q27",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "산화·환원 반응(redox)을 가장 잘 설명한 것은?",
+        "options": [
+          "pH가 변하지 않는 반응",
+          "산화와 환원이 짝을 이룬 반응",
+          "산소만 얻는 반응",
+          "전자가 만들어지는 반응"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자는 저절로 생기지 않으므로 한쪽이 전자를 잃어야 다른 쪽이 얻을 수 있습니다. 이렇게 산화와 환원이 짝을 이룬 반응이 산화·환원 반응(redox)입니다."
+      },
+      {
+        "id": "d5q28",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "무전해 니켈에서 환원제로 쓰는 차아인산나트륨의 화학식은?",
+        "options": [
+          "NaCl",
+          "NaHCO₃",
+          "NaH₂PO₂",
+          "H₂SO₄"
+        ],
+        "answerIndex": 2,
+        "explanation": "차아인산나트륨은 NaH₂PO₂로, 산화되며 전자를 내놓는 환원제입니다."
+      },
+      {
+        "id": "d5q29",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "반응식 Ni²⁺ + 2e⁻ → Ni에서 전자 2개를 받는 쪽은?",
+        "options": [
+          "e⁻",
+          "정류기",
+          "Ni²⁺",
+          "Ni"
+        ],
+        "answerIndex": 2,
+        "explanation": "Ni²⁺가 전자 2개를 받아 Ni 금속으로 환원됩니다. 무전해 니켈에서는 환원제가 이 전자를 대신 배달합니다."
+      },
+      {
+        "id": "d5q30",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "무전해 니켈에서 환원제가 산화되며 내놓는 것은?",
+        "options": [
+          "중성자",
+          "산소 가스",
+          "전자",
+          "양성자"
+        ],
+        "answerIndex": 2,
+        "explanation": "환원제는 산화되면서 전자를 내어줍니다. 그 전자를 Ni²⁺가 받아 Ni 금속으로 환원됩니다."
+      },
+      {
+        "id": "d5q31",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "무전해 니켈이 전기도금과 달리 도금액이 닿는 곳이면 어디든 같은 두께로 입혀지는 까닭은?",
+        "options": [
+          "도금액이 얼어 있기 때문",
+          "정류기 전압이 아주 높기 때문",
+          "외부 전원이 없어 전류가 몰리는 곳이 없기 때문",
+          "환원제가 없기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 외부 전원이 없으니 전류가 몰리는 곳도 없습니다. 그래서 도금액이 닿는 곳이면 어디든 같은 두께로 입혀집니다."
+      },
+      {
+        "id": "d5q32",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "‘양극백’이 뜻하는 것은?",
+        "options": [
+          "양극을 싸는 천 주머니",
+          "양극에 거는 전압",
+          "양극액을 담는 통",
+          "음극 제품을 매다는 고리"
+        ],
+        "answerIndex": 0,
+        "explanation": "양극백은 양극(은판)을 싸는 천 주머니입니다. 은판 표면 상태와 함께 매일 확인합니다."
+      },
+      {
+        "id": "d5q33",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "무전해 니켈에서 부산물이 차면 하는 조치로 알맞은 것은?",
+        "options": [
+          "물만 넣어서 넘친다",
+          "여과·희석·교체한다",
+          "정류기를 끈다",
+          "그대로 두고 도금한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "부산물(아인산염)이 차면 여과·희석·교체(욕 노화, MTO 관리)를 합니다."
+      },
+      {
+        "id": "d5q34",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 ‘욕 노화(MTO) 관리’란 무엇을 관리하는 말인가?",
+        "options": [
+          "정류기의 전압",
+          "양극백의 색",
+          "은판의 무게",
+          "부산물이 쌓여 노화하는 도금액(욕)"
+        ],
+        "answerIndex": 3,
+        "explanation": "부산물이 차서 도금액이 노화하는 것을 욕 노화라고 하며, MTO 관리로 여과·희석·교체 시기를 챙깁니다."
+      },
+      {
+        "id": "d5q35",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈 현장에서 환원제 보충량과 함께 매일 기록하는 것은?",
+        "options": [
+          "pH 조정제",
+          "은판 무게",
+          "정류기 전압",
+          "로딩바 개수"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈에서는 환원제 보충량과 pH 조정제를 매일 기록합니다."
+      },
+      {
+        "id": "d5q36",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금 현장 실무 체크에서 온도·pH·환원제는 어떻게 확인하는가?",
+        "options": [
+          "한 세트로 함께 확인한다",
+          "환원제만 따로 본다",
+          "온도는 보지 않는다",
+          "pH는 보지 않는다"
+        ],
+        "answerIndex": 0,
+        "explanation": "온도·pH·환원제는 한 세트로 확인합니다. 하나만 맞아도 나머지가 틀리면 도금이 흔들립니다."
+      },
+      {
+        "id": "d5q37",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 양극(은판)이 녹아 나오는 양과 짝을 이루는 것은?",
+        "options": [
+          "음극(제품)에 석출되는 양",
+          "도금액의 pH",
+          "교반 속도",
+          "정류기 전압"
+        ],
+        "answerIndex": 0,
+        "explanation": "전기 은도금에서는 양극(은판)이 녹아 나오는 양과 음극(제품)에 석출되는 양이 짝을 이룹니다."
+      },
+      {
+        "id": "d5q38",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 환원제(차아인산나트륨)는 반응할 때마다 어떻게 되는가?",
+        "options": [
+          "소모된다",
+          "금속이 된다",
+          "두 배로 늘어난다",
+          "변하지 않는다"
+        ],
+        "answerIndex": 0,
+        "explanation": "환원제는 반응할 때마다 소모되고 부산물이 쌓입니다. 그래서 환원제 보충량과 pH 조정제를 매일 기록합니다."
+      },
+      {
+        "id": "d5q39",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "산화제는 남을 산화시키고 자기 자신은 어떻게 되는가?",
+        "options": [
+          "중성자가 된다",
+          "환원된다",
+          "산화된다",
+          "전자가 없어진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "산화제는 ‘남을 산화시키고 자기는 환원되는’ 물질입니다. 환원제는 반대입니다."
+      },
+      {
+        "id": "d5q40",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "환원제는 자기 자신이 어떻게 되며 남을 환원시키는가?",
+        "options": [
+          "환원되며",
+          "산화되며",
+          "중성자가 되며",
+          "전기를 만들며"
+        ],
+        "answerIndex": 1,
+        "explanation": "환원제는 ‘자기가 산화되며 남을 환원시키는’ 물질입니다. 차아인산나트륨이 그 예입니다."
+      },
+      {
+        "id": "d5q41",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 은판이 내놓은 전자는 정류기가 끌어다 어디로 밀어 넣는가?",
+        "options": [
+          "(+)극인 은판",
+          "도금액 바닥",
+          "양극백",
+          "(−)극인 제품(음극)"
+        ],
+        "answerIndex": 3,
+        "explanation": "은판(양극)이 낸 전자를 정류기가 전선으로 끌어다 (−)극인 제품(음극)으로 밀어 넣습니다. 제품 표면에서 Ag⁺가 전자를 받아 환원됩니다."
+      },
+      {
+        "id": "d5q42",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 Ni²⁺가 Ni 금속으로 환원되는 반응식은?",
+        "options": [
+          "Ni²⁺ + 2e⁻ → Ni",
+          "Ni → Ni²⁺ + 2e⁻",
+          "Ag⁺ + e⁻ → Ag",
+          "Ag → Ag⁺ + e⁻"
+        ],
+        "answerIndex": 0,
+        "explanation": "Ni²⁺는 전자 2개를 받아 Ni 금속이 됩니다: Ni²⁺ + 2e⁻ → Ni. 이 반응이 환원입니다."
+      },
+      {
+        "id": "d5q43",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "cathode(음극)는 어느 극인가?",
+        "options": [
+          "양쪽 모두",
+          "(+)극",
+          "(−)극",
+          "중성극"
+        ],
+        "answerIndex": 2,
+        "explanation": "cathode는 음극으로 (−)극입니다. 전기 은도금에서는 제품(음극)을 말합니다."
+      },
+      {
+        "id": "d5q44",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "anode(양극)는 어느 극인가?",
+        "options": [
+          "(+)극",
+          "(−)극",
+          "중성극",
+          "양쪽 모두"
+        ],
+        "answerIndex": 0,
+        "explanation": "anode는 양극으로 (+)극입니다. 전기 은도금에서는 은판(양극)을 말합니다."
+      },
+      {
+        "id": "d5q45",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "‘산소와 만나면 산화’라는 설명이 옛 이야기가 된 까닭은?",
+        "options": [
+          "산소는 전기와 관계없기 때문",
+          "도금액에서 산소를 쓰지 않기 때문",
+          "고1 화학과 도금 현장의 진짜 기준은 전자(e⁻)의 이동이기 때문",
+          "산소가 전혀 없는 곳에서는 도금하지 않기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "산소와 만나는지만 보던 것은 옛 이야기입니다. 지금 기준은 전자를 잃으면 산화, 얻으면 환원입니다."
+      },
+      {
+        "id": "d5q46",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "환원제를 한마디로 부른 말은?",
+        "options": [
+          "양극 주머니",
+          "산화막",
+          "전자 배달부",
+          "전기 발전기"
+        ],
+        "answerIndex": 3,
+        "explanation": "환원제는 전자를 내어놓아 금속 이온에게 전자를 배달하는 ‘전자 배달부’입니다."
+      },
+      {
+        "id": "d5q47",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "차아인산나트륨은 산화제와 환원제 중 어느 쪽인가?",
+        "options": [
+          "전극",
+          "환원제",
+          "산화제",
+          "중성 물질"
+        ],
+        "answerIndex": 1,
+        "explanation": "차아인산나트륨은 산화되며 전자를 내놓는 환원제입니다. 무전해 니켈에서 정류기 대신 전자를 공급합니다."
+      },
+      {
+        "id": "d5q48",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "Ni²⁺ + 2e⁻ → Ni 반응은 산화와 환원 중 무엇인가?",
+        "options": [
+          "산화",
+          "중화",
+          "환원",
+          "증발"
+        ],
+        "answerIndex": 2,
+        "explanation": "Ni²⁺가 전자를 2개 얻어 Ni가 되는 것은 환원입니다. 전자를 얻는 반응은 언제나 환원입니다."
+      },
+      {
+        "id": "d5q49",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "현장에서 양극백을 매일 확인하는 이유로 가장 알맞은 것은?",
+        "options": [
+          "은판이 막히지 않게 표면 상태를 관리하려고",
+          "정류기를 끄려고",
+          "제품 무게를 줄이려고",
+          "도금액 색을 맞추려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "은판 표면 상태와 양극백을 매일 확인하고, 은판이 검게 굳으면 청소·교체합니다."
+      },
+      {
+        "id": "d5q50",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 환원제 보충량과 pH 조정제를 매일 기록하는 이유는?",
+        "options": [
+          "양극백을 늘리려고",
+          "환원제 소모와 도금액 상태 변화를 챙기려고",
+          "보고서를 길게 쓰려고",
+          "정류기 전압을 낮추려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "환원제는 반응할 때마다 소모되고 부산물이 쌓입니다. 그래서 보충량과 pH 조정제를 매일 기록해 도금액 상태를 챙깁니다."
+      },
+      {
+        "id": "d5q51",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금조 안에서 산화 반응이 일어나면 반드시 함께 일어나는 것은?",
+        "options": [
+          "여과",
+          "환원 반응",
+          "증발",
+          "중화만"
+        ],
+        "answerIndex": 1,
+        "explanation": "전자는 저절로 생기지 않으므로 산화가 있으면 그 전자를 받는 환원이 반드시 함께 일어납니다."
+      },
+      {
+        "id": "d5q52",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금 현장 체크 ①에 해당하는 것은?",
+        "options": [
+          "정류기 전압만 본다",
+          "도금액 색만 본다",
+          "은판(양극) 표면이 검게 굳지 않았는지, 양극백·접점 상태",
+          "제품 무게만 잰다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전기 은도금 현장 체크 ①은 은판(양극) 표면 상태와 양극백·접점 상태 확인입니다."
+      },
+      {
+        "id": "d5q53",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금 현장에서 매일 확인해야 하는 ② 항목은?",
+        "options": [
+          "정류기 극성과 배선 확인",
+          "도금액 냄새",
+          "제품의 개수",
+          "은판의 무게"
+        ],
+        "answerIndex": 0,
+        "explanation": "현장 실무 체크 ②는 정류기 극성과 배선 확인입니다. 극성이 바뀌면 산화·환원이 반대가 됩니다."
+      },
+      {
+        "id": "d5q54",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈 현장 체크 ③에 해당하는 것은?",
+        "options": [
+          "정류기 극성",
+          "은판 검게 굳음",
+          "환원제 보충량, pH 조정제, 욕 노화(MTO) 기록",
+          "양극백 색"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈 현장 체크 ③은 환원제(차아인산나트륨) 보충량, pH 조정제, 욕 노화(MTO) 기록입니다."
+      },
+      {
+        "id": "d5q55",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈 피막에 들어가는 인(P)은 주로 어디에서 오는가?",
+        "options": [
+          "양극백",
+          "차아인산나트륨 환원제",
+          "정류기",
+          "은판"
+        ],
+        "answerIndex": 1,
+        "explanation": "차아인산나트륨(NaH₂PO₂)을 쓰면 니켈과 함께 인(P)이 일부 섞여 들어가는 것이 무전해 니켈의 큰 특징입니다."
+      },
+      {
+        "id": "d5q56",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 정류기가 제품 쪽으로 밀어 넣는 전자의 출처는?",
+        "options": [
+          "은판(양극)이 산화되며 내놓은 전자",
+          "제품이 스스로 만든 전자",
+          "물속의 산소",
+          "중성자"
+        ],
+        "answerIndex": 0,
+        "explanation": "양극(은판)이 Ag → Ag⁺ + e⁻로 산화되며 전자를 내놓고, 정류기가 그 전자를 제품(음극)으로 밀어 넣습니다."
+      },
+      {
+        "id": "d5q57",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금조에서 전자를 잃는 쪽은?",
+        "options": [
+          "은판(양극)",
+          "정류기 본체",
+          "도금액 속 이온",
+          "제품(음극)"
+        ],
+        "answerIndex": 0,
+        "explanation": "은판(양극)에서 은 원자가 전자를 내놓고 녹아 나가는 산화가 일어납니다. 제품(음극)에서는 은이 전자를 받아 환원됩니다."
+      },
+      {
+        "id": "d5q58",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "‘전자를 누가 주고, 그 전자를 누가 받아 소모하는가’를 보면 알 수 있는 것은?",
+        "options": [
+          "제품 가격",
+          "정류기 색깔",
+          "도금 현장의 상태(은판·환원제·욕 노화 등)",
+          "날씨"
+        ],
+        "answerIndex": 2,
+        "explanation": "전자를 누가 주고 누가 받아 소모하는지 보면 도금조 상태가 읽힙니다. 은판·환원제·욕 노화를 이 눈으로 봅니다."
+      },
+      {
+        "id": "d5q59",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금은 ‘억지로’, 무전해 니켈은 ‘저절로’ 환원이 일어난다. 그 까닭을 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 아무 힘 없이 저절로 된다",
+          "둘 다 정류기로 전자를 밀어 넣기 때문",
+          "전기 은도금은 정류기로 전자를 강제로 밀어 넣고, 무전해 니켈은 환원제가 산화되며 내놓는 에너지로 저절로 환원한다",
+          "전기 은도금은 환원제를 쓰고, 무전해 니켈은 정류기를 쓴다"
+        ],
+        "answerIndex": 2,
+        "explanation": "은판 산화와 은 환원은 거꾸로 가려는 힘이 있어 그냥 두면 잘 진행되지 않습니다. 그래서 전기 은도금은 정류기로 전자를 강제로 밀어 넣고, 무전해 니켈은 환원제의 산화 에너지로 저절로 환원시킵니다."
+      },
+      {
+        "id": "d5q60",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "은판의 Ag → Ag⁺ + e⁻(산화)와 제품의 Ag⁺ + e⁻ → Ag(환원)가 항상 짝으로 일어나는 까닭은?",
+        "options": [
+          "전자는 저절로 생기지 않으므로 은판이 잃은 전자를 은 이온이 받아야 하기 때문",
+          "은 이온이 스스로 전자를 만들기 때문",
+          "정류기가 산화만 시키기 때문",
+          "물이 전자를 공급하기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "전자는 저절로 생기거나 사라지지 않습니다. 은판이 전자를 잃어야 그 전자를 받아 은이 되는 환원이 일어날 수 있습니다."
+      },
+      {
+        "id": "d5q61",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 정류기로 전자를 ‘억지로’ 밀어 넣는 이유는?",
+        "options": [
+          "정류기가 없으면 물이 얼기 때문",
+          "은판이 전자를 받으려 하기 때문",
+          "환원제가 전자를 모두 먹어 버리기 때문",
+          "은판이 녹는 산화와 은이 되는 환원은 서로 거꾸로 가려는 힘이 있어 그냥 두면 잘 진행되지 않기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "은판이 녹아 Ag⁺가 되는 것과 Ag⁺가 은으로 돌아가는 것은 서로 거꾸로 가려는 힘이 있어 자발적으로 잘 진행되지 않습니다. 그래서 정류기로 전자를 강제로 밀어 넣습니다."
+      },
+      {
+        "id": "d5q62",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "부동태(부동태화)에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "산화막이 덮여 전기가 잘 안 통하는 상태",
+          "환원제가 많은 상태",
+          "은판이 새 은판보다 잘 녹는 상태",
+          "도금액이 산성인 상태"
+        ],
+        "answerIndex": 0,
+        "explanation": "양극(은판)이 검게 굳는 것은 산화막이 덮여 전기가 잘 안 통하는 부동태 상태입니다. 이때는 은 이온 공급이 줄어 버닝·거칠음이 생깁니다."
+      },
+      {
+        "id": "d5q63",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 차아인산나트륨이 하는 일을 바르게 묶은 것은?",
+        "options": [
+          "도금액을 산성으로만 만든다",
+          "자신이 산화되며 전자를 내어 Ni²⁺를 환원시키고, 니켈과 함께 인(P)이 일부 피막에 들어가게 한다",
+          "자신이 환원되며 전자를 가져가고, 니켈만 피막에 남긴다",
+          "전기를 만들어 정류기 역할을 한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "차아인산나트륨은 산화되며 전자를 내어 Ni²⁺를 Ni로 환원시킵니다. 이때 니켈과 함께 인(P)이 일부 섞여 들어가는 것이 무전해 니켈의 큰 특징입니다."
+      },
+      {
+        "id": "d5q64",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금조의 산화·환원을 반응식으로 바르게 짝지은 것은?",
+        "options": [
+          "양극: Ag⁺ + e⁻ → Ag(산화), 음극: Ag → Ag⁺ + e⁻(환원)",
+          "양극: Ag → Ag⁺ + e⁻(산화), 음극: Ag⁺ + e⁻ → Ag(환원)",
+          "양극: Ni²⁺ + 2e⁻ → Ni(환원), 음극: Ag → Ag⁺ + e⁻(산화)",
+          "양극과 음극 모두 Ag → Ag⁺ + e⁻(산화)"
+        ],
+        "answerIndex": 1,
+        "explanation": "(+)극인 은 양극에서는 Ag → Ag⁺ + e⁻로 전자를 잃는 산화가, (−)극인 제품에서는 Ag⁺ + e⁻ → Ag로 전자를 얻는 환원이 일어납니다."
+      },
+      {
+        "id": "d5q65",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "반응식 Ni²⁺ + 2e⁻ → Ni에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "Ni가 전자를 2개 얻는 산화 반응이다",
+          "Ni²⁺가 전자를 2개 받아 Ni로 환원되는 반응이다",
+          "Ni²⁺가 전자를 0개 받는 반응이다",
+          "Ni²⁺가 전자를 2개 잃는 산화 반응이다"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ni²⁺가 전자 2개를 받아 Ni 금속으로 돌아오는 환원 반응입니다. 무전해 니켈에서는 환원제가 이 전자를 공급합니다."
+      },
+      {
+        "id": "d5q66",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "은판 표면 상태와 양극백을 매일 확인하는 까닭으로 가장 알맞은 것은?",
+        "options": [
+          "정류기 전압을 높이려고",
+          "도금액 온도를 낮추려고",
+          "양극이 막히면 은 이온 공급이 줄어 고갈되고 버닝·거칠음이 생기기 때문",
+          "양극백 색깔을 예쁘게 하려고"
+        ],
+        "answerIndex": 2,
+        "explanation": "양극이 부족하거나 부동태로 막히면 도금액의 은 이온이 고갈되어 버닝·거칠음이 생깁니다. 그래서 매일 표면 상태와 양극백을 확인하고 검게 굳으면 청소·교체합니다."
+      },
+      {
+        "id": "d5q67",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈에서 부산물이 쌓였을 때 나타나는 일과 조치를 바르게 짝지은 것은?",
+        "options": [
+          "부산물이 쌓이면 정류기를 끈다",
+          "부산물(아인산염)이 쌓여 도금액이 노화하므로 여과·희석·교체한다",
+          "부산물이 쌓이면 도금이 더 빨라지므로 그대로 둔다",
+          "부산물은 은판을 청소하면 사라진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈에서는 환원제가 반응할 때마다 부산물(아인산염)이 쌓입니다. 부산물이 차면 여과·희석·교체(욕 노화, MTO 관리)를 합니다."
+      },
+      {
+        "id": "d5q68",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "‘도금층이 제품 표면에 입혀지는 순간은 언제나 환원’인 까닭은?",
+        "options": [
+          "금속 이온이 전자를 얻어 중성 금속으로 돌아와야 달라붙기 때문",
+          "금속 이온이 전자를 잃어야 달라붙기 때문",
+          "양극에서만 달라붙기 때문",
+          "도금액이 마르면서 붙기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금층이 생기는 순간은 금속 이온이 전자를 얻어 중성 금속으로 돌아와 표면에 달라붙는 환원 반응입니다. Ag⁺는 전자 1개, Ni²⁺는 전자 2개가 필요합니다."
+      },
+      {
+        "id": "d5q69",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈에서 전류가 몰리는 곳이 없다는 점이 현장에서 주는 장점은?",
+        "options": [
+          "도금액이 얼지 않는다",
+          "환원제가 필요 없어진다",
+          "은판이 저절로 생긴다",
+          "도금액이 닿는 곳이면 어디든 같은 두께로 입혀진다"
+        ],
+        "answerIndex": 3,
+        "explanation": "외부 전원이 없으니 전류가 몰리는 곳도 없습니다. 그래서 도금액이 닿는 곳이면 어디든 같은 두께로 입혀집니다."
+      },
+      {
+        "id": "d5q70",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈에서 환원제가 반응할 때마다 소모된다는 사실과 매일 기록하는 항목을 바르게 짝지은 것은?",
+        "options": [
+          "환원제가 소모되고 부산물이 쌓이므로 보충량과 pH 조정제를 매일 기록한다",
+          "환원제는 은이 소모시킨다",
+          "환원제 보충량은 쓰지 않고 pH만 적는다",
+          "환원제는 소모되지 않으므로 기록할 필요가 없다"
+        ],
+        "answerIndex": 0,
+        "explanation": "환원제(차아인산나트륨)는 반응할 때마다 소모되고 부산물(아인산염)이 쌓입니다. 그래서 환원제 보충량과 pH 조정제를 매일 기록하고 욕 노화를 관리합니다."
+      },
+      {
+        "id": "d5q71",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금 현장에서 ‘전자를 누가 주고, 그 전자를 누가 받아 소모하는가’를 보면 무엇을 알 수 있는가?",
+        "options": [
+          "정류기의 제조 연도",
+          "도금조의 상태가 읽힌다",
+          "오늘의 날씨",
+          "제품의 판매 가격"
+        ],
+        "answerIndex": 1,
+        "explanation": "두 현장 모두 전자를 누가 주고 누가 받아 소모하는지 보면 상태가 읽힙니다. 은판·양극백·환원제·욕 노화를 이 관점으로 봅니다."
+      },
+      {
+        "id": "d5q72",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "산화·환원에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "중학교 때 배운 ‘산소와 만나면 산화’는 옛 이야기이다",
+          "현장의 진짜 기준은 전자(e⁻)의 이동이다",
+          "산화는 전자를 잃는 반응이다",
+          "‘산소와 만나면 산화’가 고1 화학과 도금 현장의 진짜 기준이다"
+        ],
+        "answerIndex": 3,
+        "explanation": "고1 화학과 도금 현장의 진짜 기준은 전자의 이동입니다. 산소와 결합하는지만 보는 것은 옛 이야기입니다."
+      },
+      {
+        "id": "d5q73",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금조의 산화·환원에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "제품(음극)에서는 환원이 일어난다",
+          "은판(양극)에서는 환원이, 제품(음극)에서는 산화가 일어난다",
+          "도금층은 모두 음극에서 일어나는 환원의 결과물이다",
+          "은판(양극)에서는 산화가 일어난다"
+        ],
+        "answerIndex": 1,
+        "explanation": "(+)극인 은판에서는 산화(Ag → Ag⁺ + e⁻)가, (−)극인 제품에서는 환원(Ag⁺ + e⁻ → Ag)이 일어납니다."
+      },
+      {
+        "id": "d5q74",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "산화제와 환원제에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "환원제는 자기가 환원되며 남을 산화시킨다",
+          "차아인산나트륨은 환원제이다",
+          "산화제는 남을 산화시키고 자기는 환원되는 물질이다",
+          "환원제는 자기가 산화되며 남을 환원시키는 물질이다"
+        ],
+        "answerIndex": 0,
+        "explanation": "환원제는 ‘자기가 산화되며 남을 환원시키는’ 물질입니다. ‘자기가 환원되며 남을 산화시키는’ 것은 산화제입니다."
+      },
+      {
+        "id": "d5q75",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "니켈과 함께 인(P)이 일부 섞여 들어간다",
+          "도금액 속 환원제(차아인산나트륨)가 산화되며 전자를 내어준다",
+          "Ni²⁺ + 2e⁻ → Ni 반응으로 니켈이 환원된다",
+          "정류기가 전자를 공급한다"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈은 정류기 없이 환원제가 전자를 공급합니다. 정류기를 쓰는 것은 전기 은도금입니다."
+      },
+      {
+        "id": "d5q76",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금에서 도금층이 생기는 곳과 반응에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "음극(−)인 제품 표면에서 환원 반응으로 은이 달라붙는다",
+          "양극(+)인 은판 표면에서 환원 반응으로 은층이 생긴다",
+          "양극(+)인 은판에서는 은이 녹아 나가는 산화가 일어난다",
+          "Ag⁺ + e⁻ → Ag는 전자를 얻는 환원 반응이다"
+        ],
+        "answerIndex": 1,
+        "explanation": "은층이 생기는 곳은 음극(−)인 제품 표면입니다. 양극(+)인 은판에서는 은이 녹아 나가는 산화가 일어납니다."
+      },
+      {
+        "id": "d5q77",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "금속이 이온으로 녹아 나가는 것(Ag → Ag⁺ + e⁻)에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "전기 은도금조의 양극(은판)에서 일어난다",
+          "환원 반응이다",
+          "산화는 ‘산소와 결합’이 아니라 ‘전자를 잃음’이다",
+          "전자를 잃는 산화 반응이다"
+        ],
+        "answerIndex": 1,
+        "explanation": "금속이 이온으로 녹아 나가는 것은 전자를 잃는 산화 반응입니다. 환원은 전자를 얻는 반응입니다."
+      },
+      {
+        "id": "d5q78",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "은판이 검게 굳는 부동태에 대한 설명으로 가장 알맞은 것은?",
+        "options": [
+          "도금액이 중성이라 생기는 상태",
+          "환원제가 과하게 많은 상태",
+          "은판이 아주 잘 녹아 은 이온이 넘쳐나는 상태",
+          "산화막이 덮여 전기가 잘 안 통하는 상태로, 은 이온 공급이 줄어 버닝·거칠음이 생긴다"
+        ],
+        "answerIndex": 3,
+        "explanation": "부동태는 산화막이 덮여 전기가 잘 안 통하는 상태입니다. 양극이 막히면 은 이온이 고갈되어 버닝·거칠음이 생깁니다."
+      },
+      {
+        "id": "d5q79",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈의 욕 노화(MTO) 관리에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "환원제 보충량과 pH 조정제를 매일 기록한다",
+          "환원제가 반응할 때마다 아인산염 같은 부산물이 쌓인다",
+          "부산물이 차면 여과·희석·교체한다",
+          "부산물이 쌓여도 도금 품질에는 영향이 없으므로 그대로 두어도 된다"
+        ],
+        "answerIndex": 3,
+        "explanation": "부산물이 쌓이면 도금액이 노화해 품질에 영향을 줍니다. 그래서 여과·희석·교체(욕 노화, MTO 관리)로 챙깁니다."
+      },
+      {
+        "id": "d5q80",
+        "day": 5,
+        "topic": "산화·환원",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금에서 은판·양극백·접점을 매일 보고, 무전해 니켈에서 환원제 보충량·pH 조정제·욕 노화를 매일 기록하는 일의 공통점은?",
+        "options": [
+          "정류기 전압을 높이려는 것",
+          "‘전자를 누가 주고, 그 전자를 누가 받아 소모하는가’를 보며 도금조 상태를 읽는 것",
+          "도금액 색을 맞추려는 것",
+          "제품 무게를 줄이려는 것"
+        ],
+        "answerIndex": 1,
+        "explanation": "두 현장 모두 ‘전자를 누가 주고, 그 전자를 누가 받아 소모하는가’를 보면 상태가 읽힙니다. 은판·양극백·접점, 환원제·pH 조정제·욕 노화(MTO) 기록이 모두 그 점검입니다."
       }
     ]
   },
@@ -2897,6 +6672,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기도금에서 도금할 제품이 매달리는 전극은?",
         "options": [
           "전해액",
@@ -2912,6 +6688,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기도금조에서 정류기(DC 전원)가 하는 역할은?",
         "options": [
           "도금액의 온도를 낮춘다",
@@ -2927,6 +6704,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류밀도(A/dm²)가 너무 높을 때 모서리·돌출부에 전류가 쏠려 생기는 현상은?",
         "options": [
           "버닝 (burning)",
@@ -2942,6 +6720,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기도금 두께를 결정하는 기본 공식 감각으로 가장 알맞은 것은?",
         "options": [
           "전류(전류밀도) × 시간",
@@ -2957,6 +6736,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "파이프 내부나 깊은 홈까지 균일하게 도금하기 위해 쓰는 방법으로 알맞은 것은?",
         "options": [
           "정류기를 끄고 전류 없이 기다린다",
@@ -2972,6 +6752,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기도금조의 네 가지 주인공을 바르게 묶은 것은?",
         "options": [
           "정류기, 배터리, 스위치, 퓨즈",
@@ -2987,6 +6768,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "1 dm²는 몇 cm²인가?",
         "options": [
           "10 cm²",
@@ -3002,6 +6784,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "파이프 표면적이 10 dm²이고 전류밀도를 2 A/dm²로 맞추려면 정류기에 몇 A를 걸어야 하는가?",
         "options": [
           "10 A",
@@ -3017,6 +6800,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "파이프 표면적이 5 dm²이고 3 A/dm²로 도금하려면 몇 A가 필요한가?",
         "options": [
           "1.7 A",
@@ -3032,6 +6816,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류(A)와 전류밀도(A/dm²)의 차이를 바르게 설명한 것은?",
         "options": [
           "A는 온도, A/dm²는 시간이다",
@@ -3047,6 +6832,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류가 뾰족한 모서리·끝 부분에 몰리는 성질은?",
         "options": [
           "첨단 효과",
@@ -3062,6 +6848,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류밀도가 너무 낮을 때 생기는 현상으로 가장 알맞은 것은?",
         "options": [
           "모서리가 검게 탄다",
@@ -3077,6 +6864,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기도금에서 직류(DC)를 쓰는 이유는?",
         "options": [
           "교류는 도금액을 얼리기 때문",
@@ -3092,6 +6880,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "파이프 안쪽이 전기 은도금에서 얇아지기 쉬운 이유는?",
         "options": [
           "안쪽에 공기가 없기 때문",
@@ -3107,6 +6896,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "차폐판(실드)의 역할은?",
         "options": [
           "모서리·특정 부위에 과하게 몰리는 전류를 가려 준다",
@@ -3122,6 +6912,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "로딩바 접점을 청소·체결하지 않아 접촉 불량이 생기면?",
         "options": [
           "모든 제품이 두껍게 잘 나온다",
@@ -3137,6 +6928,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "치구(제품을 걸어 두는 틀)와 관련해 도금 전에 꼭 확인할 것은?",
         "options": [
           "치구 무게가 정확히 1 kg인지",
@@ -3152,6 +6944,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "전기 은도금조에서 매일 점검해야 할 ‘양극’ 관련 항목으로 가장 알맞은 것은?",
         "options": [
           "은판의 무게만",
@@ -3167,6 +6960,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "제품 표면적을 계산해 정류기 전류(A)를 맞추는 이유는?",
         "options": [
           "제품에 맞는 전류밀도(A/dm²)를 지키기 위해서",
@@ -3182,21 +6976,23 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
-        "question": "도금 두께가 계산보다 적게 나올 때 확인할 항목으로 가장 알맞은 것은?",
+        "difficulty": "normal",
+        "question": "제품 표면적 4 dm²인 파이프를 2 A/dm²로 도금하려면 정류기에 몇 A를 걸어야 하는가?",
         "options": [
-          "정류기 표시값만 확인",
-          "도금액 색깔만 확인",
-          "제품 무게만 확인",
-          "표면적 계산·접점 저항·양극 배치를 함께 확인"
+          "6 A",
+          "8 A",
+          "16 A",
+          "2 A"
         ],
-        "answerIndex": 3,
-        "explanation": "정류기 표시값만 믿지 말고 표면적 계산, 접점 저항, 양극 배치를 함께 확인해야 원인을 찾을 수 있어요."
+        "answerIndex": 1,
+        "explanation": "표면적 4 dm² × 전류밀도 2 A/dm² = 8 A입니다. 로딩 전 제품 총 표면적을 계산해 정류기 전류를 맞춥니다."
       },
       {
         "id": "d6q21",
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "도금조에서 ‘산화 → 이동 → 환원’의 흐름을 바르게 설명한 것은?",
         "options": [
           "도금액에서만 산화, 정류기에서 환원",
@@ -3212,6 +7008,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "교반(도금액 흐름)이 도금 품질에 중요한 까닭은?",
         "options": [
           "은판을 녹이지 않기 때문",
@@ -3227,6 +7024,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "전기 은도금에서 양극과 음극 사이 거리가 너무 가까우면 생기기 쉬운 문제는?",
         "options": [
           "가까운 쪽에 전류가 몰려 두께가 불균일해지고 버닝이 생기기 쉽다",
@@ -3242,6 +7040,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "전기도금에서 (+)극과 (−)극에 대해 바른 설명은?",
         "options": [
           "(+)극=음극=제품, (−)극=양극=은판",
@@ -3257,6 +7056,7 @@ window.PLATING_LESSONS = [
         "day": 6,
         "topic": "전기도금·전류밀도",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "로딩바(전류를 여러 제품에 나눠 주는 구리봉)에 대한 설명으로 알맞은 것은?",
         "options": [
           "은 이온을 만드는 약품이다",
@@ -3266,6 +7066,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 2,
         "explanation": "로딩바는 구리봉으로 전류를 여러 제품에 나눠 줍니다. 접점이 깨끗하고 단단히 물려야 제품마다 두께가 고르게 나와요."
+      },
+      {
+        "id": "d6q26",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전기도금조의 양극(+)에 거는 것은?",
+        "options": [
+          "여과기",
+          "은판처럼 녹아 나올 금속",
+          "도금을 입힐 제품",
+          "정류기 본체"
+        ],
+        "answerIndex": 1,
+        "explanation": "양극(+, anode)에는 은판처럼 녹아 나올 금속을 겁니다. 음극(−, cathode)에는 로딩바·치구에 건 제품을 답니다."
+      },
+      {
+        "id": "d6q27",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전기도금조에서 ‘전해액’이 하는 역할은?",
+        "options": [
+          "전자를 한 방향으로 민다",
+          "Ag⁺ 계열 이온이 헤엄치는 길",
+          "전류를 끊는다",
+          "제품을 씻는다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전해액은 도금액으로, Ag⁺ 계열 이온이 헤엄치는 길입니다. 전선은 전자가, 도금액은 이온이 이동합니다."
+      },
+      {
+        "id": "d6q28",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "수도 펌프가 물을 한 방향으로 미는 것에 비유되는 전기도금조의 장치는?",
+        "options": [
+          "양극백",
+          "로딩바",
+          "여과기",
+          "정류기"
+        ],
+        "answerIndex": 3,
+        "explanation": "정류기는 수도 펌프가 물을 밀듯 전자를 한 방향으로 계속 밀어 주는 전원 장치입니다."
+      },
+      {
+        "id": "d6q29",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전류밀도의 단위로 보통 쓰는 ASD가 뜻하는 것은?",
+        "options": [
+          "V/dm²",
+          "Ω/dm²",
+          "A/dm²",
+          "A/cm"
+        ],
+        "answerIndex": 2,
+        "explanation": "ASD는 A/dm²(제품 표면적당 전류)를 줄여 부르는 말입니다. 전기도금에서는 A(전류)가 아니라 전류밀도를 봅니다."
+      },
+      {
+        "id": "d6q30",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전기도금조 회로에서 전선 속을 이동하는 것은?",
+        "options": [
+          "은 원자",
+          "양성자",
+          "전자",
+          "중성자"
+        ],
+        "answerIndex": 2,
+        "explanation": "전선·정류기 쪽은 전자가 이동하고, 도금액 속은 Ag⁺ 계열 이온이 이동합니다."
+      },
+      {
+        "id": "d6q31",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전기도금조에서 도금액 속을 이동하는 것은?",
+        "options": [
+          "전자",
+          "Ag⁺ 계열 이온",
+          "중성자",
+          "원자핵"
+        ],
+        "answerIndex": 1,
+        "explanation": "도금액 속에서는 Ag⁺ 계열 이온이 헤엄쳐 제품 표면으로 이동합니다."
+      },
+      {
+        "id": "d6q32",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전기도금조의 전극에서 일어나는 것은?",
+        "options": [
+          "여과",
+          "증발",
+          "중화만",
+          "산화·환원 반응"
+        ],
+        "answerIndex": 3,
+        "explanation": "전선에서는 전자가, 도금액에서는 이온이 이동하고, 전극에서는 산화·환원 반응이 일어납니다."
+      },
+      {
+        "id": "d6q33",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전기도금에서 교류(AC)를 쓰면 어떻게 되는가?",
+        "options": [
+          "은판이 필요 없어진다",
+          "전류밀도가 저절로 맞는다",
+          "방향이 자꾸 바뀌어 도금이 안 된다",
+          "도금이 두 배로 빨라진다"
+        ],
+        "answerIndex": 2,
+        "explanation": "교류는 전자 방향이 자꾸 바뀌어 도금이 쌓이지 않습니다. 그래서 정류기로 직류(DC)를 만들어 한 방향으로 계속 밉니다."
+      },
+      {
+        "id": "d6q34",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "파이프 안쪽에 보조양극을 넣는 목적은?",
+        "options": [
+          "거품을 없애려고",
+          "안쪽에 전기를 보충하려고",
+          "도금액을 식히려고",
+          "은판을 늘리려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "파이프 안쪽은 전기가 닿기 어려워 얇아집니다. 그래서 안쪽에 보조양극을 넣어 전기를 보충합니다."
+      },
+      {
+        "id": "d6q35",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기 은도금 현장 실무 체크 ④에 해당하는 것은?",
+        "options": [
+          "보조양극·차폐 설치 위치",
+          "제품의 무게",
+          "은판의 가격",
+          "정류기의 색"
+        ],
+        "answerIndex": 0,
+        "explanation": "현장 체크 ④는 보조양극·차폐 설치 위치입니다. 안쪽은 보조양극, 모서리는 차폐판으로 잡아 줍니다."
+      },
+      {
+        "id": "d6q36",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "파이프 표면적 10 dm²는 2 dm²짜리 파이프 몇 개와 같은가?",
+        "options": [
+          "5개",
+          "8개",
+          "10개",
+          "3개"
+        ],
+        "answerIndex": 0,
+        "explanation": "2 dm²짜리 파이프 5개면 10 dm²입니다. 이때 2 ASD로 도금하려면 10 × 2 = 20 A를 걸어 줍니다."
+      },
+      {
+        "id": "d6q37",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "20 A를 표면적 1 dm²에 걸면 전류밀도는?",
+        "options": [
+          "20 ASD",
+          "200 ASD",
+          "0.2 ASD",
+          "2 ASD"
+        ],
+        "answerIndex": 0,
+        "explanation": "같은 20 A라도 표면적이 1 dm²면 20 ASD(초고전류)입니다. 전류(A)와 전류밀도(A/dm²)는 다른 숫자입니다."
+      },
+      {
+        "id": "d6q38",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "20 A를 표면적 100 dm²에 걸면 전류밀도는?",
+        "options": [
+          "200 ASD",
+          "20 ASD",
+          "2 ASD",
+          "0.2 ASD"
+        ],
+        "answerIndex": 3,
+        "explanation": "같은 20 A라도 100 dm²면 0.2 ASD(저전류)입니다. 그래서 표면적을 계산해 전류를 맞춰야 합니다."
+      },
+      {
+        "id": "d6q39",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "패러데이의 법칙이 밝힌 것은?",
+        "options": [
+          "흘려보낸 전기량과 석출되는 금속 양의 관계",
+          "도금액의 색과 농도의 관계",
+          "정류기 가격과 전류의 관계",
+          "은판 무게와 온도의 관계"
+        ],
+        "answerIndex": 0,
+        "explanation": "패러데이의 법칙은 흘려보낸 전기량과 석출되는 금속 양의 관계를 밝힌 법칙입니다. 그래서 두께는 전류밀도 × 시간에 비례합니다."
+      },
+      {
+        "id": "d6q40",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "실제 도금 두께가 계산보다 조금 덜 나오는 이유는?",
+        "options": [
+          "정류기가 너무 비싸서",
+          "은판이 없어서",
+          "도금액이 얼어서",
+          "전류 효율이 100%가 아니라서"
+        ],
+        "answerIndex": 3,
+        "explanation": "실제로는 전류 효율이 100%가 아니라 계산보다 조금 덜 나옵니다. 이 이야기는 10강에서 자세히 다룹니다."
+      },
+      {
+        "id": "d6q41",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전류 효율을 자세히 다루는 회차는?",
+        "options": [
+          "12강",
+          "13강",
+          "8강",
+          "10강"
+        ],
+        "answerIndex": 3,
+        "explanation": "전류 효율과 도금 두께·헐셀 테스트는 10강에서 자세히 다룹니다."
+      },
+      {
+        "id": "d6q42",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "무전해 니켈이 파이프 내·외부 모두 같은 두께로 입혀지는 까닭은?",
+        "options": [
+          "도금액이 뜨거워서",
+          "전류가 흐르지 않아 전기 쏠림이 없어서",
+          "정류기 전압이 높아서",
+          "은판이 가까워서"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈은 전류가 흐르지 않아 전기 쏠림이 없습니다. 그래서 도금액이 닿는 파이프 내·외부 모두 같은 두께로 입혀집니다."
+      },
+      {
+        "id": "d6q43",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "무전해 니켈은 파이프의 어디에 같은 두께로 입혀지는가?",
+        "options": [
+          "바깥쪽만",
+          "안쪽만",
+          "도금액이 닿는 내·외부 모두",
+          "한쪽 끝만"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 전류가 흐르지 않아 전기 쏠림이 없으므로 도금액이 닿는 파이프 내·외부 모두 같은 두께로 입혀집니다."
+      },
+      {
+        "id": "d6q44",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기 은도금 현장에서 매일 점검하는 양극 관련 항목 ③은?",
+        "options": [
+          "은판의 포장 상자",
+          "양극을 만든 회사",
+          "은판의 가격",
+          "은판 면적·부동태·양극백"
+        ],
+        "answerIndex": 3,
+        "explanation": "현장 체크 ③은 은판(양극) 면적·부동태·양극백 점검입니다."
+      },
+      {
+        "id": "d6q45",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "로딩 전에 제품의 총 표면적(dm²)을 계산하는 까닭은?",
+        "options": [
+          "도금액을 아끼려고",
+          "은판을 녹이지 않으려고",
+          "목표 전류밀도에 맞는 정류기 A를 설정하려고",
+          "제품 무게를 줄이려고"
+        ],
+        "answerIndex": 2,
+        "explanation": "로딩 전 제품 총 표면적(dm²)을 계산해 목표 전류밀도에 맞는 정류기 A를 설정합니다."
+      },
+      {
+        "id": "d6q46",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전류밀도가 너무 높을 때 버닝이 생기기 쉬운 부위는?",
+        "options": [
+          "양극백 안쪽",
+          "모서리·돌출부",
+          "파이프 가운데",
+          "도금액 표면"
+        ],
+        "answerIndex": 1,
+        "explanation": "전류밀도가 너무 높으면 모서리·돌출부에 전류가 쏠려 거칠게 까맣게 타는 버닝이 생깁니다."
+      },
+      {
+        "id": "d6q47",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "‘제품 표면적당 전류의 세기’를 부르는 말은?",
+        "options": [
+          "전류밀도",
+          "전압",
+          "전하량",
+          "비저항"
+        ],
+        "answerIndex": 0,
+        "explanation": "제품 표면적당 전류가 전류밀도(A/dm², ASD)입니다. 전기도금은 전류량이 아니라 전류밀도를 봅니다."
+      },
+      {
+        "id": "d6q48",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전류 20 A, 표면적 10 dm²일 때 전류밀도는?",
+        "options": [
+          "2 ASD",
+          "10 ASD",
+          "20 ASD",
+          "0.5 ASD"
+        ],
+        "answerIndex": 0,
+        "explanation": "10 dm² × 2 A/dm² = 20 A이므로, 거꾸로 20 A ÷ 10 dm² = 2 ASD입니다."
+      },
+      {
+        "id": "d6q49",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전류밀도 3 ASD로 표면적 10 dm²를 도금하려면 정류기에 몇 A를 걸어야 하는가?",
+        "options": [
+          "3.3 A",
+          "300 A",
+          "13 A",
+          "30 A"
+        ],
+        "answerIndex": 3,
+        "explanation": "10 dm² × 3 A/dm² = 30 A입니다. 표면적(dm²) × 전류밀도(A/dm²) = 정류기 전류(A)입니다."
+      },
+      {
+        "id": "d6q50",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "물뿌리개 비유에서 같은 양의 물을 좁은 컵에 부으면?",
+        "options": [
+          "얼어붙는다",
+          "넘친다",
+          "얇게 깔린다",
+          "사라진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "같은 양의 물도 좁은 컵에 부으면 넘치고 넓은 대야에 부으면 얇게 깔립니다. 전류(A)보다 전류밀도(A/dm²)를 봐야 하는 이유입니다."
+      },
+      {
+        "id": "d6q51",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "도금조에서 전류(A)가 아니라 전류밀도(A/dm²)를 보는 이유는?",
+        "options": [
+          "같은 전류라도 표면적에 따라 두께와 품질이 달라지기 때문",
+          "전류계가 고장 나기 때문",
+          "A/dm²가 더 큰 숫자이기 때문",
+          "전류는 도금과 상관없기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "같은 양의 전류도 표면적에 따라 좁은 면은 넘치고(버닝) 넓은 면은 얇게 깔립니다. 그래서 제품 표면적당 전류인 전류밀도를 봅니다."
+      },
+      {
+        "id": "d6q52",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기 은도금 현장 실무 체크 ②에 해당하는 것은?",
+        "options": [
+          "도금액의 냄새",
+          "제품의 개수",
+          "정류기의 무게",
+          "로딩바·접점(치구 걸이) 청소·체결 상태"
+        ],
+        "answerIndex": 3,
+        "explanation": "현장 체크 ②는 로딩바·접점(치구 걸이) 청소·체결 상태입니다. 접촉 불량은 그 자리 제품만 얇게 나오는 부분 불량의 주범입니다."
+      },
+      {
+        "id": "d6q53",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기도금에서 두께와 품질을 좌우하는 것은 전류(A)가 아니라?",
+        "options": [
+          "온도 × 면적",
+          "정류기 무게",
+          "전류밀도 × 시간",
+          "전압 × pH"
+        ],
+        "answerIndex": 2,
+        "explanation": "두께와 품질은 전류(A)가 아니라 전류밀도(A/dm²) × 시간이 좌우합니다."
+      },
+      {
+        "id": "d6q54",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기도금조는 커다란 욕조에 무엇을 채우고 전극 둘을 담근 구조인가?",
+        "options": [
+          "공기",
+          "도금액",
+          "모래",
+          "기름"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기도금조는 커다란 욕조에 도금액(전해액)을 채우고 양극·음극 두 전극을 담근 구조입니다."
+      },
+      {
+        "id": "d6q55",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "파이프 끝·나사산·모서리가 늘 먼저 타거나 두꺼워지는 까닭은?",
+        "options": [
+          "첨단 효과로 전기장이 뾰족한 곳에 집중되기 때문",
+          "그 부분이 차가워서",
+          "도금액이 안 닿아서",
+          "접점이 없어서"
+        ],
+        "answerIndex": 0,
+        "explanation": "번개가 높은 곳에 먼저 치듯 전기장이 뾰족한 곳에 집중됩니다(첨단 효과). 그래서 파이프 끝·나사산·모서리가 늘 먼저 타거나 두꺼워집니다."
+      },
+      {
+        "id": "d6q56",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기도금조의 ‘전해액’을 현장에서 부르는 다른 이름은?",
+        "options": [
+          "양극백",
+          "로딩바",
+          "정류기",
+          "도금액"
+        ],
+        "answerIndex": 3,
+        "explanation": "전해액은 도금액입니다. Ag⁺ 계열 이온이 헤엄치는 길입니다."
+      },
+      {
+        "id": "d6q57",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "정류기 전류(A)를 정하는 계산은?",
+        "options": [
+          "면적 ÷ 시간",
+          "pH × 온도",
+          "표면적(dm²) × 전류밀도(A/dm²)",
+          "전압 × 시간"
+        ],
+        "answerIndex": 2,
+        "explanation": "정류기 전류(A) = 제품 총 표면적(dm²) × 목표 전류밀도(A/dm²)입니다."
+      },
+      {
+        "id": "d6q58",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "2 dm²짜리 파이프 5개의 총 표면적은?",
+        "options": [
+          "2.5 dm²",
+          "10 dm²",
+          "7 dm²",
+          "25 dm²"
+        ],
+        "answerIndex": 1,
+        "explanation": "2 dm² × 5개 = 10 dm²입니다. 2 ASD로 도금하려면 10 × 2 = 20 A가 필요합니다."
+      },
+      {
+        "id": "d6q59",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "표면적 6 dm²인 제품을 2.5 A/dm²로 도금하려면 정류기에 몇 A를 걸어야 하는가?",
+        "options": [
+          "8.5 A",
+          "15 A",
+          "30 A",
+          "2.4 A"
+        ],
+        "answerIndex": 1,
+        "explanation": "표면적 × 전류밀도 = 6 dm² × 2.5 A/dm² = 15 A입니다."
+      },
+      {
+        "id": "d6q60",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "‘같은 20 A라도 1 dm²면 20 ASD, 100 dm²면 0.2 ASD’라는 사실이 뜻하는 것은?",
+        "options": [
+          "20 A는 항상 너무 센 전류다",
+          "표면적이 클수록 전류가 세진다",
+          "전류밀도는 전류와 상관없다",
+          "전류(A)만으로는 두께·품질을 말할 수 없고 전류밀도로 봐야 한다"
+        ],
+        "answerIndex": 3,
+        "explanation": "같은 전류라도 표면적에 따라 전류밀도가 100배 달라집니다. 그래서 전류(A)가 아니라 제품 표면적당 전류인 전류밀도(A/dm²)를 봅니다."
+      },
+      {
+        "id": "d6q61",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전류밀도가 높을 때 모서리·돌출부에 버닝이 생기는 까닭은?",
+        "options": [
+          "모서리에 기름이 많아서",
+          "정류기 전압이 낮아서",
+          "전기장이 뾰족한 곳에 집중(첨단 효과)되어 그 부위 전류가 과해지기 때문",
+          "모서리가 도금액에 안 닿아서"
+        ],
+        "answerIndex": 2,
+        "explanation": "전기장은 뾰족한 곳에 집중됩니다(첨단 효과). 그래서 모서리·돌출부에 전류가 쏠려 거칠게 까맣게 타는 버닝이 생깁니다."
+      },
+      {
+        "id": "d6q62",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "파이프 안쪽이 전기 은도금에서 얇아질 때 대응 방법을 바르게 묶은 것은?",
+        "options": [
+          "은판을 치운다",
+          "전류밀도를 최대한 높이고 시간을 줄인다",
+          "보조양극을 안쪽에 넣거나, 차폐판으로 모서리 전류를 가리거나, 무전해 니켈로 바꾼다",
+          "정류기를 끄고 기다린다"
+        ],
+        "answerIndex": 2,
+        "explanation": "파이프 안쪽·깊은 홈은 전기가 닿기 어려워 얇아집니다. ① 보조양극 ② 차폐판(실드) ③ 전기가 필요 없는 무전해 니켈 전환으로 대응합니다."
+      },
+      {
+        "id": "d6q63",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기 은도금과 무전해 니켈의 파이프 내부 도금 차이를 바르게 설명한 것은?",
+        "options": [
+          "둘 다 안쪽이 항상 두껍다",
+          "전기 은도금은 안쪽 전류가 부족해 얇고, 무전해 니켈은 전류 쏠림 없이 내·외부가 같은 두께다",
+          "전기 은도금은 안쪽이 더 두껍다",
+          "무전해 니켈은 바깥쪽만 입혀진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기 은도금은 안쪽·깊은 홈에 전기가 닿기 어려워 얇습니다. 무전해 니켈은 전류가 흐르지 않아 도금액이 닿는 내·외부 모두 같은 두께로 입혀집니다."
+      },
+      {
+        "id": "d6q64",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "패러데이의 법칙에 따라 전자가 많이 오래 지나갈수록 두께가 두꺼워지는 까닭은?",
+        "options": [
+          "정류기 전압이 오르기 때문",
+          "도금액 온도가 떨어지기 때문",
+          "은판이 작아지기 때문",
+          "금속 이온이 받는 전자 수가 늘어 더 많은 금속이 쌓이기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "전자가 많이 오래 지나갈수록 금속 이온이 받는 전자 수도 늘어 더 많은 금속이 쌓입니다. 그래서 두께는 전류밀도 × 시간에 비례합니다."
+      },
+      {
+        "id": "d6q65",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전기도금조의 양극과 음극 역할을 산화·환원으로 바르게 짝지은 것은?",
+        "options": [
+          "양극·음극 모두 산화",
+          "양극·음극 모두 환원",
+          "양극=환원(은판 녹음), 음극=산화(제품에 도금)",
+          "양극=산화(은판 녹음), 음극=환원(제품에 도금)"
+        ],
+        "answerIndex": 3,
+        "explanation": "(+) 양극에서는 은판이 녹아 나가는 산화가, (−) 음극에서는 제품에 은이 달라붙는 환원이 일어납니다."
+      },
+      {
+        "id": "d6q66",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전류밀도가 너무 낮을 때와 너무 높을 때의 결과를 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 도금이 멈춘다",
+          "낮으면 버닝, 높으면 얇게만 입음",
+          "낮으면 속도가 느리고 광택이 떨어지거나 얇게만 입고, 높으면 모서리에 버닝이 생긴다",
+          "둘 다 두께가 두 배가 된다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전류밀도가 너무 높으면 모서리·돌출부에 전류가 쏠려 버닝이 생기고, 너무 낮으면 도금 속도가 느리고 광택이 떨어지거나 얇게만 입힙니다."
+      },
+      {
+        "id": "d6q67",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "정류기가 교류(AC)를 그대로 쓰지 않고 직류(DC)로 바꾸는 이유를 전자 흐름으로 바르게 설명한 것은?",
+        "options": [
+          "교류는 방향이 자꾸 바뀌어 전자를 한 방향으로 계속 밀 수 없기 때문",
+          "직류가 전기요금이 싸기 때문",
+          "교류는 전자를 전혀 움직이지 못하게 하기 때문",
+          "직류는 극성이 없기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금은 전자를 한 방향으로 계속 밀어야 금속이 쌓입니다. 교류는 방향이 자꾸 바뀌어 도금이 안 됩니다."
+      },
+      {
+        "id": "d6q68",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "도금조 회로 한 바퀴에서 전선·도금액·전극이 각각 하는 일을 바르게 짝지은 것은?",
+        "options": [
+          "전선=전자 이동, 도금액=이온 이동, 전극=반응",
+          "전선=반응, 도금액=전자 이동, 전극=이온 이동",
+          "셋 다 전자 이동",
+          "전선=이온 이동, 도금액=전자 이동, 전극=여과"
+        ],
+        "answerIndex": 0,
+        "explanation": "전선은 전자가 이동하고, 도금액은 이온이 이동하고, 전극에서는 산화·환원 반응이 일어납니다. 이것이 한 바퀴 회로를 이룹니다."
+      },
+      {
+        "id": "d6q69",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "20 A를 걸었을 때 표면적이 10배 넓어지면 전류밀도는 어떻게 되는가?",
+        "options": [
+          "변하지 않는다",
+          "0이 된다",
+          "10배가 된다",
+          "1/10로 줄어든다"
+        ],
+        "answerIndex": 3,
+        "explanation": "전류밀도 = 전류 ÷ 표면적입니다. 전류가 같아도 표면적이 10배 넓어지면 전류밀도는 1/10로 줄어듭니다."
+      },
+      {
+        "id": "d6q70",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전류밀도가 너무 낮으면 도금이 얇게만 입는 까닭은?",
+        "options": [
+          "도금액이 얼기 때문",
+          "단위 시간에 금속이 쌓이는 속도가 느리기 때문",
+          "은판이 너무 빨리 녹기 때문",
+          "전자가 너무 많이 지나가기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "전류밀도가 낮으면 단위 시간에 금속 이온이 받는 전자 수가 적어 쌓이는 속도가 느립니다. 그래서 도금이 느리고 광택이 떨어지거나 얇게만 입힙니다."
+      },
+      {
+        "id": "d6q71",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "보조양극과 차폐판(실드)의 역할을 바르게 구분한 것은?",
+        "options": [
+          "보조양극=모서리 전류를 가림, 차폐판=안쪽 전기 보충",
+          "보조양극=안쪽에 전기 보충, 차폐판=모서리 등에 과하게 몰리는 전류를 가림",
+          "둘 다 정류기 역할을 한다",
+          "둘 다 은판을 녹인다"
+        ],
+        "answerIndex": 1,
+        "explanation": "① 보조양극은 파이프 안쪽에 넣어 전기를 보충하고, ② 차폐판(실드)은 모서리·특정 부위에 과하게 몰리는 전류를 가려 줍니다."
+      },
+      {
+        "id": "d6q72",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "파이프 안쪽 도금에 전기 은도금 대신 무전해 니켈을 택하는 까닭은?",
+        "options": [
+          "무전해 니켈이 더 싸기 때문",
+          "안쪽에는 은이 필요 없기 때문",
+          "무전해 니켈은 내부에 안 들어가기 때문",
+          "전기가 닿기 어려운 안쪽도 도금액이 닿는 곳이면 같은 두께로 입혀지기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈은 전류가 흐르지 않아 전기 쏠림이 없습니다. 그래서 도금액이 닿는 파이프 내·외부 모두 같은 두께로 입혀집니다."
+      },
+      {
+        "id": "d6q73",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전기도금조의 극성 연결에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "(+)극에 제품을 달고 (−)극에 은판을 매단다",
+          "양극에서는 산화, 음극에서는 환원이 일어난다",
+          "(+)극에는 은판처럼 녹아 나올 금속을 건다",
+          "(−)극에는 도금을 입힐 제품을 건다"
+        ],
+        "answerIndex": 0,
+        "explanation": "(+)극에는 양극(은판)을, (−)극에는 음극(제품)을 겁니다. ‘양극에 제품을 건다’고 착각하면 안 됩니다."
+      },
+      {
+        "id": "d6q74",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전류(A)와 전류밀도(A/dm²)에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "같은 20 A라도 100 dm²면 0.2 ASD다",
+          "A는 전류의 세기, A/dm²는 제품 표면적당 전류의 세기다",
+          "전류(A)와 전류밀도(A/dm²)는 같은 숫자다",
+          "같은 20 A라도 1 dm²면 20 ASD다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전류(A)와 전류밀도(A/dm²)는 다른 숫자입니다. 같은 전류라도 표면적이 다르면 전류밀도가 크게 달라집니다."
+      },
+      {
+        "id": "d6q75",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전류밀도가 너무 높을 때에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "모서리·돌출부에 전류가 쏠린다",
+          "거칠게 까맣게 타는 버닝이 생긴다",
+          "모서리가 매끄럽고 두께가 균일해진다",
+          "파이프 끝·나사산이 먼저 탄다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전류밀도가 너무 높으면 모서리·돌출부에 전류가 쏠려 버닝이 생깁니다. 매끄럽고 균일해지는 것이 아니라 불량이 납니다."
+      },
+      {
+        "id": "d6q76",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "직류(DC)와 교류(AC)에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "교류는 방향이 자꾸 바뀐다",
+          "교류(AC)가 방향을 계속 바꿔 도금이 더 잘 된다",
+          "정류기는 교류를 직류로 바꿔 준다",
+          "직류는 전자를 한 방향으로 계속 민다"
+        ],
+        "answerIndex": 1,
+        "explanation": "교류는 방향이 자꾸 바뀌어 도금이 쌓이지 않습니다. 그래서 정류기로 직류를 만들어 한 방향으로 계속 밉니다."
+      },
+      {
+        "id": "d6q77",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "패러데이의 법칙과 두께에 대한 설명으로 옳지 않은 것은?",
+        "options": [
+          "전류밀도가 높고 시간이 길수록 더 많이 쌓인다",
+          "두께는 전압 × pH에 비례한다",
+          "흘려보낸 전기량과 석출되는 금속 양이 관계있다",
+          "두께는 전류밀도 × 시간에 비례한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "패러데이의 법칙은 흘려보낸 전기량과 석출 금속 양의 관계를 밝혔습니다. 두께는 전류밀도 × 시간에 비례합니다."
+      },
+      {
+        "id": "d6q78",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "파이프 안쪽까지 입히는 무전해 니켈의 특징으로 옳지 않은 것은?",
+        "options": [
+          "파이프 안쪽 도금에 대안으로 쓸 수 있다",
+          "전류가 흐르지 않아 전기 쏠림이 없다",
+          "도금액이 닿는 내·외부 모두 같은 두께로 입혀진다",
+          "전류가 쏠려 파이프 안쪽이 얇아진다"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈은 전류가 흐르지 않아 전기 쏠림이 없습니다. 그래서 내·외부 모두 같은 두께로 입혀집니다. 안쪽이 얇아지는 것은 전기 은도금의 문제입니다."
+      },
+      {
+        "id": "d6q79",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "도금 두께가 계산보다 적게 나왔을 때의 조치로 옳지 않은 것은?",
+        "options": [
+          "표면적 계산을 확인한다",
+          "접점 저항을 확인한다",
+          "양극 배치를 확인한다",
+          "정류기 표시값만 믿고 표면적·접점·양극 배치는 보지 않는다"
+        ],
+        "answerIndex": 3,
+        "explanation": "두께가 계산보다 적게 나오면 정류기 표시값만 믿지 말고 표면적 계산·접점 저항·양극 배치를 함께 확인해야 합니다."
+      },
+      {
+        "id": "d6q80",
+        "day": 6,
+        "topic": "전기도금·전류밀도",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "파이프 표면적 10 dm²에 2 ASD로 맞춰 정류기에 20 A를 걸었는데 두께가 계산보다 적게 나왔다. 가장 알맞은 확인·조치는?",
+        "options": [
+          "표면적 계산·접점 저항·양극 배치를 함께 확인한다",
+          "전류를 무조건 두 배로 올린다",
+          "도금 시간을 10분의 1로 줄인다",
+          "정류기 표시값만 다시 본다"
+        ],
+        "answerIndex": 0,
+        "explanation": "두께가 계산보다 적게 나오면 정류기 표시값만 믿지 말고 표면적 계산·접점 저항·양극 배치를 함께 확인합니다. 접촉 불량은 그 자리 제품만 얇게 나오는 부분 불량의 주범입니다."
       }
     ]
   },
@@ -3315,6 +7995,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "both",
+        "difficulty": "easy",
         "question": "치환도금이 아주 얇은 막(수십~수백 nm)에서 저절로 멈추는 이유는?",
         "options": [
           "도금액 온도가 내려가기 때문",
@@ -3330,6 +8011,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해도금에서 전기 없이 금속 이온에 전자를 직접 건네주는 물질은?",
         "options": [
           "양극판",
@@ -3345,6 +8027,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해도금액이 통째로 금속 덩어리로 굳지(자연분해) 않는 이유는?",
         "options": [
           "도금액을 아주 차갑게 유지하기 때문에",
@@ -3360,6 +8043,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해도금이 전기도금보다 파이프 내·외부에 유리한 점은?",
         "options": [
           "도금 시간이 항상 더 짧다",
@@ -3375,6 +8059,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "알루미늄 파이프에 무전해 니켈(EN)을 입히는 대표적인 흐름은?",
         "options": [
           "도금액 없이 가열만 한다",
@@ -3390,6 +8075,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "both",
+        "difficulty": "easy",
         "question": "치환도금을 ‘의자 뺏기’에 비유한 이유는?",
         "options": [
           "바탕 금속이 자리를 비켜 주며 전자를 내놓고, 새 금속 이온이 그 자리에 앉기 때문",
@@ -3405,6 +8091,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "both",
+        "difficulty": "easy",
         "question": "치환도금에서 전자를 내놓는 쪽은?",
         "options": [
           "새로 붙는 금속 이온",
@@ -3420,6 +8107,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "both",
+        "difficulty": "easy",
         "question": "치환도금이 만드는 막의 두께는 대략 어느 정도인가?",
         "options": [
           "수십~수백 nm(아주 얇음)",
@@ -3435,6 +8123,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해도금이 원하는 두께(수 μm~수십 μm)까지 계속 쌓이는 이유는?",
         "options": [
           "도금액이 얼지 않기 때문",
@@ -3450,6 +8139,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해도금에서 처음 표면을 활성화해 반응을 시작하게 하는 촉매로 쓰는 금속은?",
         "options": [
           "팔라듐(Pd)",
@@ -3465,6 +8155,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해도금이 복잡한 형상에 균일한 두께를 입히는 이유는?",
         "options": [
           "전류가 모서리에 세게 몰리기 때문",
@@ -3480,6 +8171,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈 욕에서 반응 속도가 민감하게 좌우하는 요인은?",
         "options": [
           "로딩바 길이",
@@ -3495,6 +8187,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "구리 파이프에 전기 은도금을 할 때 생길 수 있는 ‘치환 은’의 문제는?",
         "options": [
           "아무 문제가 없다",
@@ -3510,6 +8203,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "구리 위의 치환 은을 억제하는 현장 방법으로 알맞은 것은?",
         "options": [
           "스트라이크 도금이나 빠른 입조",
@@ -3525,6 +8219,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈 욕의 온도와 pH(산성욕)로 흔히 쓰이는 범위는?",
         "options": [
           "온도 20°C, pH 1.0",
@@ -3540,6 +8235,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈 욕의 ‘부하율’이란?",
         "options": [
           "정류기의 최대 전류",
@@ -3555,6 +8251,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈 욕에서 액이 탁해지거나 탱크 벽·히터에 니켈이 판처럼 붙는 조짐이 보이면?",
         "options": [
           "도금 시간을 두 배로 늘린다",
@@ -3570,6 +8267,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "아연 치환(징케이트) 반응에서 전자를 내놓으며 녹아 나가는 금속은?",
         "options": [
           "알루미늄",
@@ -3585,6 +8283,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "아연 치환(징케이트) 후 수세를 마친 제품을 어떻게 해야 하는가?",
         "options": [
           "하루 이상 말려 둔다",
@@ -3600,6 +8299,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "알루미늄의 무전해 니켈 전처리 순서를 바르게 나열한 것은?",
         "options": [
           "산세 → 건조 → 무전해 니켈",
@@ -3615,6 +8315,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈 욕에서 입자·부산물을 관리하는 방법으로 알맞은 것은?",
         "options": [
           "온도를 20°C로 낮춘다",
@@ -3630,6 +8331,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "both",
+        "difficulty": "easy",
         "question": "무전해 니켈과 치환도금의 차이를 가장 잘 설명한 것은?",
         "options": [
           "치환은 얇고 멈추며, 무전해는 두껍게 계속 자란다",
@@ -3645,6 +8347,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 도금액에 환원제를 넣는 이유는?",
         "options": [
           "도금액을 차갑게 하려고",
@@ -3660,6 +8363,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈 도금에서 ‘촉매 활성화’가 필요한 이유는?",
         "options": [
           "전류를 만들기 위해서",
@@ -3675,6 +8379,7 @@ window.PLATING_LESSONS = [
         "day": 7,
         "topic": "무전해·치환도금",
         "scope": "both",
+        "difficulty": "normal",
         "question": "치환도금이 전기가 없는데도 ‘화학 반응’이라고 말하는 이유는?",
         "options": [
           "중성자가 이동하기 때문",
@@ -3684,6 +8389,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 1,
         "explanation": "치환도금도 산화·환원 반응입니다. 전자는 정류기가 아니라 바탕 금속이 녹으며 직접 내놓습니다."
+      },
+      {
+        "id": "d7q26",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "전기(정류기) 없이 금속을 입히는 방법 두 가지는?",
+        "options": [
+          "치환도금과 무전해도금",
+          "전기도금과 양극산화",
+          "에칭과 탈지",
+          "여과와 교반"
+        ],
+        "answerIndex": 0,
+        "explanation": "전기 없이 금속을 입히는 방법은 치환도금(자리바꿈)과 무전해도금(환원제가 전자 배달) 두 가지입니다."
+      },
+      {
+        "id": "d7q27",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "무전해도금을 영어로 무엇이라고 하는가?",
+        "options": [
+          "displacement",
+          "electrolyte",
+          "anode",
+          "electroless"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해도금은 전기 없이 화학 반응으로 하는 도금으로 electroless라고 합니다. 치환도금은 displacement입니다."
+      },
+      {
+        "id": "d7q28",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "‘의자 뺏기’ 비유에서 자리를 비켜 주는 쪽은?",
+        "options": [
+          "정류기",
+          "환원제",
+          "바탕 금속",
+          "새로 붙는 금속 이온"
+        ],
+        "answerIndex": 2,
+        "explanation": "치환도금은 바탕 금속이 자리를 비켜 주며 전자를 내놓고, 더 안정한 금속 이온이 그 자리에 앉는 ‘의자 뺏기’입니다."
+      },
+      {
+        "id": "d7q29",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "무전해도금에서 ‘전자 배달부’로 미리 넣어 두는 약품의 예는?",
+        "options": [
+          "염화나트륨",
+          "차아인산나트륨",
+          "황산구리",
+          "질산은"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해도금은 도금액 속에 환원제(예: 차아인산나트륨 NaH₂PO₂)를 미리 넣어 두고 전자를 계속 배달하게 합니다."
+      },
+      {
+        "id": "d7q30",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "‘자기촉매(autocatalytic) 도금’이 뜻하는 것은?",
+        "options": [
+          "자기 표면이 다시 촉매가 되는 도금",
+          "자석에 붙는 도금",
+          "전류가 스스로 흐르는 도금",
+          "촉매가 전혀 필요 없는 도금"
+        ],
+        "answerIndex": 0,
+        "explanation": "자기촉매 도금은 한 번 깔린 니켈 표면 자체가 다시 촉매가 되어 반응이 계속 이어지는 방식입니다."
+      },
+      {
+        "id": "d7q31",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "무전해 니켈에 함께 섞여 들어가는 인(P)의 함량은 보통 어느 정도인가?",
+        "options": [
+          "30~50%",
+          "0.001% 미만",
+          "90% 이상",
+          "1~13%"
+        ],
+        "answerIndex": 3,
+        "explanation": "차아인산나트륨을 쓰면 보통 1~13%의 인이 니켈과 함께 석출됩니다(저인·중인·고인)."
+      },
+      {
+        "id": "d7q32",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "치환도금 막의 두께를 머리카락 굵기에 비유하면?",
+        "options": [
+          "머리카락보다 수천 배 두껍다",
+          "손가락 굵기",
+          "머리카락 굵기의 수천 분의 1",
+          "머리카락 굵기와 같다"
+        ],
+        "answerIndex": 2,
+        "explanation": "치환도금 막은 보통 수십~수백 nm로, 머리카락 굵기의 수천 분의 1에 불과합니다."
+      },
+      {
+        "id": "d7q33",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "‘씨앗(촉매) 위에서만 싹이 트고, 자란 가지도 다시 씨앗이 된다’는 비유에서 ‘자란 가지’가 다시 되는 것은?",
+        "options": [
+          "양극",
+          "촉매(씨앗)",
+          "환원제",
+          "정류기"
+        ],
+        "answerIndex": 1,
+        "explanation": "니켈 층이 한 번 깔리면 그 니켈 표면 자체가 다시 촉매가 되어(자기촉매) 반응이 계속 이어집니다."
+      },
+      {
+        "id": "d7q34",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "치환도금 반응 Cu + 2Ag⁺ → Cu²⁺ + 2Ag에서 녹아 나가며 산화되는 것은?",
+        "options": [
+          "Cu(구리)",
+          "Ag⁺(은 이온)",
+          "Ag(은)",
+          "Cu²⁺(구리 이온)"
+        ],
+        "answerIndex": 0,
+        "explanation": "구리 위에 은이 달라붙을 때 구리가 녹아 나가며 전자를 주고(산화), Ag⁺가 전자를 받아 은이 됩니다(환원)."
+      },
+      {
+        "id": "d7q35",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "치환도금 반응 Cu + 2Ag⁺ → Cu²⁺ + 2Ag에서 환원되는 것은?",
+        "options": [
+          "Ag⁺",
+          "Cu²⁺",
+          "정류기",
+          "Cu"
+        ],
+        "answerIndex": 0,
+        "explanation": "Ag⁺가 전자를 받아 은 금속(Ag)으로 환원됩니다. 전자를 내놓는 쪽은 구리입니다."
+      },
+      {
+        "id": "d7q36",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "알루미늄 표면에 아연을 얇게 입히는 ‘아연 치환(징케이트)’에 대한 설명으로 맞는 것은?",
+        "options": [
+          "전기 은도금의 하지다",
+          "도금 후 광택 처리다",
+          "그 자체가 최종 아연 도금이다",
+          "아연 도금이 아니라 무전해 니켈을 입히기 위한 전처리다"
+        ],
+        "answerIndex": 3,
+        "explanation": "징케이트는 아연 도금이 아니라 무전해 니켈(EN)을 입히기 위한 전처리입니다. 알루미늄이 녹으며 전자를 주고 Zn²⁺가 아연이 됩니다."
+      },
+      {
+        "id": "d7q37",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해도금으로 원하는 두께까지 쌓아 올리는 범위로 알맞은 것은?",
+        "options": [
+          "1 nm 이하",
+          "수십~수백 nm에서 멈춘다",
+          "수 μm~수십 μm",
+          "수 mm~수 cm"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해도금은 환원제가 계속 전자를 공급해 원하는 두께(수 μm~수십 μm)까지 쌓아 올릴 수 있습니다. 치환도금은 수십~수백 nm에서 멈춥니다."
+      },
+      {
+        "id": "d7q38",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해도금에서 ‘자연분해’가 뜻하는 것은?",
+        "options": [
+          "도금액이 자연스럽게 맑아지는 것",
+          "도금액 통째로 금속 덩어리로 굳어 버리는 것",
+          "제품이 스스로 부서지는 것",
+          "환원제가 두 배로 늘어나는 것"
+        ],
+        "answerIndex": 1,
+        "explanation": "환원제가 물속 어디서나 전자를 뿌리면 액 전체가 금속 덩어리로 굳어 버립니다. 이것을 자연분해라고 합니다."
+      },
+      {
+        "id": "d7q39",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "촉매 활성화 없이 무전해 니켈 욕에 제품을 넣으면 어떻게 되는가?",
+        "options": [
+          "두께가 두 배로 빨리 나온다",
+          "도금액이 저절로 맑아진다",
+          "정류기가 켜진다",
+          "반응이 시작되지 않는다"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해도금은 활성화된 금속 표면(촉매) 위에서만 전자가 오가도록 설계됩니다. 촉매 활성화가 없으면 반응이 시작되지 않습니다."
+      },
+      {
+        "id": "d7q40",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "니켈 층이 한 번 깔린 뒤에도 도금이 계속 이어지는 까닭은?",
+        "options": [
+          "정류기가 전자를 밀기 때문",
+          "도금액이 얼지 않기 때문",
+          "니켈 표면 자체가 다시 촉매(자기촉매)가 되기 때문",
+          "바탕 금속이 계속 녹아 나오기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "처음에는 팔라듐 같은 촉매로 표면을 활성화해 시작하지만, 니켈 층이 한 번 깔리면 그 니켈 표면 자체가 다시 촉매가 되어 반응이 계속 이어집니다."
+      },
+      {
+        "id": "d7q41",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "전기도금에서 두께 편차가 생기는 원인은?",
+        "options": [
+          "촉매가 없어서",
+          "도금액이 탁해서",
+          "전기가 모서리·돌출부에 몰려서",
+          "환원제가 많아서"
+        ],
+        "answerIndex": 2,
+        "explanation": "전기도금은 전기가 모서리·돌출부에 몰려 두께 편차가 생기기 쉽습니다. 무전해도금은 전류가 흐르지 않아 그런 쏠림이 없습니다."
+      },
+      {
+        "id": "d7q42",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕이 시간이 지나며 서서히 변하는 것을 무엇이라고 하는가?",
+        "options": [
+          "노화",
+          "자연분해",
+          "활성화",
+          "석출"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈 욕은 서서히 노화되므로 관리가 중요합니다. 반응 속도는 온도·pH에 민감합니다."
+      },
+      {
+        "id": "d7q43",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕의 연속 여과기에서 확인하고 교체하는 것은?",
+        "options": [
+          "은판",
+          "양극백",
+          "로딩바",
+          "차압·필터"
+        ],
+        "answerIndex": 3,
+        "explanation": "연속 여과기로 입자·부산물을 관리하며, 차압·필터 교체를 현장 체크로 챙깁니다."
+      },
+      {
+        "id": "d7q44",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕에서 보충하는 약품 두 가지는?",
+        "options": [
+          "정류기와 배선",
+          "구리와 아연",
+          "환원제와 pH 조정제",
+          "은판과 로딩바"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈 욕에서는 환원제·pH 조정제를 보충합니다."
+      },
+      {
+        "id": "d7q45",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕에서 액이 탁해지거나 탱크 벽·히터에 니켈이 판처럼 붙는 것은 무엇의 조짐인가?",
+        "options": [
+          "은 이온 충분",
+          "자연분해 조짐",
+          "치환도금 완료",
+          "촉매 활성화 완료"
+        ],
+        "answerIndex": 1,
+        "explanation": "액이 탁해지거나 탱크 벽·히터에 니켈이 판처럼 붙으면 자연분해 조짐입니다. pH·온도·부하율·오염을 확인하고 여과·정비합니다."
+      },
+      {
+        "id": "d7q46",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕의 부하율이 너무 높으면 생기는 일은?",
+        "options": [
+          "욕이 빨리 노화되고 두께·품질이 흔들린다",
+          "도금이 균일하고 빨라진다",
+          "환원제가 필요 없어진다",
+          "액이 맑아진다"
+        ],
+        "answerIndex": 0,
+        "explanation": "부하율(도금액 1 L당 담기는 표면적, dm²/L)이 너무 높으면 욕이 빨리 노화되고 두께·품질이 흔들립니다."
+      },
+      {
+        "id": "d7q47",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "알루미늄 무전해 니켈 전처리 순서에서 ‘아연 치환 → 수세’ 다음에 오는 (괄호 친) 단계는?",
+        "options": [
+          "탈지",
+          "산세",
+          "건조",
+          "촉매 활성화"
+        ],
+        "answerIndex": 3,
+        "explanation": "순서는 탈지 → 수세 → 산세 → 수세 → 아연 치환 → 수세 → (촉매 활성화) → 무전해 니켈 → 수세 → 건조입니다."
+      },
+      {
+        "id": "d7q48",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕에서 매일 기록하는 세 가지는?",
+        "options": [
+          "정류기 전압·전류·저항",
+          "은판 무게·면적·두께",
+          "온도·pH·부하율",
+          "제품 무게·색·가격"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈 욕은 온도(85~90°C)·pH(산성욕 4.5~5.0 부근)·부하율(dm²/L)을 매일 기록합니다."
+      },
+      {
+        "id": "d7q49",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "구리 파이프에 전기 은도금을 할 때 ‘치환 은’이 먼저 깔릴 수 있는 원인은?",
+        "options": [
+          "로딩바가 길어서",
+          "구리가 은 이온과 만나기 때문",
+          "정류기 전압이 낮아서",
+          "도금액이 차가워서"
+        ],
+        "answerIndex": 1,
+        "explanation": "구리 파이프에 전기 은도금을 할 때는 구리가 은 이온과 만나 얇은 치환 은이 먼저 깔릴 수 있습니다."
+      },
+      {
+        "id": "d7q50",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈에 들어 있는 인(P)의 함량에 따라 달라지는 성질은?",
+        "options": [
+          "경도·내식성",
+          "은판의 면적",
+          "정류기 전압",
+          "로딩바 길이"
+        ],
+        "answerIndex": 0,
+        "explanation": "차아인산나트륨을 쓰면 1~13%의 인이 니켈과 함께 석출되고, 저인·중인·고인에 따라 경도·내식성이 달라집니다."
+      },
+      {
+        "id": "d7q51",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 피막의 인 함량 구분을 바르게 나타낸 것은?",
+        "options": [
+          "양인·음인·중성인",
+          "적인·청인",
+          "산인·염기인",
+          "고인·중인·저인"
+        ],
+        "answerIndex": 3,
+        "explanation": "인 함량에 따라 저인·중인·고인으로 나누며, 함량에 따라 경도·내식성이 달라집니다."
+      },
+      {
+        "id": "d7q52",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈이 관리가 특히 중요한 까닭은?",
+        "options": [
+          "양극이 없기 때문",
+          "제품이 무겁기 때문",
+          "반응 속도가 온도·pH에 민감하고 욕이 서서히 노화되기 때문",
+          "정류기 전압이 너무 높기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 반응 속도가 온도·pH에 민감하고 욕이 서서히 노화되므로 관리가 중요합니다."
+      },
+      {
+        "id": "d7q53",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "치환도금과 무전해도금의 결과를 바르게 비교한 것은?",
+        "options": [
+          "치환이 더 두껍다",
+          "치환은 얇게 멈추고, 무전해는 두껍게 계속 자란다",
+          "둘 다 두껍게 자란다",
+          "둘 다 얇게 멈춘다"
+        ],
+        "answerIndex": 1,
+        "explanation": "치환도금은 ‘한 번 자리 바꾸고 끝’이라 얇게 멈추고, 무전해도금은 ‘전자 배달이 계속 이어져’ 두껍게 자랍니다."
+      },
+      {
+        "id": "d7q54",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "치환도금과 무전해도금에서 전자를 공급하는 쪽을 바르게 짝지은 것은?",
+        "options": [
+          "치환도금: 바탕 금속이 녹으며 전자 / 무전해도금: 환원제가 전자",
+          "둘 다 정류기가 전자 공급",
+          "치환도금: 환원제 / 무전해도금: 정류기",
+          "둘 다 바탕 금속이 전자 공급"
+        ],
+        "answerIndex": 0,
+        "explanation": "치환도금은 바탕 금속이 녹아 나가며 전자를 내놓고, 무전해도금은 도금액 속 환원제가 전자를 직접 건넵니다."
+      },
+      {
+        "id": "d7q55",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "구리 위에 은이 달라붙는 치환도금의 반응식은?",
+        "options": [
+          "Cu²⁺ + 2Ag → Cu + 2Ag⁺",
+          "Ni²⁺ + 2e⁻ → Ni",
+          "Ag⁺ + e⁻ → Ag만 단독으로",
+          "Cu + 2Ag⁺ → Cu²⁺ + 2Ag"
+        ],
+        "answerIndex": 3,
+        "explanation": "구리가 녹아 나가며 전자를 주고 Ag⁺가 전자를 받아 은이 됩니다: Cu + 2Ag⁺ → Cu²⁺ + 2Ag."
+      },
+      {
+        "id": "d7q56",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "아연 치환 후 물로 헹군 제품을 공기 중에 오래 두지 말고 바로 다음 조에 넣어야 하는 까닭은?",
+        "options": [
+          "정류기를 켜기 위해서",
+          "도금액 온도를 낮추려고",
+          "치환 직후 바탕이 변하지 않게 하려고",
+          "물이 마르면 제품이 무거워져서"
+        ],
+        "answerIndex": 2,
+        "explanation": "아연 치환 후에는 물로 헹군 뒤 공기 중에 오래 두지 말고 바로 다음 조(무전해 니켈 등)에 입조합니다. 치환 직후 바탕이 변하지 않게 하려는 것입니다."
+      },
+      {
+        "id": "d7q57",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 팔라듐(Pd) 같은 촉매의 역할은?",
+        "options": [
+          "인(P)을 없앤다",
+          "처음에 표면을 활성화해 반응을 시작하게 한다",
+          "도금액을 식힌다",
+          "전류를 만든다"
+        ],
+        "answerIndex": 1,
+        "explanation": "처음에는 팔라듐 같은 촉매로 표면을 활성화해 반응을 시작합니다. 일단 니켈 층이 깔리면 그 표면이 다시 촉매가 됩니다."
+      },
+      {
+        "id": "d7q58",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해도금이 정류기 없이 일어나는 까닭은?",
+        "options": [
+          "환원제가 금속 이온에게 전자를 직접 건네기 때문",
+          "바탕 금속이 녹아 나오기 때문",
+          "전류가 저절로 흐르기 때문",
+          "물이 전기를 만들기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해도금은 정류기 없이 도금액 속 환원제가 전자를 직접 건넵니다. 그래서 바탕 금속이 녹지 않아도 반응이 이어집니다."
+      },
+      {
+        "id": "d7q59",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "치환도금에서 전류가 없는데도 금속이 붙는 까닭은?",
+        "options": [
+          "도금액이 차가워서",
+          "정류기가 몰래 켜져 있어서",
+          "환원제가 전자를 배달해서",
+          "바탕 금속이 녹으며 내놓은 전자를 금속 이온이 받아서"
+        ],
+        "answerIndex": 3,
+        "explanation": "치환도금은 바탕 금속이 녹아 나가며 전자를 내놓고, 그 전자를 더 안정한 금속 이온이 받아 달라붙습니다."
+      },
+      {
+        "id": "d7q60",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕에서 ‘교반’이 맡는 역할은?",
+        "options": [
+          "은판 공급",
+          "pH 고정만",
+          "입자·부산물 관리(연속 여과와 함께)",
+          "전류 인가"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈 욕은 연속 여과와 교반으로 입자·부산물을 관리합니다."
+      },
+      {
+        "id": "d7q61",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "알루미늄을 전처리 없이 바로 도금하면 잘 벗겨지는 까닭은?",
+        "options": [
+          "알루미늄은 전기를 통하지 않아서",
+          "알루미늄은 산화막이 강해",
+          "알루미늄은 비금속이라서",
+          "알루미늄은 녹아서"
+        ],
+        "answerIndex": 1,
+        "explanation": "알루미늄은 산화막이 강해 바로 도금하면 잘 벗겨집니다. 그래서 먼저 얇은 아연 치환(징케이트)으로 바탕을 바꾼 뒤 무전해 니켈로 두껍고 균일하게 쌓습니다."
+      },
+      {
+        "id": "d7q62",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해 니켈 욕의 온도·pH·부하율을 매일 기록하는 목적은?",
+        "options": [
+          "반응 속도가 온도·pH에 민감하고 욕 노화를 챙기려고",
+          "정류기 전압을 높이려고",
+          "제품 무게를 줄이려고",
+          "은판 면적을 늘리려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈은 반응 속도가 온도·pH에 민감하고 욕이 서서히 노화되므로 온도·pH·부하율을 매일 기록해 관리합니다."
+      },
+      {
+        "id": "d7q63",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "무전해도금이 복잡한 파이프 내·외부, 나사산, 깊은 홈에 균일한 두께를 입히는 바탕은?",
+        "options": [
+          "환원제가 비싸기 때문",
+          "정류기 전압이 일정하기 때문",
+          "막이 아주 얇기 때문",
+          "전류가 흐르지 않아 전기 쏠림이 없기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해도금은 전류가 흐르지 않아 전기 쏠림이 없습니다. 그래서 도금액이 닿는 곳이면 어디서나 같은 반응이 일어나 복잡한 형상에도 균일합니다."
+      },
+      {
+        "id": "d7q64",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "치환도금도 전기가 없지만 ‘산화·환원 반응’이라고 하는 까닭은?",
+        "options": [
+          "물이 전기로 변하기 때문",
+          "촉매가 전자를 만들기 때문",
+          "바탕 금속이 산화(녹아 나감)되고 금속 이온이 환원(석출)되기 때문",
+          "전류가 조금 흐르기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "치환도금은 전류 없이도 바탕 금속이 녹아 나가는 산화와 금속 이온이 달라붙는 환원이 짝으로 일어나기 때문에 화학 반응입니다."
+      },
+      {
+        "id": "d7q65",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "치환도금이 얇게 멈추고 무전해도금이 두껍게 자라는 차이를 전자 공급원으로 바르게 설명한 것은?",
+        "options": [
+          "둘 다 바탕 금속이 계속 녹아 나오기 때문",
+          "치환도금은 바탕 금속이 완전히 덮이면 녹아 나올 바탕이 없어 전자 공급이 끊겨 멈추고, 무전해도금은 환원제가 계속 전자를 공급해 멈추지 않는다",
+          "치환도금은 환원제가 많고, 무전해도금은 환원제가 없기 때문",
+          "치환도금은 정류기가 켜져 있고, 무전해도금은 꺼져 있기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "치환도금은 표면이 새 금속으로 싹 덮이면 더 이상 녹아 나올 바탕이 없어 반응이 저절로 멈춥니다. 무전해도금은 환원제가 계속 전자를 공급하므로 원하는 두께까지 쌓입니다."
+      },
+      {
+        "id": "d7q66",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "아연 치환(징케이트) 반응에서 산화되는 금속과 환원되는 이온을 바르게 짝지은 것은?",
+        "options": [
+          "산화: 알루미늄 / 환원: Zn²⁺",
+          "산화: Zn²⁺ / 환원: 알루미늄",
+          "산화: 구리 / 환원: Ag⁺",
+          "산화: 은 / 환원: Cu²⁺"
+        ],
+        "answerIndex": 0,
+        "explanation": "아연 치환은 알루미늄이 녹으며 전자를 주고(산화) Zn²⁺가 그 전자를 받아 아연이 되는(환원) 치환도금입니다. 무전해 니켈 전처리로 씁니다."
+      },
+      {
+        "id": "d7q67",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "무전해도금에서 처음에는 팔라듐 같은 촉매가 필요하지만, 니켈 층이 깔린 뒤에는 촉매가 없어도 계속되는 까닭은?",
+        "options": [
+          "환원제가 촉매로 변하기 때문",
+          "정류기가 켜지기 때문",
+          "팔라듐이 도금액 전체에 퍼지기 때문",
+          "니켈 표면 자체가 다시 촉매(자기촉매)가 되기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "일단 니켈 층이 한 번 깔리면 그 니켈 표면 자체가 다시 촉매가 되어 반응이 계속 이어집니다. 이것이 자기촉매 도금입니다."
+      },
+      {
+        "id": "d7q68",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "치환도금 반응 Cu + 2Ag⁺ → Cu²⁺ + 2Ag에서 Cu가 잃는 전자 수와 Ag⁺ 2개가 받는 전자 수를 바르게 짝지은 것은?",
+        "options": [
+          "Cu는 2개 잃고, Ag⁺ 2개가 합쳐 1개 받는다",
+          "둘 다 전자를 주고받지 않는다",
+          "Cu는 2개 잃고, Ag⁺ 2개가 합쳐 2개 받는다",
+          "Cu는 1개 잃고, Ag⁺ 2개가 합쳐 1개 받는다"
+        ],
+        "answerIndex": 2,
+        "explanation": "Cu → Cu²⁺로 전자 2개를 잃고(산화), 2Ag⁺가 그 전자 2개를 하나씩 나눠 받아 2Ag가 됩니다(환원)."
+      },
+      {
+        "id": "d7q69",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "구리 파이프에 전기 은도금을 할 때 ‘치환 은’이 문제가 되는 까닭과 대응을 바르게 짝지은 것은?",
+        "options": [
+          "치환 은이 두꺼워 두께를 줄인다 / 정류기를 끈다",
+          "치환 은이 아주 단단해서 도금이 더 잘 된다 / 그대로 둔다",
+          "치환 은이 다공성이라 밀착이 나빠질 수 있다 / 스트라이크 도금이나 빠른 입조로 치환을 억제한다",
+          "치환 은이 은 이온을 모두 소모한다 / 도금액을 식힌다"
+        ],
+        "answerIndex": 2,
+        "explanation": "구리와 은 이온이 만나 먼저 깔리는 치환 은은 다공성이라 밀착이 나빠질 수 있습니다. 그래서 스트라이크 도금이나 빠른 입조로 치환을 억제합니다."
+      },
+      {
+        "id": "d7q70",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "알루미늄 파이프에 무전해 니켈을 입히는 이유와 전처리 흐름을 바르게 설명한 것은?",
+        "options": [
+          "알루미늄은 산화막이 강해 바로 도금하면 잘 벗겨지므로 아연 치환으로 바탕을 바꾼 뒤 무전해 니켈로 두껍고 균일하게 쌓는다",
+          "알루미늄은 전기가 잘 통해 바로 전기 은도금만 한다",
+          "산화막을 더 두껍게 키운 뒤 바로 도금한다",
+          "아연 치환은 최종 도금이므로 그 위에 아무것도 입히지 않는다"
+        ],
+        "answerIndex": 0,
+        "explanation": "알루미늄은 산화막이 강해 바로 도금하면 잘 벗겨집니다. 탈지 → 산세 → 아연 치환(징케이트) → (촉매 활성화) → 무전해 니켈 흐름으로 두껍고 균일한 층을 쌓습니다."
+      },
+      {
+        "id": "d7q71",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "아연 치환(징케이트)이 ‘아연 도금’이 아니라고 말하는 까닭은?",
+        "options": [
+          "아연이 전혀 생기지 않기 때문",
+          "아연 대신 은이 생기기 때문",
+          "전기를 써서 만든 두꺼운 아연층이기 때문",
+          "아연은 아주 얇은 치환 층이고, 그 위에 무전해 니켈을 입히기 위한 중간 바탕이기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "징케이트는 알루미늄이 녹으며 전자를 주고 Zn²⁺가 아연이 되어 아주 얇게 깔리는 치환 층입니다. 최종 도금이 아니라 무전해 니켈을 입히기 위한 전처리입니다."
+      },
+      {
+        "id": "d7q72",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "무전해 니켈 욕의 부하율이 너무 높을 때 생기는 일과 그 관리 방법을 바르게 짝지은 것은?",
+        "options": [
+          "환원제가 필요 없어지므로 pH만 본다",
+          "은판을 늘리면 해결된다",
+          "욕이 빨리 노화되고 두께·품질이 흔들리므로 부하율(dm²/L)을 매일 기록한다",
+          "도금이 더 균일해지므로 기록하지 않는다"
+        ],
+        "answerIndex": 2,
+        "explanation": "부하율은 도금액 1 L당 담기는 표면적(dm²/L)입니다. 너무 높으면 욕이 빨리 노화되고 두께·품질이 흔들리므로 매일 기록해 관리합니다."
+      },
+      {
+        "id": "d7q73",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "무전해 니켈 욕에서 액이 탁해지고 탱크 벽·히터에 니켈이 판처럼 붙었다. 확인할 것과 조치는?",
+        "options": [
+          "도금 시간을 두 배로 늘린다",
+          "pH·온도·부하율·오염을 확인하고 여과·정비한다",
+          "정류기 전압을 올린다",
+          "그대로 두면 더 좋아진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "액이 탁해지거나 탱크 벽·히터에 니켈이 판처럼 붙으면 자연분해 조짐입니다. pH·온도·부하율·오염을 확인하고 여과·정비합니다."
+      },
+      {
+        "id": "d7q74",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "치환도금 반응 Cu + 2Ag⁺ → Cu²⁺ + 2Ag의 산화·환원을 바르게 짝지은 것은?",
+        "options": [
+          "Cu는 산화(전자 잃음), Ag⁺는 환원(전자 얻음)",
+          "Cu는 환원, Ag⁺는 산화",
+          "둘 다 산화",
+          "둘 다 환원"
+        ],
+        "answerIndex": 0,
+        "explanation": "바탕 금속 Cu가 전자를 잃고 녹아 나가는 산화, Ag⁺가 그 전자를 받아 은으로 석출되는 환원입니다."
+      },
+      {
+        "id": "d7q75",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "무전해 니켈에 들어가는 인(P)의 근원과 그 영향은?",
+        "options": [
+          "정류기에서 오며 두께를 두 배로 만든다",
+          "은판에서 오며 색을 바꾼다",
+          "물에서 오며 아무 영향이 없다",
+          "차아인산나트륨에서 오며 1~13%가 석출되어 경도·내식성을 바꾼다"
+        ],
+        "answerIndex": 3,
+        "explanation": "차아인산나트륨(NaH₂PO₂)을 쓰면 보통 1~13%의 인이 니켈과 함께 석출되어 저인·중인·고인에 따라 경도·내식성이 달라집니다."
+      },
+      {
+        "id": "d7q76",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "무전해도금이 복잡 형상에 유리하지만 관리가 중요한 두 가지 이유는?",
+        "options": [
+          "두께가 얇게 멈추고, 바탕 금속이 녹기 때문",
+          "환원제가 없고, 촉매가 필요 없기 때문",
+          "전류 쏠림이 없어 균일하지만, 반응 속도가 온도·pH에 민감하고 욕이 서서히 노화되기 때문",
+          "정류기가 필요하고, 도금액이 얼기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해도금은 전류 쏠림이 없어 복잡한 형상에도 균일합니다. 다만 반응 속도가 온도·pH에 민감하고 욕이 서서히 노화되어 관리가 중요합니다."
+      },
+      {
+        "id": "d7q77",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "치환도금의 특징을 전기도금·무전해도금과 비교해 바르게 설명한 것은?",
+        "options": [
+          "전류 없이 환원제가 전자를 배달한다",
+          "전류 없이 바탕 금속이 녹으며 전자를 내놓고, 새 금속이 표면을 덮으면 자동으로 멈춘다",
+          "정류기로 전자를 밀어 넣어 두껍게 자란다",
+          "환원제가 계속 전자를 배달해 두껍게 자란다"
+        ],
+        "answerIndex": 1,
+        "explanation": "치환도금은 정류기도 환원제도 없이 바탕 금속이 녹으며 전자를 내놓고, 더 안정한 금속 이온이 그 자리에 앉습니다. 표면이 새 금속으로 덮이면 자동으로 멈춥니다."
+      },
+      {
+        "id": "d7q78",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "무전해 니켈 욕에서 연속 여과와 교반을 하는 목적과 확인 항목은?",
+        "options": [
+          "입자·부산물을 관리하려고, 연속 여과기의 차압·필터 교체를 확인한다",
+          "은판을 녹이려고, 양극백을 확인한다",
+          "전류를 올리려고, 정류기 전압을 확인한다",
+          "도금액 색을 맞추려고, 로딩바를 확인한다"
+        ],
+        "answerIndex": 0,
+        "explanation": "연속 여과와 교반으로 입자·부산물을 관리하며, 연속 여과기의 차압·필터 교체를 현장 체크로 확인합니다."
+      },
+      {
+        "id": "d7q79",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "전기도금·치환도금·무전해도금의 ‘전자 공급원’을 바르게 짝지은 것은?",
+        "options": [
+          "전기도금=환원제, 치환도금=정류기, 무전해도금=바탕 금속",
+          "셋 다 정류기",
+          "셋 다 환원제",
+          "전기도금=정류기, 치환도금=바탕 금속, 무전해도금=환원제"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기도금은 정류기, 치환도금은 녹아 나가는 바탕 금속, 무전해도금은 도금액 속 환원제가 전자를 공급합니다."
+      },
+      {
+        "id": "d7q80",
+        "day": 7,
+        "topic": "무전해·치환도금",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "구리 파이프의 치환 은을 억제하지 않고 그대로 전기 은도금하면 생길 수 있는 문제는?",
+        "options": [
+          "구리가 은이 된다",
+          "아무 문제가 없다",
+          "치환 층이 다공성이라 밀착이 나빠질 수 있다",
+          "은이 두 배로 두껍고 좋아진다"
+        ],
+        "answerIndex": 2,
+        "explanation": "구리 위에 먼저 깔리는 치환 은은 다공성이라 밀착이 나빠질 수 있습니다. 그래서 스트라이크 도금이나 빠른 입조로 치환을 억제합니다."
       }
     ]
   },
@@ -3733,6 +9318,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "pH가 3인 용액과 pH가 5인 용액의 수소 이온(H⁺) 농도 차이는?",
         "options": [
           "2배 차이",
@@ -3748,6 +9334,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알칼리 탈지의 pH 범위로 가장 알맞은 것은?",
         "options": [
           "pH 4~6",
@@ -3763,6 +9350,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "산세·에칭의 pH 범위로 가장 알맞은 것은?",
         "options": [
           "pH 10~12",
@@ -3778,6 +9366,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금 전처리에서 에칭(산세)의 역할은?",
         "options": [
           "도금 두께를 측정한다",
@@ -3793,6 +9382,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "탈지 후 수세(물 헹굼)가 부족할 때 생기는 문제로 가장 알맞은 것은?",
         "options": [
           "남은 알칼리(OH⁻)와 산(H⁺)이 중화 반응을 일으켜 다음 조의 pH가 틀어지고 액 수명이 짧아진다",
@@ -3808,6 +9398,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "pH 7은 어떤 용액인가?",
         "options": [
           "강한 산성",
@@ -3823,6 +9414,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "pH 숫자가 작을수록 어떤 성질이 강한가?",
         "options": [
           "중성",
@@ -3838,6 +9430,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알칼리 탈지액이 기름을 떼어 내는 두 가지 방법은?",
         "options": [
           "침전과 여과",
@@ -3853,6 +9446,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "계면활성제가 탈지에서 하는 일은?",
         "options": [
           "기름방울을 감싸 물속에 둥둥 띄워 씻겨 나가게 한다",
@@ -3868,6 +9462,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알칼리 탈지액의 온도로 흔히 쓰이는 범위는?",
         "options": [
           "0~5°C",
@@ -3883,6 +9478,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "탈지와 산세의 역할을 바르게 구분한 것은?",
         "options": [
           "둘 다 같은 역할이다",
@@ -3898,6 +9494,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "산세를 너무 오래 담그면(과에칭) 생기는 문제는?",
         "options": [
           "pH가 자동으로 7이 된다",
@@ -3913,6 +9510,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "‘앵커(anchor)’가 뜻하는 것은?",
         "options": [
           "도금층이 꽉 맞물려 붙도록 만든 표면의 미세한 요철(작은 홈)",
@@ -3928,6 +9526,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금 불량의 대부분이 전처리에서 시작된다고 하는 이유는?",
         "options": [
           "도금액 가격이 비싸기 때문",
@@ -3943,6 +9542,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "수세조를 관리하는 방법으로 가장 알맞은 것은?",
         "options": [
           "한 번 담갔다 빼는 것으로 끝낸다",
@@ -3958,6 +9558,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "물막 끊김 검사(water break test)로 확인할 수 있는 것은?",
         "options": [
           "도금 두께",
@@ -3973,6 +9574,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "pH 계측기를 정기적으로 교정할 때 쓰는 것은?",
         "options": [
           "완충액과 온도 보정",
@@ -3988,6 +9590,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "산을 묽힐 때 안전을 위해 지켜야 할 것은?",
         "options": [
           "물을 산에 붓는다",
@@ -4003,6 +9606,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "전처리 기본 순서로 가장 알맞은 것은?",
         "options": [
           "도금 → 탈지 → 산세",
@@ -4018,6 +9622,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "구리 파이프의 산세에 흔히 쓰는 산 계열과 알루미늄에 흔히 쓰는 산 계열을 바르게 짝지은 것은?",
         "options": [
           "둘 다 염산만 쓴다",
@@ -4033,6 +9638,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "pH가 5에서 3으로 변하면 산의 농도는 어떻게 되는가?",
         "options": [
           "100배 진해진다",
@@ -4048,6 +9654,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "수세가 부족해 앞 공정 약품이 다음 조로 옮겨 가는 현상을 부르는 말은?",
         "options": [
           "자연분해",
@@ -4063,6 +9670,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금 직전에 표면의 물막을 ‘끊기지 않게 관리’하는 이유는?",
         "options": [
           "물이 전기를 막기 때문",
@@ -4078,6 +9686,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "normal",
         "question": "탈지가 부족할 때 생기기 쉬운 불량은?",
         "options": [
           "정류기 전압이 오르는 현상",
@@ -4093,6 +9702,7 @@ window.PLATING_LESSONS = [
         "day": 8,
         "topic": "pH·탈지·에칭",
         "scope": "common",
+        "difficulty": "easy",
         "question": "pH가 높은 용액(알칼리)에 많은 이온은?",
         "options": [
           "수산화 이온(OH⁻)",
@@ -4102,6 +9712,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 0,
         "explanation": "알칼리성 용액에는 수산화 이온(OH⁻)이 많고, 산성 용액에는 수소 이온(H⁺)이 많습니다."
+      },
+      {
+        "id": "d8q26",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "pH가 1만 변해도 이온 농도는 몇 배씩 변하는가?",
+        "options": [
+          "2배",
+          "100배",
+          "같다",
+          "10배"
+        ],
+        "answerIndex": 3,
+        "explanation": "pH는 로그 눈금입니다. 한 칸만 변해도 이온 농도가 10배씩 뜁니다."
+      },
+      {
+        "id": "d8q27",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "pH를 일상의 무엇에 비유했는가?",
+        "options": [
+          "물의 무게",
+          "전류계 눈금",
+          "지진 규모",
+          "날씨 온도"
+        ],
+        "answerIndex": 2,
+        "explanation": "pH는 1만 변해도 이온 농도가 10배씩 뛰는 로그 눈금으로, 지진 규모가 1 올라가면 에너지가 수십 배 뛰는 것에 비유합니다."
+      },
+      {
+        "id": "d8q28",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "수소 이온(H⁺)이 많은 용액은 무엇인가?",
+        "options": [
+          "알칼리성",
+          "산성",
+          "염기성",
+          "중성"
+        ],
+        "answerIndex": 1,
+        "explanation": "수용액 속에 수소 이온(H⁺)이 많으면 산성(pH 0~6)입니다."
+      },
+      {
+        "id": "d8q29",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "산세를 영어로 무엇이라고 하는가?",
+        "options": [
+          "pickling",
+          "etching만",
+          "electroless",
+          "displacement"
+        ],
+        "answerIndex": 0,
+        "explanation": "산세는 pickling, 에칭은 etching이라고 합니다. 산세 또는 에칭은 산화막을 녹이고 표면을 아주 얕게 다듬는 공정입니다."
+      },
+      {
+        "id": "d8q30",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "계면활성제가 이어 주는 것은?",
+        "options": [
+          "산과 금속",
+          "전자와 양성자",
+          "은판과 로딩바",
+          "물과 기름 사이"
+        ],
+        "answerIndex": 3,
+        "explanation": "계면활성제는 물과 기름 사이를 이어 주는 분자로, 기름방울을 감싸 물속에 둥둥 띄웁니다."
+      },
+      {
+        "id": "d8q31",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "설거지할 때 주방 세제의 성질은?",
+        "options": [
+          "중성 기름",
+          "산성",
+          "약알칼리",
+          "강산"
+        ],
+        "answerIndex": 2,
+        "explanation": "알칼리 탈지액이 기름을 떼어 내는 원리는 주방 세제(약알칼리)로 설거지하는 것과 같습니다."
+      },
+      {
+        "id": "d8q32",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "산(H⁺)과 염기(OH⁻)가 만나면 생기는 반응은?",
+        "options": [
+          "자연분해",
+          "중화 반응",
+          "전기 분해",
+          "치환 도금"
+        ],
+        "answerIndex": 1,
+        "explanation": "알칼리(OH⁻)와 산(H⁺)이 만나면 중화 반응(H⁺ + OH⁻ → H₂O)이 일어나 열이 나고 서로의 힘을 깎아먹습니다."
+      },
+      {
+        "id": "d8q33",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "무전해 니켈에서 스틸 모재는 산세 후 어떤 단계가 더해지는가?",
+        "options": [
+          "촉매 활성화",
+          "아연 치환",
+          "수분 건조만",
+          "전기 은도금"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈은 알루미늄이면 알칼리 탈지·산세 후 아연 치환(징케이트), 스틸이면 산세 후 촉매 활성화 단계가 더해집니다."
+      },
+      {
+        "id": "d8q34",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수산화 이온(OH⁻)이 많은 용액의 pH 영역은?",
+        "options": [
+          "pH 4~6",
+          "pH 7",
+          "pH 8~14",
+          "pH 0~2"
+        ],
+        "answerIndex": 2,
+        "explanation": "수산화 이온(OH⁻)이 많으면 염기성·알칼리성(pH 8~14)입니다."
+      },
+      {
+        "id": "d8q35",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "pH 숫자가 클수록 어떤 성질이 강한가?",
+        "options": [
+          "중성",
+          "전기가 안 통함",
+          "약한 산",
+          "강한 알칼리"
+        ],
+        "answerIndex": 3,
+        "explanation": "pH 숫자가 작을수록 강한 산, 클수록 강한 알칼리입니다. pH 7이 중성입니다."
+      },
+      {
+        "id": "d8q36",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "pH 10~13 영역에서 하는 대표 전처리는?",
+        "options": [
+          "건조",
+          "알칼리 탈지",
+          "산세·에칭",
+          "도금"
+        ],
+        "answerIndex": 1,
+        "explanation": "알칼리 탈지는 pH 10~13에서 합니다. 산세·에칭은 pH 0~2입니다."
+      },
+      {
+        "id": "d8q37",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "pH 0~2 영역에서 하는 대표 전처리는?",
+        "options": [
+          "알칼리 탈지",
+          "산세·에칭",
+          "수세",
+          "건조"
+        ],
+        "answerIndex": 1,
+        "explanation": "산세·에칭은 pH 0~2의 산성 용액에서 산화막을 녹이고 미세한 요철(앵커)을 만듭니다."
+      },
+      {
+        "id": "d8q38",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "파이프 표면에 묻은 절삭유·방청유·손기름을 그냥 물로 헹구면?",
+        "options": [
+          "깨끗이 녹아 사라진다",
+          "비누가 된다",
+          "수소 이온이 된다",
+          "물과 섞이지 않아 둥둥 남는다"
+        ],
+        "answerIndex": 3,
+        "explanation": "기름은 물과 섞이지 않아 그냥 물로 헹구면 둥둥 남습니다. 알칼리 탈지로 비누화·유화시켜 떼어냅니다."
+      },
+      {
+        "id": "d8q39",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "알칼리 탈지의 ‘비누화’를 가장 잘 설명한 것은?",
+        "options": [
+          "산화막을 녹이는 것",
+          "물을 얼리는 것",
+          "동물성·식물성 기름(유지)이 염기와 반응해 비누처럼 물에 녹는 성분으로 바뀌는 것",
+          "기름방울을 비누로 감싸 띄우는 것"
+        ],
+        "answerIndex": 2,
+        "explanation": "비누화는 유지가 염기와 반응해 비누처럼 물에 녹는 성분으로 바뀌는 것입니다. 계면활성제가 기름방울을 감싸 띄우는 것은 유화입니다."
+      },
+      {
+        "id": "d8q40",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "알칼리 탈지의 ‘유화’를 가장 잘 설명한 것은?",
+        "options": [
+          "기름이 전기를 띠는 것",
+          "계면활성제가 기름방울을 감싸 물속에 둥둥 띄워 씻겨 나가게 하는 것",
+          "기름이 염기와 반응해 비누가 되는 것",
+          "산이 산화막을 녹이는 것"
+        ],
+        "answerIndex": 1,
+        "explanation": "유화는 계면활성제(물과 기름 사이를 이어 주는 분자)가 기름방울을 감싸 물속에 띄워 씻겨 나가게 하는 것입니다."
+      },
+      {
+        "id": "d8q41",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "기름을 먼저 빼야 하는 까닭은?",
+        "options": [
+          "다음 약품과 도금액이 금속에 직접 닿을 수 있어야 하기 때문",
+          "기름이 전기를 만들어서",
+          "기름이 도금을 두껍게 해서",
+          "기름이 은판을 녹여서"
+        ],
+        "answerIndex": 0,
+        "explanation": "기름 한 겹이 남으면 다음 약품과 도금액이 금속에 직접 닿지 못합니다. 그래서 탈지가 먼저입니다."
+      },
+      {
+        "id": "d8q42",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "산화막 위에 그대로 도금하면 어떤 비유에 해당하는가?",
+        "options": [
+          "나사에 페인트를 칠한 것",
+          "물에 기름을 띄운 것",
+          "얼음 위에 소금을 뿌린 것",
+          "스티커를 먼지 위에 붙인 것"
+        ],
+        "answerIndex": 3,
+        "explanation": "산화막(보이지 않는 녹) 위에 도금을 하면 스티커를 먼지 위에 붙인 것처럼 쉽게 벗겨집니다."
+      },
+      {
+        "id": "d8q43",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "산성 용액에서 산화막을 녹이는 이온은?",
+        "options": [
+          "Ag⁺ 이온",
+          "Na⁺ 이온",
+          "H⁺ 이온",
+          "OH⁻ 이온"
+        ],
+        "answerIndex": 2,
+        "explanation": "산성 용액의 H⁺ 이온이 산화막을 녹여 깨끗한 금속 속살을 드러냅니다."
+      },
+      {
+        "id": "d8q44",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "‘에칭(etching)’을 가장 잘 설명한 것은?",
+        "options": [
+          "전류를 흘려 은을 입히는 것",
+          "산으로 표면을 아주 얕게 녹여 다듬는 것",
+          "기름을 비누화해 씻는 것",
+          "도금 두께를 재는 것"
+        ],
+        "answerIndex": 1,
+        "explanation": "에칭은 산으로 표면을 아주 얕게 녹여 다듬어 미세한 요철(앵커)을 만드는 공정입니다. 산세(pickling)라고도 합니다."
+      },
+      {
+        "id": "d8q45",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "과에칭을 막으려면 어떻게 해야 하는가?",
+        "options": [
+          "농도·온도·시간을 지킨다",
+          "아무리 오래 담가도 된다",
+          "온도를 높인다",
+          "시간을 두 배로 늘린다"
+        ],
+        "answerIndex": 0,
+        "explanation": "너무 오래 담그면(과에칭) 표면이 거칠어지고 치수가 깎일 수 있습니다. 농도·온도·시간을 지켜야 합니다."
+      },
+      {
+        "id": "d8q46",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "중화 반응의 화학식으로 알맞은 것은?",
+        "options": [
+          "H⁺ + H⁺ → H₂",
+          "OH⁻ + OH⁻ → O₂",
+          "Ag⁺ + e⁻ → Ag",
+          "H⁺ + OH⁻ → H₂O"
+        ],
+        "answerIndex": 3,
+        "explanation": "알칼리(OH⁻)와 산(H⁺)이 만나면 H⁺ + OH⁻ → H₂O의 중화 반응이 일어나 열이 납니다."
+      },
+      {
+        "id": "d8q47",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "중화 반응이 일어날 때 나는 것은?",
+        "options": [
+          "금속",
+          "산소 가스",
+          "열",
+          "빛만"
+        ],
+        "answerIndex": 2,
+        "explanation": "중화 반응은 열이 나고 서로의 힘을 깎아먹습니다. 그래서 탈지 후 수세가 중요합니다."
+      },
+      {
+        "id": "d8q48",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금층과 모재 사이에 기름·산화막이 한 겹 끼면?",
+        "options": [
+          "pH가 7이 된다",
+          "밀착력이 무너진다(박리·부풀음)",
+          "도금이 더 잘 붙는다",
+          "두께가 두 배가 된다"
+        ],
+        "answerIndex": 1,
+        "explanation": "도금층은 모재 표면 위에 원자가 쌓여 붙는 얇은 막입니다. 사이에 기름 한 겹, 산화막 한 겹이 끼면 좋은 도금액을 써도 밀착력이 무너집니다."
+      },
+      {
+        "id": "d8q49",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "‘좋은 도금의 첫걸음’으로 꼽는 세 가지는?",
+        "options": [
+          "깨끗한 탈지, 정확한 산세, 깨끗한 수세",
+          "비싼 도금액, 큰 정류기, 긴 시간",
+          "빠른 건조, 높은 온도, 많은 거품",
+          "화려한 광택제, 큰 양극, 큰 전류"
+        ],
+        "answerIndex": 0,
+        "explanation": "좋은 도금의 첫걸음은 화려한 도금액이 아니라 깨끗한 탈지, 정확한 산세, 깨끗한 수세입니다."
+      },
+      {
+        "id": "d8q50",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 구리 파이프의 산화막을 깔끔히 벗기는 공정은?",
+        "options": [
+          "알칼리 탈지",
+          "건조",
+          "광택 처리",
+          "산세"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기 은도금은 구리 파이프의 산화막을 산세로 깔끔히 벗긴 뒤 은도금(또는 스트라이크 후 은도금)으로 들어갑니다."
+      },
+      {
+        "id": "d8q51",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 알루미늄 모재는 알칼리 탈지·산세 후 무엇을 하는가?",
+        "options": [
+          "바로 건조",
+          "전기 은도금",
+          "아연 치환(징케이트)",
+          "촉매 활성화만"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 알루미늄이면 알칼리 탈지·산세 후 아연 치환(징케이트)을 하고 무전해 니켈로 갑니다."
+      },
+      {
+        "id": "d8q52",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "탈지액에서 함께 지켜야 할 네 가지는?",
+        "options": [
+          "pH·ORP·유량·압력",
+          "온도·농도·침적 시간·교반",
+          "정류기 전압·전류·극성·배선",
+          "은판 면적·거리·양극백·부동태"
+        ],
+        "answerIndex": 1,
+        "explanation": "현장 포인트 ①입니다. 탈지액 온도(보통 50~70°C)·농도·침적 시간·교반을 지킵니다."
+      },
+      {
+        "id": "d8q53",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "현장 체크 ④ 산세 후 표면 상태와 함께 확인하는 것은?",
+        "options": [
+          "치수(과에칭 주의)",
+          "은판의 무게",
+          "정류기 색",
+          "로딩바 길이"
+        ],
+        "answerIndex": 0,
+        "explanation": "산세 후에는 표면 상태와 함께 치수를 확인합니다. 과에칭이면 치수가 깎일 수 있습니다."
+      },
+      {
+        "id": "d8q54",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수세조에서 확인하는 세 가지는?",
+        "options": [
+          "온도·농도·침적 시간",
+          "전압·전류·극성",
+          "무게·면적·두께",
+          "흐름·오염도·교체 주기"
+        ],
+        "answerIndex": 3,
+        "explanation": "현장 체크 ②입니다. 수세조의 흐름·오염도·교체 주기를 확인합니다."
+      },
+      {
+        "id": "d8q55",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "구리는 황산 계열, 알루미늄은 질산 계열 산세를 쓰는 경우가 많다. 우리 라인에서 먼저 확인할 것은?",
+        "options": [
+          "은판의 색",
+          "제품의 무게",
+          "우리 라인 기준표",
+          "정류기 가격"
+        ],
+        "answerIndex": 2,
+        "explanation": "산세는 농도·온도·시간을 지켜 과에칭을 막아야 하며, 모재별로 쓰는 산 계열(구리 황산 계열, 알루미늄 질산 계열 등)은 우리 라인 기준표를 확인합니다."
+      },
+      {
+        "id": "d8q56",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "방청유가 묻은 파이프를 탈지 없이 곧바로 산세조에 넣으면?",
+        "options": [
+          "도금이 두 배로 두꺼워진다",
+          "기름이 막아 산이 금속에 직접 닿기 어렵다",
+          "더 빨리 산화막이 벗겨진다",
+          "기름이 산화막을 만든다"
+        ],
+        "answerIndex": 1,
+        "explanation": "기름을 빼야 다음 약품과 도금액이 금속에 직접 닿을 수 있습니다. 탈지 없이 산세부터 하면 기름이 막습니다."
+      },
+      {
+        "id": "d8q57",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "기름이 남은 채 산세·도금을 하면 생기기 쉬운 불량은?",
+        "options": [
+          "박리·부풀음 같은 밀착 불량",
+          "두께가 두 배로 나오는 현상",
+          "pH가 7이 되는 현상",
+          "은판이 녹는 현상"
+        ],
+        "answerIndex": 0,
+        "explanation": "기름 한 겹이 끼면 도금층과 모재 사이 결합이 무너져 박리·부풀음 같은 밀착 불량이 생깁니다."
+      },
+      {
+        "id": "d8q58",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수세를 ‘담갔다 빼기’로만 하면?",
+        "options": [
+          "수세가 더 깨끗해진다",
+          "도금액이 맑아진다",
+          "pH가 항상 7이 된다",
+          "잔류 약품이 다음 조를 오염시킨다"
+        ],
+        "answerIndex": 3,
+        "explanation": "수세는 ‘담갔다 빼기’가 아니라 충분히 헹구기입니다. 잔류 약품이 다음 조를 오염시킵니다."
+      },
+      {
+        "id": "d8q59",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "에칭이 만든 미세한 요철(앵커)이 하는 일은?",
+        "options": [
+          "도금액을 식힌다",
+          "은판을 녹인다",
+          "도금층이 꽉 맞물려 붙게 해 밀착력을 높인다",
+          "전류를 막는다"
+        ],
+        "answerIndex": 2,
+        "explanation": "앵커는 도금층이 맞물려 붙는 작은 홈입니다. 에칭으로 요철을 만들어 도금층이 꽉 맞물려 붙게(밀착력 UP) 합니다."
+      },
+      {
+        "id": "d8q60",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "산세(pickling)와 에칭(etching)의 공통 역할은?",
+        "options": [
+          "건조",
+          "산화막 제거와 요철 만들기",
+          "기름 제거",
+          "도금 두께 측정"
+        ],
+        "answerIndex": 1,
+        "explanation": "산세(pickling)와 에칭(etching)은 산성 용액으로 산화막을 녹이고 표면에 미세한 요철(앵커)을 만드는 공정입니다."
+      },
+      {
+        "id": "d8q61",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "알칼리 탈지액이 OH⁻가 많은 액인 까닭은?",
+        "options": [
+          "기름을 비누화·유화로 떼어 내는 데 유리하기 때문",
+          "산을 중화시키려고",
+          "전기를 흘리려고",
+          "은 이온을 담으려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "알칼리 탈지액은 OH⁻가 많은 액(pH 10~13)으로, 기름을 비누화·유화로 떼어 내기 위한 것입니다."
+      },
+      {
+        "id": "d8q62",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수세를 깨끗하게 관리하면 아끼는 두 가지는?",
+        "options": [
+          "전기료와 은판",
+          "제품 무게와 시간",
+          "정류기와 로딩바",
+          "약품비와 불량률"
+        ],
+        "answerIndex": 3,
+        "explanation": "수세를 깨끗하게 관리하는 게 결국 약품비와 불량률을 아끼는 지름길입니다."
+      },
+      {
+        "id": "d8q63",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "탈지가 제거하는 대상은 주로 무엇인가?",
+        "options": [
+          "금속 이온",
+          "수소 이온",
+          "기름(유기물)",
+          "산화막(무기물)"
+        ],
+        "answerIndex": 2,
+        "explanation": "탈지는 기름(유기물) 제거, 산세·에칭은 산화막(무기물) 제거와 요철 만들기입니다."
+      },
+      {
+        "id": "d8q64",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "pH 6인 용액과 pH 3인 용액의 수소 이온(H⁺) 농도 차이는?",
+        "options": [
+          "1000배",
+          "2배",
+          "30배",
+          "100배"
+        ],
+        "answerIndex": 0,
+        "explanation": "pH는 한 칸에 10배씩 뛰는 로그 눈금입니다. pH 6에서 3까지 3칸 차이는 10 × 10 × 10 = 1000배입니다."
+      },
+      {
+        "id": "d8q65",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "탈지 후 수세가 부족할 때 일어나는 일을 순서대로 바르게 설명한 것은?",
+        "options": [
+          "남은 OH⁻가 다음 조의 산 H⁺와 중화 반응 → 다음 산조·도금조의 pH가 틀어지고 액 수명이 줄어든다",
+          "수세가 부족하면 도금액이 더 맑아진다",
+          "OH⁻가 도금을 두껍게 만든다",
+          "수세가 부족하면 pH가 항상 7이 된다"
+        ],
+        "answerIndex": 0,
+        "explanation": "남은 알칼리(OH⁻)와 산(H⁺)이 중화 반응을 일으켜 다음 조의 pH가 틀어지고 액 수명이 확 줄어듭니다."
+      },
+      {
+        "id": "d8q66",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "에칭이 밀착력을 높이는 원리를 바르게 설명한 것은?",
+        "options": [
+          "산이 기름을 비누화해 씻어 내기 때문",
+          "산화막을 두껍게 키워 도금을 받쳐 주기 때문",
+          "전류를 세게 흘려 밀어 붙이기 때문",
+          "H⁺가 산화막을 녹여 깨끗한 금속 속살을 드러내고, 미세한 요철(앵커)에 도금층이 맞물려 붙기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "산성 용액의 H⁺가 산화막을 녹여 깨끗한 금속 속살을 드러내고, 표면에 만든 미세한 요철(앵커)에 도금층이 꽉 맞물려 밀착력이 올라갑니다."
+      },
+      {
+        "id": "d8q67",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "탈지 → 수세 → 산세 순서에서 탈지를 건너뛰고 산세부터 하면 생기는 문제는?",
+        "options": [
+          "pH가 자동으로 7이 된다",
+          "도금 두께가 두 배로 늘어난다",
+          "기름이 막아 산이 금속에 직접 닿기 어렵고, 산화막·기름이 남아 밀착이 나빠진다",
+          "산이 더 잘 작용해 문제가 없다"
+        ],
+        "answerIndex": 2,
+        "explanation": "기름을 빼야 다음 약품과 도금액이 금속에 직접 닿을 수 있습니다. 기름이 남으면 산이 제대로 작용하지 못하고 밀착이 나빠집니다."
+      },
+      {
+        "id": "d8q68",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "수세를 ‘담갔다 빼기’가 아니라 충분히 헹구기로 해야 하는 까닭은?",
+        "options": [
+          "수세는 필요 없기 때문",
+          "잔류 약품이 다음 조로 옮겨 가 pH를 틀어지게 하고 크로스 오염을 만들기 때문",
+          "물이 아까워서",
+          "제품이 무거워져서"
+        ],
+        "answerIndex": 1,
+        "explanation": "잔류 약품이 다음 조로 옮겨 가면 pH가 틀어지고 오염과 크로스 오염이 생깁니다. 그래서 흐르는 물, 2단 세척, 깨끗한 물로 충분히 헹굽니다."
+      },
+      {
+        "id": "d8q69",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "pH 계측기 관리로 바른 것은?",
+        "options": [
+          "완충액으로 정기 교정하고 온도 보정을 켠다",
+          "교정 없이 오래 쓴다",
+          "온도 보정을 끈다",
+          "증류수만 묻혀 둔다"
+        ],
+        "answerIndex": 0,
+        "explanation": "pH 계측기는 완충액으로 정기 교정하고 온도 보정을 켜 둬야 합니다."
+      },
+      {
+        "id": "d8q70",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "탈지가 부족한 채 도금했을 때 박리·부풀음이 생기는 원리로 가장 알맞은 것은?",
+        "options": [
+          "은판이 녹아서",
+          "pH가 7이어서",
+          "수세를 너무 많이 해서",
+          "기름 한 겹이 도금층과 모재 사이에 끼어 결합을 막기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "도금층은 모재 위에 원자가 쌓여 붙는 얇은 막입니다. 기름 한 겹이 끼면 결합이 무너져 박리·부풀음이 생깁니다."
+      },
+      {
+        "id": "d8q71",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "무전해 니켈에서 스틸 모재와 알루미늄 모재의 전처리를 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 아연 치환만 한다",
+          "둘 다 전처리 없이 도금한다",
+          "스틸: 산세 후 촉매 활성화 / 알루미늄: 알칼리 탈지·산세 후 아연 치환(징케이트)",
+          "스틸: 아연 치환 / 알루미늄: 산세 후 촉매 활성화"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 알루미늄이면 알칼리 탈지·산세 후 아연 치환, 스틸이면 산세 후 촉매 활성화 단계가 더해집니다."
+      },
+      {
+        "id": "d8q72",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금에서 구리 파이프의 산화막을 산세로 벗긴 뒤의 흐름으로 알맞은 것은?",
+        "options": [
+          "아연 치환을 한다",
+          "은도금(또는 스트라이크 후 은도금)으로 들어간다",
+          "바로 건조해 완제품으로 낸다",
+          "알칼리 탈지로 다시 돌아간다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기 은도금은 구리 파이프의 산화막을 산세로 깔끔히 벗긴 뒤 은도금(또는 스트라이크 후 은도금)으로 들어갑니다."
+      },
+      {
+        "id": "d8q73",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "물막 끊김 검사(water break test)를 하는 방법과 목적을 바르게 짝지은 것은?",
+        "options": [
+          "물로 헹군 뒤 표면에 물막이 골고루 남는지 보고 기름 잔류를 확인한다",
+          "도금 후 두께를 재어 확인한다",
+          "정류기 전압을 재어 확인한다",
+          "pH 7인지 확인한다"
+        ],
+        "answerIndex": 0,
+        "explanation": "물로 헹군 뒤 표면에 물막이 골고루 남는지 보는 검사가 물막 끊김 검사(water break test)로, 기름 잔류를 확인합니다."
+      },
+      {
+        "id": "d8q74",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전처리 기본 순서를 바르게 설명한 것은?",
+        "options": [
+          "탈지 → 산세 → 수세 → 건조만",
+          "산세 → 도금 → 탈지",
+          "도금 → 탈지 → 수세",
+          "탈지 → 수세 → 산세/활성화(에칭) → 수세 → 도금 → 수세 → 건조"
+        ],
+        "answerIndex": 3,
+        "explanation": "기본 순서는 탈지 → 수세 → 산세/활성화(에칭) → 수세 → 도금 → 수세 → 건조입니다."
+      },
+      {
+        "id": "d8q75",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "산성·중성·염기성의 pH 범위를 바르게 짝지은 것은?",
+        "options": [
+          "산성 0~14, 중성 7, 염기성 없음",
+          "셋 다 pH 7",
+          "산성 0~6, 중성 7, 염기성 8~14",
+          "산성 8~14, 중성 7, 염기성 0~6"
+        ],
+        "answerIndex": 2,
+        "explanation": "수소 이온(H⁺)이 많으면 산성(pH 0~6), 수산화 이온(OH⁻)이 많으면 염기성(pH 8~14), 반반이면 중성(pH 7)입니다."
+      },
+      {
+        "id": "d8q76",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "탈지와 산세를 한 번에 하지 않고 순서대로 하는 까닭은?",
+        "options": [
+          "탈지가 산화막을 제거하기 때문",
+          "탈지는 기름(유기물), 산세·에칭은 산화막(무기물) 제거와 요철 만들기로 역할이 다르기 때문",
+          "같은 약품이라서",
+          "순서가 바뀌어도 결과는 같아서"
+        ],
+        "answerIndex": 1,
+        "explanation": "탈지와 산세는 역할이 다릅니다. 탈지는 기름(유기물) 제거, 산세·에칭은 산화막(무기물) 제거와 미세 요철(앵커) 만들기입니다."
+      },
+      {
+        "id": "d8q77",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "수세 부족으로 생기는 문제를 바르게 묶은 것은?",
+        "options": [
+          "pH 틀어짐, 액 수명 단축, 크로스 오염",
+          "도금 두께 증가, 광택 향상",
+          "은판 녹음 방지, pH 상승",
+          "아무 문제 없음"
+        ],
+        "answerIndex": 0,
+        "explanation": "수세가 부족하면 남은 약품이 다음 조로 옮겨 가 pH가 틀어지고 액 수명이 줄며, 오염과 크로스 오염이 생깁니다."
+      },
+      {
+        "id": "d8q78",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "현장 실무 포인트에서 탈지액과 수세조 관리를 바르게 짝지은 것은?",
+        "options": [
+          "탈지액: 냉수만 / 수세: 한 번 담그기",
+          "탈지액: 온도만 / 수세: 한 달에 한 번 교체",
+          "탈지액: 시간만 / 수세: 하지 않음",
+          "탈지액: 온도 50~70°C·농도·시간·교반 / 수세: 흐르는 물 2단, 오염되면 자주 교체"
+        ],
+        "answerIndex": 3,
+        "explanation": "탈지액은 온도(보통 50~70°C)·농도·침적 시간·교반을 지키고, 수세는 흐르는 물 2단으로 하며 오염되면 자주 교체합니다."
+      },
+      {
+        "id": "d8q79",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "산세(pickling)를 하는 동안 금속 표면은 어떻게 되는가?",
+        "options": [
+          "기름이 비누가 된다",
+          "금속이 얼어붙는다",
+          "표면의 산화막이 녹아 깨끗한 금속 속살이 드러난다",
+          "산화막이 더 두껍게 입혀진다"
+        ],
+        "answerIndex": 2,
+        "explanation": "산성 용액의 H⁺ 이온이 산화막을 녹여 깨끗한 금속 속살을 드러내고, 미세한 요철(앵커)을 만들어 도금층이 꽉 맞물려 붙게 합니다."
+      },
+      {
+        "id": "d8q80",
+        "day": 8,
+        "topic": "pH·탈지·에칭",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "pH 7(중성)인 용액의 pH가 4로 변했다. 수소 이온(H⁺) 농도는 어떻게 되는가?",
+        "options": [
+          "1000배 감소",
+          "1000배 증가",
+          "3배 증가",
+          "10배 증가"
+        ],
+        "answerIndex": 1,
+        "explanation": "pH는 한 칸에 10배씩 뛰는 로그 눈금입니다. pH 7에서 4까지 3칸 차이는 10 × 10 × 10 = 1000배입니다."
       }
     ]
   },
@@ -4151,6 +10641,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "easy",
         "question": "‘킬레이트(chelate)’의 어원이 뜻하는 것은?",
         "options": [
           "물의 흐름",
@@ -4166,6 +10657,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금액에 넣는 착화제·킬레이트제의 주된 역할은?",
         "options": [
           "금속 이온을 감싸 쥐어 침전(슬러지)을 막고 필요한 만큼만 천천히 풀려나게 한다",
@@ -4181,6 +10673,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "광택제(레벨러)가 표면을 평탄하게 만드는 원리는?",
         "options": [
           "표면에 기름막을 씌운다",
@@ -4196,6 +10689,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "normal",
         "question": "착화제가 부족할 때 나타나기 쉬운 현상은?",
         "options": [
           "도금액이 흐려지고 슬러지·거친 도금이 생긴다",
@@ -4211,6 +10705,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "광택제를 너무 많이 넣었을 때 나타나기 쉬운 문제는?",
         "options": [
           "피막이 깨지기 쉽고 크랙(취성)이 생긴다",
@@ -4226,6 +10721,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "easy",
         "question": "금속 이온에 달라붙는 분자(또는 이온)를 부르는 말은?",
         "options": [
           "양극백",
@@ -4241,6 +10737,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금액에 금속 이온을 그냥 풀어 놓으면 생기기 쉬운 문제는?",
         "options": [
           "금속 이온이 저절로 사라진다",
@@ -4256,6 +10753,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "Ag⁺와 Cl⁻가 만나면 생기는 흰색 앙금은?",
         "options": [
           "염화은(AgCl)",
@@ -4271,6 +10769,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "Ag⁺와 OH⁻가 만나면 생기는 갈색 침전은?",
         "options": [
           "염화은(AgCl)",
@@ -4286,6 +10785,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금액 속에서 금속 이온을 ‘보디가드’처럼 감싸 주는 것은?",
         "options": [
           "광택제",
@@ -4301,6 +10801,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "시안화 은도금액에서 Ag⁺가 존재하는 모습은?",
         "options": [
           "Ag₂O 가스",
@@ -4316,6 +10817,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류가 뾰족한 봉우리·모서리에 몰리는 성질을 부르는 말은?",
         "options": [
           "첨단 효과",
@@ -4331,6 +10833,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "광택제가 부족할 때 생기기 쉬운 증상은?",
         "options": [
           "피막이 깨지는 취성·크랙",
@@ -4346,6 +10849,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "광택제를 보충하는 방법으로 가장 알맞은 것은?",
         "options": [
           "고체 덩어리째 넣는다",
@@ -4361,6 +10865,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "광택제를 보충할 주기를 판단하려고 기록하는 것은?",
         "options": [
           "은판의 가격",
@@ -4376,6 +10881,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈액에 들어 있는 착화제(금속 이온을 붙잡는 약품)로 흔히 쓰는 것은?",
         "options": [
           "구연산나트륨, 글루콘산나트륨 등",
@@ -4391,6 +10897,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈액에서 액이 통째로 굳지 않게 막아 주는 약품은?",
         "options": [
           "광택제",
@@ -4406,6 +10913,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈액이 탁해지거나 탱크 벽에 니켈이 붙을 때 먼저 의심할 것은?",
         "options": [
           "로딩바 길이",
@@ -4421,6 +10929,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "normal",
         "question": "착화제를 너무 많이 넣었을 때 생기는 문제는?",
         "options": [
           "도금액 pH가 0이 된다",
@@ -4436,6 +10945,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "시안화물 계열 약품을 다룰 때 반드시 지켜야 할 안전 수칙으로 가장 알맞은 것은?",
         "options": [
           "국소배기, 보안경·내산장갑 착용, 폐액 분리 보관 규정을 지킨다",
@@ -4451,6 +10961,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "광택제(레벨러)는 어떤 약으로 이해하는 것이 정확한가?",
         "options": [
           "두께를 빠르게 키우는 약",
@@ -4466,6 +10977,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "광택제 밸런스가 흔들릴 때 가장 빠르게 확인하는 방법은?",
         "options": [
           "은판을 두 배로 늘린다",
@@ -4481,6 +10993,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "유리 시안화물(free CN⁻)과 은 농도를 정기 분석하는 이유는?",
         "options": [
           "도금액 색을 맞추기 위해서",
@@ -4496,6 +11009,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈액에서 입자·부산물을 걸러 내는 장치는?",
         "options": [
           "연속 여과기(필터)",
@@ -4511,6 +11025,7 @@ window.PLATING_LESSONS = [
         "day": 9,
         "topic": "킬레이트·광택제",
         "scope": "common",
+        "difficulty": "easy",
         "question": "착이온의 전하를 구하는 방법으로 바른 것은?",
         "options": [
           "가장 큰 원소의 번호를 쓴다",
@@ -4520,6 +11035,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 3,
         "explanation": "착이온의 전하는 전체를 합산합니다. [Ag(CN)₂]⁻는 Ag⁺(+1) + CN⁻(−1)×2 = −1 전하예요."
+      },
+      {
+        "id": "d9q26",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "Ag⁺와 Cl⁻가 만나 생기는 염화은(AgCl) 앙금의 색은?",
+        "options": [
+          "푸른색",
+          "검은색",
+          "흰색",
+          "갈색"
+        ],
+        "answerIndex": 2,
+        "explanation": "Ag⁺와 Cl⁻가 만나면 흰색 염화은(AgCl) 앙금이 생깁니다. Ag⁺와 OH⁻가 만나면 갈색 산화은(Ag₂O)이 생깁니다."
+      },
+      {
+        "id": "d9q27",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "Ag⁺와 OH⁻가 만나 생기는 산화은(Ag₂O) 침전의 색은?",
+        "options": [
+          "무색 투명",
+          "갈색",
+          "흰색",
+          "푸른색"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ag⁺가 OH⁻와 만나면 갈색 산화은(Ag₂O)이 생깁니다."
+      },
+      {
+        "id": "d9q28",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "광택제(레벨러) 분자가 흡착해 ‘여기 잠시 대기!’ 하며 도금을 억제하는 곳은?",
+        "options": [
+          "전류가 몰리는 봉우리",
+          "골짜기 바닥",
+          "도금조 벽",
+          "양극 표면"
+        ],
+        "answerIndex": 0,
+        "explanation": "광택제 분자는 전기가 몰리는 봉우리 위에 먼저 흡착해 도금을 억제합니다. 그래서 골짜기부터 차곡차곡 채워져 표면이 매끄러워집니다."
+      },
+      {
+        "id": "d9q29",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "광택제(레벨러)를 일상 비유로 부르면?",
+        "options": [
+          "소방관",
+          "청소부",
+          "요리사",
+          "교통정리 요원"
+        ],
+        "answerIndex": 3,
+        "explanation": "광택제는 교통정리 요원이 막히는 곳(봉우리)을 잠시 세우고 빈 길(골짜기)로 차를 보내는 것과 같습니다."
+      },
+      {
+        "id": "d9q30",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈액의 착화제로 구연산나트륨과 함께 흔히 쓰는 것은?",
+        "options": [
+          "황산",
+          "차아인산나트륨",
+          "글루콘산나트륨",
+          "염화은"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈액에는 Ni²⁺를 붙잡는 착화제로 구연산나트륨, 글루콘산나트륨 등이 들어 있습니다."
+      },
+      {
+        "id": "d9q31",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "광택제 보충 주기를 판단하려고 기록하는 ‘통전 전기량’의 단위는?",
+        "options": [
+          "dm",
+          "Ah",
+          "V",
+          "Ω"
+        ],
+        "answerIndex": 1,
+        "explanation": "광택제는 금속과 함께 조금씩 끌려나가고(드래그아웃) 분해되므로, 보충 주기와 통전 전기량(Ah) 기록이 중요합니다."
+      },
+      {
+        "id": "d9q32",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "시안화물 계열 약품의 독성은?",
+        "options": [
+          "맹독",
+          "무독",
+          "향균",
+          "무취"
+        ],
+        "answerIndex": 0,
+        "explanation": "시안화물 계열은 맹독입니다. 국소배기, 보안경·내산장갑, 폐액 분리 보관 규정을 반드시 준수합니다."
+      },
+      {
+        "id": "d9q33",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈액에서 Ni²⁺를 붙잡아 주는 약품은?",
+        "options": [
+          "광택제",
+          "정류기",
+          "양극백",
+          "착화제"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈액에는 Ni²⁺를 붙잡는 착화제(구연산나트륨, 글루콘산나트륨 등)가 들어 있습니다. 액이 통째로 굳지 않게 하는 것은 안정제입니다."
+      },
+      {
+        "id": "d9q34",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "금속 이온이 도금액 속을 너무 자유롭게 날아다니면 전기를 켰을 때 어떻게 되는가?",
+        "options": [
+          "전기가 흐르지 않는다",
+          "금속 이온이 사라진다",
+          "한꺼번에 거칠게 달라붙어 표면이 버닝되거나 울퉁불퉁해진다",
+          "아주 매끄럽고 균일하게 도금된다"
+        ],
+        "answerIndex": 2,
+        "explanation": "금속 이온이 너무 자유롭게 돌아다니면 전기를 켰을 때 한꺼번에 거칠게 달라붙어 표면이 까맣게 타거나(버닝) 울퉁불퉁해집니다."
+      },
+      {
+        "id": "d9q35",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "착이온이 촘촘하고 균일한 은 피막을 만드는 까닭은?",
+        "options": [
+          "광택제를 많이 넣기 때문",
+          "금속 이온을 ‘필요한 만큼만 천천히’ 풀어 주기 때문",
+          "금속 이온을 전부 한꺼번에 풀어 주기 때문",
+          "전류를 두 배로 밀어 주기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "착이온은 안정해서 침전되지 않고 금속 이온을 필요한 만큼만 천천히 풀어 주므로 촘촘하고 균일한 피막이 만들어집니다."
+      },
+      {
+        "id": "d9q36",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "리간드가 금속 이온의 한 곳에만 붙으면 무엇이라고 하는가?",
+        "options": [
+          "단순한 결합",
+          "킬레이트",
+          "착이온 전하",
+          "침전"
+        ],
+        "answerIndex": 0,
+        "explanation": "리간드가 금속 이온 한 곳에만 붙으면 단순한 결합입니다. 두 곳 이상에서 붙어 고리 모양으로 감싸 쥐면 킬레이트라고 부릅니다."
+      },
+      {
+        "id": "d9q37",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "킬레이트의 ‘고리 모양’을 바르게 설명한 것은?",
+        "options": [
+          "금속 이온이 스스로 고리를 만든다",
+          "전류가 고리 모양으로 흐른다",
+          "도금조가 원형으로 생겼다",
+          "리간드가 금속 이온의 두 곳 이상에 붙어 집게처럼 감싸 쥔다"
+        ],
+        "answerIndex": 3,
+        "explanation": "리간드가 금속 이온의 두 곳 이상에 붙어 고리 모양으로 감싸 쥐는 것이 킬레이트입니다. 그리스어로 게의 집게발을 뜻합니다."
+      },
+      {
+        "id": "d9q38",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "착이온을 가장 잘 설명한 것은?",
+        "options": [
+          "금속 원자 덩어리",
+          "기름과 물의 혼합물",
+          "리간드와 금속 이온이 한 덩어리로 된 이온",
+          "전자가 없는 중성 입자"
+        ],
+        "answerIndex": 2,
+        "explanation": "리간드(금속 이온에 달라붙는 분자·이온)와 금속 이온이 한 덩어리로 된 이온이 착이온입니다."
+      },
+      {
+        "id": "d9q39",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제와 레벨러가 표면을 평탄하게 만드는 방법은?",
+        "options": [
+          "도금액을 얼린다",
+          "전기적 쏠림을 화학적으로 제어한다",
+          "전류를 끊는다",
+          "표면을 깎아 낸다"
+        ],
+        "answerIndex": 1,
+        "explanation": "광택제와 레벨러는 전기적 쏠림(첨단 효과)을 화학적으로 제어해 표면을 평탄하게 만듭니다."
+      },
+      {
+        "id": "d9q40",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제를 보충할 때 액을 조금 떠서 희석·교반해 넣는 까닭은?",
+        "options": [
+          "고르게 섞이도록 하려고",
+          "온도를 낮추려고",
+          "pH를 높이려고",
+          "전류를 높이려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "광택제는 소량씩 보충하며, 보충할 때는 액을 조금 떠서 희석·교반해 고르게 넣습니다."
+      },
+      {
+        "id": "d9q41",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "도금 중 광택제가 도금되는 금속과 함께 도금조 밖으로 끌려나가는 현상을 무엇이라고 하는가?",
+        "options": [
+          "자연분해",
+          "부동태",
+          "치환",
+          "드래그아웃"
+        ],
+        "answerIndex": 3,
+        "explanation": "광택제는 도금되는 금속과 함께 조금씩 끌려나가고(드래그아웃) 분해되므로 보충 주기와 통전 전기량(Ah) 기록이 중요합니다."
+      },
+      {
+        "id": "d9q42",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제 보충 주기가 짧아지는 까닭은?",
+        "options": [
+          "정류기가 꺼져서",
+          "도금액이 얼어서",
+          "금속과 함께 끌려나가고 분해되기 때문",
+          "환원제가 없어서"
+        ],
+        "answerIndex": 2,
+        "explanation": "광택제는 드래그아웃으로 끌려나가고 분해되므로, 보충 주기와 통전 전기량(Ah) 기록이 중요합니다."
+      },
+      {
+        "id": "d9q43",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈액 현장 체크 ③에서 여과기와 함께 확인하는 것은?",
+        "options": [
+          "은판 면적",
+          "차압·필터 교체, 탱크 벽 스케일",
+          "정류기 극성",
+          "로딩바 길이"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈액은 여과기 차압·필터 교체, 탱크 벽 스케일 확인을 현장 체크로 챙깁니다."
+      },
+      {
+        "id": "d9q44",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기 은도금액에서 정기 분석하는 세 가지는?",
+        "options": [
+          "착화제·유리 시안화물(free CN⁻)·은 농도",
+          "정류기 전압·전류·저항",
+          "로딩바 길이·무게·색",
+          "제품 무게·면적·두께"
+        ],
+        "answerIndex": 0,
+        "explanation": "현장 체크 ②입니다. 착화제·유리 시안화물(free CN⁻)·은 농도를 정기 분석합니다."
+      },
+      {
+        "id": "d9q45",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "광택제 밸런스 확인에 쓰는 헐셀 테스트를 자세히 다루는 회차는?",
+        "options": [
+          "8강",
+          "12강",
+          "13강",
+          "10강"
+        ],
+        "answerIndex": 3,
+        "explanation": "헐셀 테스트는 10강에서 다룹니다. 광택제 밸런스가 흔들릴 때 헐셀로 광택 구간을 확인하는 것이 가장 빠릅니다."
+      },
+      {
+        "id": "d9q46",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제를 어떤 약으로 이해하는 것이 정확한가?",
+        "options": [
+          "pH를 낮추는 약",
+          "은 이온을 새로 만드는 약",
+          "표면을 평평하게 정리하는 약",
+          "두께를 빠르게 키우는 약"
+        ],
+        "answerIndex": 2,
+        "explanation": "광택제는 ‘두께를 빠르게 키우는 약’이 아니라 ‘표면을 평평하게 정리하는 약’입니다."
+      },
+      {
+        "id": "d9q47",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "녹아 있던 이온이 다른 이온과 만나 고체 덩어리로 가라앉는 현상을 무엇이라고 하는가?",
+        "options": [
+          "중화",
+          "침전",
+          "확산",
+          "석출 도금"
+        ],
+        "answerIndex": 1,
+        "explanation": "녹아 있던 이온이 고체 덩어리로 가라앉는 것이 침전입니다. 착화제·킬레이트제가 이를 막아 줍니다."
+      },
+      {
+        "id": "d9q48",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "금속 이온이 한꺼번에 거칠게 달라붙어 표면이 까맣게 타는 현상을 무엇이라고 하는가?",
+        "options": [
+          "버닝",
+          "치환",
+          "드래그아웃",
+          "비누화"
+        ],
+        "answerIndex": 0,
+        "explanation": "금속 이온이 너무 자유롭게 돌아다니면 전기를 켰을 때 한꺼번에 거칠게 달라붙어 표면이 까맣게 타거나(버닝) 울퉁불퉁해집니다."
+      },
+      {
+        "id": "d9q49",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "광택제 보충 주기를 판단할 때 통전 전기량(Ah) 기록이 중요한 까닭은?",
+        "options": [
+          "정류기 가격을 알려고",
+          "제품 무게를 알려고",
+          "도금액 온도를 낮추려고",
+          "광택제가 끌려나가고 분해되어 보충 시기를 판단해야 하기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "광택제는 금속과 함께 조금씩 끌려나가고(드래그아웃) 분해되므로, 보충 주기와 통전 전기량(Ah) 기록이 중요합니다."
+      },
+      {
+        "id": "d9q50",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "착화제를 너무 많이 넣으면 도금 속도가 떨어지는 까닭은?",
+        "options": [
+          "전류가 두 배로 흐르기 때문",
+          "도금액이 얼기 때문",
+          "금속 이온이 지나치게 꽉 묶이기 때문",
+          "금속 이온이 두 배로 늘기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "착화제가 너무 많으면 이온이 지나치게 꽉 묶여 도금 속도가 떨어집니다. 부족하면 액이 흐려지고 슬러지·거친 도금이 생깁니다."
+      },
+      {
+        "id": "d9q51",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "레벨러가 봉우리의 도금을 억제하면 표면은 어떻게 되는가?",
+        "options": [
+          "골짜기가 더 깊어진다",
+          "골짜기부터 채워져 평탄하고 거울 같은 광택이 난다",
+          "봉우리만 더 높아진다",
+          "표면이 까맣게 탄다"
+        ],
+        "answerIndex": 1,
+        "explanation": "광택제가 봉우리 도금을 억제하면 금속 이온이 골짜기부터 차곡차곡 채워져, 결국 거울처럼 매끄러운 광택 도금층이 됩니다."
+      },
+      {
+        "id": "d9q52",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "Ag⁺를 도금액에 그냥 풀어 두었더니 시간이 지나 바닥에 덩어리가 가라앉았다. 그 까닭은?",
+        "options": [
+          "알칼리(OH⁻) 등 다른 이온과 만나 침전됐기 때문",
+          "은 이온이 전기로 변했기 때문",
+          "물이 얼었기 때문",
+          "광택제가 없어서"
+        ],
+        "answerIndex": 0,
+        "explanation": "금속 이온을 그냥 풀어 두면 OH⁻나 다른 이온을 만나 덩어리로 뭉쳐 가라앉습니다(침전). 그래서 착화제·킬레이트제로 감싸 줍니다."
+      },
+      {
+        "id": "d9q53",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전기를 켜니 거품 없이 표면이 한꺼번에 거칠게 달라붙었다. 금속 이온이 너무 자유로웠기 때문이라면, 막는 방법은?",
+        "options": [
+          "전류를 두 배로 올린다",
+          "도금 시간을 늘린다",
+          "광택제를 더 넣는다",
+          "착화제·킬레이트제로 금속 이온을 감싸 쥔다"
+        ],
+        "answerIndex": 3,
+        "explanation": "금속 이온이 자유롭게 날아다니면 한꺼번에 거칠게 달라붙습니다. 착화제·킬레이트제가 금속 이온을 감싸 쥐어 천천히 풀어 주게 합니다."
+      },
+      {
+        "id": "d9q54",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "도금 표면의 골짜기가 계속 비어 울퉁불퉁해지는 것을 막아 주는 약은?",
+        "options": [
+          "환원제",
+          "착화제",
+          "광택제(레벨러)",
+          "산세액"
+        ],
+        "answerIndex": 2,
+        "explanation": "광택제(레벨러)가 봉우리에 흡착해 도금을 억제하면 골짜기부터 채워져 표면이 평탄해집니다."
+      },
+      {
+        "id": "d9q55",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제를 한 번에 많이 넣지 않고 소량씩 보충하는 까닭은?",
+        "options": [
+          "전류가 세지기 때문",
+          "과하면 피막이 깨지기 쉽고 크랙(취성)이 생기기 때문",
+          "광택제가 비싸기 때문",
+          "도금액이 얼기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "광택제가 과하면 피막이 깨지기 쉬워집니다(취성·크랙). 그래서 소량씩 보충하며 헐셀로 확인합니다."
+      },
+      {
+        "id": "d9q56",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "착화제가 부족할 때와 너무 많을 때의 결과를 바르게 짝지은 것은?",
+        "options": [
+          "부족: 흐려지고 슬러지·거친 도금 / 과다: 꽉 묶여 도금 속도가 떨어진다",
+          "부족: 도금이 빨라진다 / 과다: 액이 맑아진다",
+          "둘 다 도금이 빨라진다",
+          "둘 다 아무 문제 없다"
+        ],
+        "answerIndex": 0,
+        "explanation": "착화제가 부족하면 액이 흐려지고 슬러지·거친 도금이 생기며, 너무 많으면 이온이 지나치게 꽉 묶여 도금 속도가 떨어집니다."
+      },
+      {
+        "id": "d9q57",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제가 부족할 때와 과할 때의 결과를 바르게 짝지은 것은?",
+        "options": [
+          "부족: 취성·크랙 / 과다: 흐린 무광",
+          "둘 다 거울 광택",
+          "둘 다 도금이 멈춘다",
+          "부족: 흐린 무광·얼룩 / 과다: 피막이 깨지기 쉽다(취성·크랙)"
+        ],
+        "answerIndex": 3,
+        "explanation": "광택제가 부족하면 흐린 무광·얼룩이 생기고, 과하면 피막이 깨지기 쉬워집니다(취성·크랙)."
+      },
+      {
+        "id": "d9q58",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "시안화 은도금액에서 Ag⁺가 [Ag(CN)₂]⁻로 존재하는 이점은?",
+        "options": [
+          "시안화 이온이 산화되어 사라진다",
+          "전류가 필요 없어진다",
+          "안정해서 침전되지 않고 금속 이온을 천천히 풀어 균일하게 도금된다",
+          "은이 더 빨리 굳어 두껍게 된다"
+        ],
+        "answerIndex": 2,
+        "explanation": "착이온은 안정해서 침전되지 않고 금속 이온을 필요한 만큼만 천천히 풀어 주기 때문에 촘촘하고 균일한 은 피막이 만들어집니다."
+      },
+      {
+        "id": "d9q59",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제·레벨러가 ‘교통정리 요원’에 비유되는 까닭은?",
+        "options": [
+          "도로를 새로 만들기 때문",
+          "막히는 곳(봉우리)을 잠시 세우고 빈 길(골짜기)로 보내기 때문",
+          "차를 빨리 달리게 하기 때문",
+          "길을 아예 막아 버리기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "광택제 분자가 봉우리에 흡착해 ‘여기 잠시 대기!’ 하며 도금을 억제하면, 금속 이온은 상대적으로 비어 있는 골짜기부터 채워집니다."
+      },
+      {
+        "id": "d9q60",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈액에서 탱크 벽 스케일을 막고 관리하는 방법은?",
+        "options": [
+          "연속 여과·교반과 착화제·안정제 밸런스, pH·온도 관리",
+          "정류기 전압을 올리기",
+          "양극백을 갈기",
+          "전기 은도금으로 바꾸기"
+        ],
+        "answerIndex": 0,
+        "explanation": "연속 여과(필터 교체)와 교반으로 부산물·입자를 걸러 내고, 착화제·안정제 밸런스, pH, 온도를 관리합니다."
+      },
+      {
+        "id": "d9q61",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "시안화물을 다룰 때 국소배기를 하는 까닭은?",
+        "options": [
+          "냄새가 좋아서",
+          "도금이 빨라져서",
+          "액이 얼기 때문",
+          "맹독이기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "시안화물 계열은 맹독입니다. 국소배기, 보안경·내산장갑, 폐액 분리 보관 규정을 반드시 준수해야 합니다."
+      },
+      {
+        "id": "d9q62",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈액에서 착화제와 안정제의 역할 차이를 바르게 설명한 것은?",
+        "options": [
+          "둘 다 같은 역할이다",
+          "착화제는 광택을 내고, 안정제는 전류를 흐르게 한다",
+          "착화제는 Ni²⁺를 붙잡아 주고, 안정제는 액이 통째로 굳지 않게 막는다",
+          "착화제는 액을 굳게 하고, 안정제는 Ni²⁺를 없앤다"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈액에는 Ni²⁺를 붙잡는 착화제(구연산나트륨, 글루콘산나트륨 등)와 액이 통째로 굳지 않게 하는 안정제가 들어 있습니다."
+      },
+      {
+        "id": "d9q63",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "Ag⁺를 그냥 풀어 두었을 때 Cl⁻, OH⁻와 만나 생기는 것을 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 무색 기체",
+          "Cl⁻: 흰색 염화은(AgCl) / OH⁻: 갈색 산화은(Ag₂O)",
+          "Cl⁻: 갈색 산화은 / OH⁻: 흰색 염화은",
+          "둘 다 흰색 금속 은"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ag⁺와 Cl⁻가 만나면 흰색 염화은(AgCl) 앙금이, OH⁻와 만나면 갈색 산화은(Ag₂O)이 생깁니다."
+      },
+      {
+        "id": "d9q64",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "착이온이 금속 이온을 ‘필요한 만큼만 천천히’ 풀어 주는 것이 도금 품질에 주는 효과를 바르게 설명한 것은?",
+        "options": [
+          "이온이 골고루 공급돼 촘촘하고 균일한 피막이 되고, 한꺼번에 달라붙는 버닝을 막는다",
+          "도금이 아예 일어나지 않는다",
+          "두께가 두 배로 빨리 늘어난다",
+          "전류가 필요 없어진다"
+        ],
+        "answerIndex": 0,
+        "explanation": "착이온은 금속 이온을 천천히 풀어 주어 이온이 골고루 공급되게 합니다. 그래서 촘촘하고 균일한 피막이 만들어지고 급격한 석출(버닝)을 막습니다."
+      },
+      {
+        "id": "d9q65",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "광택제가 봉우리에 흡착해 골짜기부터 채우는 원리를 전기장 성질과 연결해 바르게 설명한 것은?",
+        "options": [
+          "전기장은 넓은 면에만 몰려서 골짜기에 먼저 도금된다",
+          "광택제가 표면을 깎아 평평하게 만든다",
+          "전류를 끄면 골짜기부터 저절로 채워진다",
+          "전기장은 뾰족한 끝·모서리에 집중(첨단 효과)되므로, 그 봉우리의 도금을 광택제로 억제해 골짜기부터 채운다"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기장은 뾰족한 곳에 집중되는 성질(첨단 효과)이 있습니다. 광택제가 그 봉우리 위에 흡착해 도금을 억제하면 골짜기부터 채워져 표면이 평탄해집니다."
+      },
+      {
+        "id": "d9q66",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈액이 탁해지고 탱크 벽에 니켈이 붙었다. 먼저 의심할 것과 조치를 바르게 짝지은 것은?",
+        "options": [
+          "로딩바를 길게 바꾼다",
+          "은판을 늘린다",
+          "착화제·안정제 밸런스, pH, 온도를 먼저 의심하고 여과·정비한다",
+          "정류기 전압을 높인다"
+        ],
+        "answerIndex": 2,
+        "explanation": "액이 탁해지거나 탱크 벽·히터에 니켈 석출(자가분해)이 생기면 착화제·안정제 밸런스, pH, 온도를 먼저 의심합니다."
+      },
+      {
+        "id": "d9q67",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "광택제 밸런스가 흔들릴 때 가장 빠른 확인 방법과 그 회차를 바르게 짝지은 것은?",
+        "options": [
+          "적정법 — 6강",
+          "헐셀 테스트로 광택 구간 확인 — 10강",
+          "pH 계측기 교정 — 8강",
+          "치환도금 반응식 — 7강"
+        ],
+        "answerIndex": 1,
+        "explanation": "밸런스가 흔들릴 때는 헐셀 테스트(10강)로 광택 구간을 확인하는 것이 가장 빠릅니다."
+      },
+      {
+        "id": "d9q68",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "착화제와 킬레이트제는 거의 같은 말이다. ‘킬레이트제’라고 부르는 조건은?",
+        "options": [
+          "리간드가 여러 자리로 금속 이온을 감싸 쥘 때",
+          "리간드가 한 곳에만 붙을 때",
+          "금속 이온이 하나도 없을 때",
+          "전류가 흐르지 않을 때"
+        ],
+        "answerIndex": 0,
+        "explanation": "착화제와 킬레이트제는 거의 같은 말이지만, 리간드가 두 곳 이상의 자리로 금속 이온을 감싸 쥐면 킬레이트제라고 부릅니다."
+      },
+      {
+        "id": "d9q69",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "광택제 과다로 생기는 ‘취성·크랙’이 뜻하는 것은?",
+        "options": [
+          "피막이 더 단단해진 것",
+          "도금액이 맑아진 것",
+          "은판이 녹는 것",
+          "피막이 깨지기 쉬워진 것"
+        ],
+        "answerIndex": 3,
+        "explanation": "광택제가 과하면 피막이 깨지기 쉽고 크랙이 생깁니다(취성). 그래서 소량씩 보충하며 헐셀로 확인합니다."
+      },
+      {
+        "id": "d9q70",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "광택제를 보충할 때 ‘소량씩 희석·교반해 넣는’ 이유를 바르게 설명한 것은?",
+        "options": [
+          "전류가 세지기 때문",
+          "스케일이 생기기 때문",
+          "한 번에 많이 넣으면 과량이 되어 피막이 깨지기 쉽고, 고르게 섞이지 않을 수 있기 때문",
+          "광택제가 얼기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "광택제는 과하면 취성·크랙이 생기므로 한 번에 많이 넣지 않습니다. 액을 조금 떠서 희석·교반해 고르게 넣습니다."
+      },
+      {
+        "id": "d9q71",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈액의 착화제(구연산나트륨·글루콘산나트륨 등)가 하는 일은?",
+        "options": [
+          "광택을 낸다",
+          "Ni²⁺를 붙잡아 침전을 막고 균일하게 석출되게 한다",
+          "전류를 흐르게 한다",
+          "액을 통째로 굳게 한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈액의 착화제는 Ni²⁺를 붙잡아 침전을 막고 균일한 석출을 돕습니다. 액이 통째로 굳지 않게 하는 것은 안정제입니다."
+      },
+      {
+        "id": "d9q72",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전기 은도금액에서 착화제가 부족할 때 나타나는 신호를 바르게 묶은 것은?",
+        "options": [
+          "액이 흐려지고 슬러지·거친 도금이 생긴다",
+          "액이 맑아지고 광택이 좋아진다",
+          "도금 속도가 두 배가 된다",
+          "은 농도가 저절로 오른다"
+        ],
+        "answerIndex": 0,
+        "explanation": "착화제가 부족하면 액이 흐려지고 슬러지·거친 도금이 생깁니다. 너무 많으면 이온이 꽉 묶여 도금 속도가 떨어집니다."
+      },
+      {
+        "id": "d9q73",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "광택제·레벨러가 골짜기부터 채우는 현상이 ‘거울 광택’으로 이어지는 과정을 바르게 설명한 것은?",
+        "options": [
+          "봉우리만 높아짐 → 표면이 거칠어짐 → 광택이 좋아짐",
+          "골짜기가 더 깊어짐 → 광택이 좋아짐",
+          "도금을 멈추면 → 광택이 생김",
+          "봉우리 도금 억제 → 골짜기부터 채워짐 → 표면이 평탄해짐 → 거울처럼 매끄러운 광택"
+        ],
+        "answerIndex": 3,
+        "explanation": "광택제 분자가 봉우리에 먼저 흡착해 도금을 억제합니다. 그러면 금속 이온이 골짜기부터 차곡차곡 채워져 표면이 평탄해지고 거울 같은 광택이 완성됩니다."
+      },
+      {
+        "id": "d9q74",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전기 은도금액에서 free CN⁻(유리 시안화물)와 은 농도를 정기 분석하는 이유는?",
+        "options": [
+          "도금액 색을 맞추기 위해서",
+          "보고서를 길게 쓰려고",
+          "도금액의 안정과 도금 품질을 좌우하기 때문",
+          "정류기를 끄기 위해서"
+        ],
+        "answerIndex": 2,
+        "explanation": "유리 시안화물(free CN⁻)과 은 농도는 도금액의 안정과 도금 품질을 좌우하므로 정기 분석합니다."
+      },
+      {
+        "id": "d9q75",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈액 여과기의 차압·필터 교체와 탱크 벽 스케일 확인을 하는 까닭은?",
+        "options": [
+          "도금액 온도를 낮추려고",
+          "부산물·입자를 걸러 내고 니켈 석출(자가분해) 조짐을 확인하려고",
+          "정류기 전압을 높이려고",
+          "은판을 늘리려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "연속 여과(필터 교체)와 교반으로 부산물·입자를 걸러 내고, 탱크 벽 스케일로 니켈 석출(자가분해) 조짐을 확인합니다."
+      },
+      {
+        "id": "d9q76",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈액에 착화제가 없으면 Ni²⁺는 어떻게 되기 쉬운가?",
+        "options": [
+          "다른 이온과 만나 침전되기 쉽다",
+          "금속 니켈로 저절로 변한다",
+          "광택제로 변한다",
+          "전류를 막는다"
+        ],
+        "answerIndex": 0,
+        "explanation": "착화제는 Ni²⁺를 감싸 침전을 막고 필요한 만큼만 천천히 풀어 주게 합니다. 없으면 금속 이온이 침전되기 쉽습니다."
+      },
+      {
+        "id": "d9q77",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "광택제·레벨러가 부족하면 도금 표면은 어떻게 되는가?",
+        "options": [
+          "거울처럼 매끄러워진다",
+          "두께가 두 배가 된다",
+          "피막이 깨지기 쉽다",
+          "울퉁불퉁하고 흐린 무광·얼룩이 생긴다"
+        ],
+        "answerIndex": 3,
+        "explanation": "광택제가 부족하면 표면을 평탄하게 정리하지 못해 흐린 무광·얼룩이 생기고, 과하면 피막이 깨지기 쉽습니다(취성·크랙)."
+      },
+      {
+        "id": "d9q78",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "[Ag(CN)₂]⁻는 은이 한 개(Ag⁺) 들어 있는데도 전체 전하가 (−)다. 그 까닭을 바르게 설명한 것은?",
+        "options": [
+          "CN⁻가 양이온이기 때문",
+          "전자가 2개 더 붙어 있기 때문",
+          "Ag⁺(+1) 하나에 CN⁻(−1) 둘이 묶여 (+1) + (−2) = −1이 되기 때문",
+          "은이 원래 음이온이기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "착이온의 전하는 들어 있는 이온들의 전하를 모두 합산합니다. Ag⁺(+1) + CN⁻(−1)×2 = −1입니다."
+      },
+      {
+        "id": "d9q79",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈액의 자가분해(니켈 석출) 조짐 두 가지를 바르게 묶은 것은?",
+        "options": [
+          "광택제가 늘고 도금이 빨라진다",
+          "액이 탁해지고, 탱크 벽·히터에 니켈이 판처럼 붙는다",
+          "액이 맑아지고 거품이 사라진다",
+          "pH가 7로 고정되고 전류가 흐른다"
+        ],
+        "answerIndex": 1,
+        "explanation": "액이 탁해지거나 탱크 벽·히터에 니켈이 판처럼 붙으면 자가분해 조짐입니다. 착화제·안정제 밸런스, pH, 온도를 확인하고 여과·정비합니다."
+      },
+      {
+        "id": "d9q80",
+        "day": 9,
+        "topic": "킬레이트·광택제",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전기 은도금액에서 광택제가 부족할 때와 과할 때의 현장 대응을 바르게 짝지은 것은?",
+        "options": [
+          "부족: 소량씩 보충 / 과다: 헐셀로 확인하고 보충을 멈춘다",
+          "부족: 한 번에 많이 넣는다 / 과다: 그대로 둔다",
+          "부족: 전류를 끈다 / 과다: 은판을 늘린다",
+          "둘 다 도금을 중단한다"
+        ],
+        "answerIndex": 0,
+        "explanation": "광택제가 부족하면 소량씩 보충하며 헐셀로 확인하고, 과하면 취성·크랙이 생기므로 헐셀 테스트로 확인해 보충을 멈춥니다."
       }
     ]
   },
@@ -4569,21 +11964,23 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
-        "question": "전기도금 두께를 정하는 기본 공식 감각으로 가장 알맞은 것은?",
+        "difficulty": "easy",
+        "question": "도금 두께가 두꺼워지는 조건을 바르게 설명한 것은?",
         "options": [
-          "pH ÷ 온도",
-          "면적 × pH",
-          "전류 × 시간",
-          "전압 ÷ 거리"
+          "pH가 높을수록 두꺼워진다",
+          "전압이 낮을수록 두꺼워진다",
+          "전류가 많이 흐르고 오래 흘러갈수록 더 많은 금속 이온이 환원되어 붙는다",
+          "전류가 적고 시간이 짧을수록 두꺼워진다"
         ],
         "answerIndex": 2,
-        "explanation": "전자가 많이 흐를수록(전류↑) 오래 흐를수록(시간↑) 더 많은 금속이 석출됩니다. ‘전류 × 시간 = 총 전기량’이에요."
+        "explanation": "전자가 많이 흘러갈수록(전류 ↑), 오래 흘러갈수록(시간 ↑) 더 많은 금속 이온이 환원되어 붙습니다. 그래서 두께는 전류밀도 × 시간에 비례합니다."
       },
       {
         "id": "d10q2",
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "투입한 전류 중 85%만 금속 석출에 쓰였다면 전류 효율과 나머지 15%는?",
         "options": [
           "효율 50%, 나머지는 침전했다",
@@ -4599,6 +11996,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "전류 효율이 낮아질 때 생기는 문제로 가장 알맞은 것은?",
         "options": [
           "같은 두께를 얻는 데 드는 시간과 전기가 오히려 줄어든다",
@@ -4614,6 +12012,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "헐셀 테스트(Hull Cell)에서 음극 시편을 양극에 대해 비스듬히(사다리꼴) 놓는 이유는?",
         "options": [
           "한 번의 시험으로 고·중·저전류밀도 영역을 동시에 확인하려고",
@@ -4629,6 +12028,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "헐셀 시편에서 고전류밀도(양극 가까운 쪽) 구간이 까맣게 탔을 때 의심할 원인으로 가장 알맞은 것은?",
         "options": [
           "도금액이 순수한 물인 상태",
@@ -4644,6 +12044,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "both",
+        "difficulty": "easy",
         "question": "1 A를 1시간 흘려보낸 전기량은 몇 Ah인가?",
         "options": [
           "0.1 Ah",
@@ -4659,6 +12060,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "both",
+        "difficulty": "easy",
         "question": "1 Ah는 몇 쿨롬(C)인가?",
         "options": [
           "1 C",
@@ -4674,6 +12076,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류 효율의 계산식으로 바른 것은?",
         "options": [
           "(이론 석출량 ÷ 실제 석출량) × 100",
@@ -4689,6 +12092,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류 효율이 100%가 안 되는 주된 원인은?",
         "options": [
           "도금액이 너무 맑기 때문",
@@ -4704,6 +12108,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "both",
+        "difficulty": "easy",
         "question": "수소 가스 기포가 제품 표면에 달라붙으면 생기기 쉬운 결함은?",
         "options": [
           "은판이 녹지 않음",
@@ -4719,6 +12124,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "both",
+        "difficulty": "easy",
         "question": "강재 등에 수소가 스며들어 갑자기 깨지는 현상을 부르는 말은?",
         "options": [
           "수소취성",
@@ -4734,6 +12140,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "헐셀 테스트의 표준 조건으로 흔히 쓰이는 것은?",
         "options": [
           "1 L 셀, 10 A, 1시간, 90°C",
@@ -4749,6 +12156,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "헐셀 시편에서 고전류밀도 쪽은 어느 방향인가?",
         "options": [
           "시편 가운데",
@@ -4764,6 +12172,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "헐셀 시편의 저전류밀도 쪽이 흐리거나 안 입혀질 때(미도금) 의심할 원인은?",
         "options": [
           "은판이 너무 큰 상태",
@@ -4779,6 +12188,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "헐셀 시편의 중간 광택 구간이 좁아졌다면 무엇을 뜻하는가?",
         "options": [
           "첨가제(광택제) 밸런스가 무너졌다는 뜻",
@@ -4794,6 +12204,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "both",
+        "difficulty": "easy",
         "question": "도금 두께를 비파괴로 측정하는 장비는?",
         "options": [
           "pH 계측기",
@@ -4809,6 +12220,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "both",
+        "difficulty": "normal",
         "question": "두께를 잴 때 위치를 정해 두고 재는 이유는?",
         "options": [
           "측정기를 아끼기 위해서",
@@ -4824,6 +12236,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "은도금에서 1 A/dm²로 1시간 통전할 때 이론 두께(효율 100%)는 약 얼마인가?",
         "options": [
           "0.38 μm",
@@ -4839,6 +12252,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "은 5 μm를 1 A/dm²로 입히려 할 때 이론상 걸리는 시간은? (1시간에 약 38 μm 기준)",
         "options": [
           "약 8분",
@@ -4854,6 +12268,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "은도금액에서 통전 전기량(Ah/L)을 관리하는 이유는?",
         "options": [
           "정류기 가격을 알기 위해서",
@@ -4869,6 +12284,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈의 두께를 관리하는 방법으로 가장 알맞은 것은?",
         "options": [
           "은판 면적으로 관리한다",
@@ -4884,6 +12300,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전류(A), 전기량(Ah), 전류밀도(A/dm²)를 바르게 구분한 것은?",
         "options": [
           "A는 면적, Ah는 세기, A/dm²는 총량",
@@ -4899,6 +12316,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "전류 효율이 전류밀도와 갖는 관계로 가장 알맞은 것은?",
         "options": [
           "전류밀도가 높을수록 수소가 많이 나고 효율은 떨어진다",
@@ -4914,6 +12332,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "both",
+        "difficulty": "easy",
         "question": "수소취성이 우려되는 소재는 도금 후 어떻게 관리하는가?",
         "options": [
           "물에 오래 담가 둔다",
@@ -4929,6 +12348,7 @@ window.PLATING_LESSONS = [
         "day": 10,
         "topic": "도금 두께·효율·헐셀",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "도금 두께가 계산치보다 덜 나올 때 확인할 항목으로 가장 알맞은 것은?",
         "options": [
           "제품의 무게만",
@@ -4938,6 +12358,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 2,
         "explanation": "정류기 표시값만 믿지 말고 ① 실제 전류 효율(수소 기포 과다 여부) ② 치구·접점 접촉 저항 ③ 양극 면적·배치 상태를 함께 점검하세요."
+      },
+      {
+        "id": "d10q26",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "전기량의 단위는?",
+        "options": [
+          "데시미터(dm)",
+          "쿨롬(C)",
+          "암페어(A)",
+          "볼트(V)"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기량의 단위는 쿨롬(C)이고, 현장에서는 1 A를 1시간 = 1 Ah(암페어시)로 자주 씁니다. 1 Ah = 3,600 C입니다."
+      },
+      {
+        "id": "d10q27",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "헐셀(Hull Cell) 수조의 모양은?",
+        "options": [
+          "사다리꼴",
+          "원기둥",
+          "정육면체",
+          "구(sphere)"
+        ],
+        "answerIndex": 0,
+        "explanation": "헐셀은 사다리꼴 미니 수조입니다. 음극 시편을 양극과 비스듬히 세워 고·중·저전류밀도 구간을 한 번에 만듭니다."
+      },
+      {
+        "id": "d10q28",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "전류 효율이 낮아질 때 기포로 날아가는 수소 가스의 화학식은?",
+        "options": [
+          "O₂",
+          "N₂",
+          "CO₂",
+          "H₂"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기의 일부는 수소 이온(H⁺)을 환원시켜 수소 가스(H₂)로 날아가는 데 쓰입니다: 2H⁺ + 2e⁻ → H₂."
+      },
+      {
+        "id": "d10q29",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "전류 효율은 100%를 넘을 수 있는가?",
+        "options": [
+          "항상 200%가 된다",
+          "효율은 관계없다",
+          "넘을 수 없다",
+          "100%를 넘으면 더 좋다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전류 효율은 100%를 넘을 수 없습니다. 100%에 가까울수록 전기를 낭비 없이 도금에 쓴 것입니다."
+      },
+      {
+        "id": "d10q30",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "헐셀 시편을 뒤집어 세우면 어떻게 되는가?",
+        "options": [
+          "수소가 안 난다",
+          "고·저전류 구간이 반대로 나온다",
+          "아무것도 도금되지 않는다",
+          "전류밀도가 두 배가 된다"
+        ],
+        "answerIndex": 1,
+        "explanation": "헐셀에서 고전류는 양극에 가까운 쪽입니다. 시편을 뒤집어 세우면 구간이 반대로 나오니 방향을 확인해야 합니다."
+      },
+      {
+        "id": "d10q31",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "은도금 일지에 기록하는 네 가지는?",
+        "options": [
+          "전류밀도·시간·전기량(Ah)·도금 두께",
+          "전압·저항·온도·색",
+          "제품 무게·면적·가격·색",
+          "은판 무게·면적·두께·색"
+        ],
+        "answerIndex": 0,
+        "explanation": "은도금 일지에 전류밀도·시간·전기량(Ah)·도금 두께를 기록합니다."
+      },
+      {
+        "id": "d10q32",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "XRF(비파괴 두께 측정기)와 함께 두께를 확인하는 도구는?",
+        "options": [
+          "pH 계측기",
+          "정류기",
+          "헐셀 셀",
+          "마이크로미터·단면 측정"
+        ],
+        "answerIndex": 3,
+        "explanation": "두께는 XRF(비파괴 두께 측정기)·마이크로미터·단면 측정으로 확인합니다."
+      },
+      {
+        "id": "d10q33",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "전류밀도가 높아지면 발생하는 수소는 어떻게 되는가?",
+        "options": [
+          "두 배로 흡수된다",
+          "은판으로 간다",
+          "많이 난다",
+          "전혀 안 난다"
+        ],
+        "answerIndex": 2,
+        "explanation": "전류밀도가 높을수록 수소가 많이 나고 전류 효율은 떨어집니다. 그래서 무작정 전류를 올리면 타고 구멍이 생깁니다."
+      },
+      {
+        "id": "d10q34",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "물통 비유에서 ‘수도꼭지 세기’에 해당하는 것은?",
+        "options": [
+          "전압(V)",
+          "전류(A)",
+          "시간(h)",
+          "전기량(Ah)"
+        ],
+        "answerIndex": 1,
+        "explanation": "물통 비유에서 전류(수도꼭지 세기) × 시간(틀어 둔 시간) = 총 전기량(받은 물의 양)입니다."
+      },
+      {
+        "id": "d10q35",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "물통 비유에서 ‘받은 물의 양’에 해당하는 것은?",
+        "options": [
+          "총 전기량",
+          "전류밀도",
+          "전압",
+          "온도"
+        ],
+        "answerIndex": 0,
+        "explanation": "전류(수도꼭지 세기) × 시간(틀어 둔 시간) = 총 전기량(받은 물의 양)입니다."
+      },
+      {
+        "id": "d10q36",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "정류기에 1 A를 2시간 흘려보내면 전기량은 몇 Ah인가?",
+        "options": [
+          "0.5 Ah",
+          "1 Ah",
+          "60 Ah",
+          "2 Ah"
+        ],
+        "answerIndex": 3,
+        "explanation": "1 A × 2 h = 2 Ah입니다. 1 Ah = 3,600 C이므로 7,200 C입니다."
+      },
+      {
+        "id": "d10q37",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "전기량 2 Ah는 몇 쿨롬(C)인가?",
+        "options": [
+          "3,600 C",
+          "1,800 C",
+          "7,200 C",
+          "2 C"
+        ],
+        "answerIndex": 2,
+        "explanation": "1 Ah = 3,600 C입니다. 2 Ah = 2 × 3,600 = 7,200 C입니다."
+      },
+      {
+        "id": "d10q38",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은(Ag)이 같은 전기량에서도 다른 금속보다 두껍게 자라는 까닭은?",
+        "options": [
+          "은이 전기를 통하지 않기 때문",
+          "은이 전자 1개(Ag⁺ + e⁻ → Ag)로 환원되고 밀도도 낮기 때문",
+          "은이 전자 2개를 받기 때문",
+          "은이 가장 무거운 금속이기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "은은 전자 1개(Ag⁺ + e⁻ → Ag)로 환원되어 붙고 밀도도 낮아, 같은 전기량에서도 두껍게 자랍니다. 그래서 1 A/dm²로 1시간이면 이론 두께 약 38 μm입니다."
+      },
+      {
+        "id": "d10q39",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은 5 μm를 1 A/dm²로, 실제 효율 90%로 보면 약 몇 분 걸리는가?",
+        "options": [
+          "약 9분",
+          "약 8분",
+          "약 60분",
+          "약 5분"
+        ],
+        "answerIndex": 0,
+        "explanation": "이론상 60분 × 5/38 ≒ 8분인데, 효율을 90%로 보면 약 9분쯤 걸립니다."
+      },
+      {
+        "id": "d10q40",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈의 두께가 전류 계산이 아니라 무엇으로 정해지는가?",
+        "options": [
+          "정류기 전압",
+          "은판 면적",
+          "로딩바 길이",
+          "온도·시간·부하율"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈은 전류 계산이 아니라 온도·시간·부하율로 두께가 정해지므로 관리 방법이 다릅니다."
+      },
+      {
+        "id": "d10q41",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "수소 가스가 만들어지는 반응식은?",
+        "options": [
+          "H₂ → 2H⁺ + 2e⁻",
+          "H⁺ + OH⁻ → H₂O",
+          "2H⁺ + 2e⁻ → H₂",
+          "Ag⁺ + e⁻ → Ag"
+        ],
+        "answerIndex": 2,
+        "explanation": "전류의 일부는 물 속 수소 이온을 환원시켜 수소 가스로 날아갑니다: 2H⁺ + 2e⁻ → H₂. 이것이 전류 효율이 100%가 안 되는 이유입니다."
+      },
+      {
+        "id": "d10q42",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀에서 양극과 시편의 거리 차이가 만드는 것은?",
+        "options": [
+          "두께 0",
+          "전류밀도 차이",
+          "pH 차이",
+          "온도 차이"
+        ],
+        "answerIndex": 1,
+        "explanation": "헐셀은 양극과 시편의 거리를 일정하게 기울여 거리 차이 → 전류밀도 차이를 만듭니다."
+      },
+      {
+        "id": "d10q43",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀 시편 위에 그려지는 것을 한마디로 표현하면?",
+        "options": [
+          "전류밀도 지도",
+          "pH 지도",
+          "온도 그래프",
+          "두께 표"
+        ],
+        "answerIndex": 0,
+        "explanation": "헐셀은 양극과 시편의 거리를 기울여 시편 위에 ‘전류밀도 지도’를 그려 주는 장치입니다."
+      },
+      {
+        "id": "d10q44",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀에서 최적 광택 구간이 넓고 매끄러울수록 양산 라인은 어떻게 되는가?",
+        "options": [
+          "편차가 더 커진다",
+          "도금이 안 된다",
+          "양극이 빨리 녹는다",
+          "파이프 안쪽·모서리 편차 없이 안정적으로 품질이 나온다"
+        ],
+        "answerIndex": 3,
+        "explanation": "헐셀로 찾은 최적 광택 구간이 넓고 매끄러울수록 양산 라인에서 파이프 안쪽·모서리 편차 없이 안정적으로 품질이 나옵니다."
+      },
+      {
+        "id": "d10q45",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀에서 본 광택 구간의 위치를 실제 제품의 전류밀도로 환산하는 까닭은?",
+        "options": [
+          "정류기를 끄려고",
+          "수소를 없애려고",
+          "‘이 ASD에서 광택이 나온다’는 양산 기준을 잡으려고",
+          "도금액을 아끼려고"
+        ],
+        "answerIndex": 2,
+        "explanation": "헐셀에서 본 구간의 위치를 실제 제품의 전류밀도로 환산해 ‘이 ASD에서 광택이 나온다’는 기준을 잡습니다."
+      },
+      {
+        "id": "d10q46",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀 시편 한 장으로 한꺼번에 보이는 세 구간은?",
+        "options": [
+          "은·구리·니켈",
+          "버닝 구간·최적 광택 구간·흐리거나 얇은 곳",
+          "산성·중성·염기성",
+          "고온·중온·저온"
+        ],
+        "answerIndex": 1,
+        "explanation": "헐셀은 한 장만 도금해도 타는 곳(버닝)·최적 광택 구간·흐리거나 얇은 곳이 파노라마처럼 펼쳐져, 광택제 과부족이나 불순물 오염을 진단할 수 있습니다."
+      },
+      {
+        "id": "d10q47",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "정류기에 2 A를 3시간 흘려보내면 전기량은?",
+        "options": [
+          "6 Ah",
+          "5 Ah",
+          "1.5 Ah",
+          "0.67 Ah"
+        ],
+        "answerIndex": 0,
+        "explanation": "전기량(Ah) = 전류(A) × 시간(h) = 2 × 3 = 6 Ah입니다."
+      },
+      {
+        "id": "d10q48",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "정류기에 1 A를 30분 흘려보내면 전기량은?",
+        "options": [
+          "1 Ah",
+          "30 Ah",
+          "3,600 Ah",
+          "0.5 Ah"
+        ],
+        "answerIndex": 3,
+        "explanation": "30분 = 0.5시간이므로 1 A × 0.5 h = 0.5 Ah입니다."
+      },
+      {
+        "id": "d10q49",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은 10 μm를 1 A/dm²로 입히려면 이론상(효율 100%) 약 몇 분 걸리는가?",
+        "options": [
+          "약 38분",
+          "약 60분",
+          "약 16분",
+          "약 10분"
+        ],
+        "answerIndex": 2,
+        "explanation": "은은 1 A/dm²·1시간에 약 38 μm입니다. 10 μm는 60분 × 10/38 ≒ 16분입니다."
+      },
+      {
+        "id": "d10q50",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은 38 μm를 1 A/dm²로 입히려면 이론상 얼마나 걸리는가?",
+        "options": [
+          "5시간",
+          "1시간",
+          "38분",
+          "10분"
+        ],
+        "answerIndex": 1,
+        "explanation": "은은 1 A/dm²로 1시간 → 이론 두께 약 38 μm(효율 100%)입니다."
+      },
+      {
+        "id": "d10q51",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "은 5 μm를 1 A/dm²로, 효율 85%로 보면 이론 100% 기준 8분보다?",
+        "options": [
+          "더 오래 걸린다",
+          "더 짧게 걸린다",
+          "시간은 같다",
+          "도금이 안 된다"
+        ],
+        "answerIndex": 0,
+        "explanation": "효율이 낮아지면 같은 두께를 얻는 데 시간과 전기가 더 듭니다."
+      },
+      {
+        "id": "d10q52",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀에서 양극에서 가장 먼 쪽의 전류밀도는?",
+        "options": [
+          "고전류밀도",
+          "전류가 0",
+          "무한대",
+          "저전류밀도"
+        ],
+        "answerIndex": 3,
+        "explanation": "양극에 가까운 쪽은 전기가 강하게(고전류밀도), 먼 쪽은 약하게(저전류밀도) 걸립니다."
+      },
+      {
+        "id": "d10q53",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 온도·시간·부하율로 두께를 관리한다면, 두께 확인은 무엇으로 하는가?",
+        "options": [
+          "pH 계측기",
+          "정류기",
+          "XRF",
+          "헐셀"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 온도·시간·부하율(dm²/L)로 두께를 관리하고 XRF로 확인합니다."
+      },
+      {
+        "id": "d10q54",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀을 정해진 조건으로 정기 실시하는 까닭은?",
+        "options": [
+          "도금액을 버리려고",
+          "같은 조건에서 액 상태를 비교하고 기록하려고",
+          "정류기를 식히려고",
+          "은판을 녹이려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "헐셀은 정해진 조건(267 mL, 1 A, 5분, 25°C)으로 정기 실시해 액 상태를 기록·비교합니다."
+      },
+      {
+        "id": "d10q55",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀에서 양극 가까운 쪽이 고전류밀도인 까닭은?",
+        "options": [
+          "양극과 거리가 가까워서",
+          "시편이 두꺼워서",
+          "온도가 높아서",
+          "pH가 낮아서"
+        ],
+        "answerIndex": 0,
+        "explanation": "양극과 시편의 거리가 가까운 쪽은 전기가 강하게(고전류밀도), 먼 쪽은 약하게(저전류밀도) 걸립니다."
+      },
+      {
+        "id": "d10q56",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금 일지에 도금 두께까지 함께 기록하는 까닭은?",
+        "options": [
+          "보고서를 길게 쓰려고",
+          "은판을 아끼려고",
+          "정류기를 끄려고",
+          "전류밀도·시간·전기량과 두께를 함께 비교·관리하려고"
+        ],
+        "answerIndex": 3,
+        "explanation": "은도금 일지에 전류밀도·시간·전기량(Ah)·도금 두께를 기록해 서로 비교하며 관리합니다."
+      },
+      {
+        "id": "d10q57",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "두께가 계산치보다 덜 나올 때 ‘실제 전류 효율’로 확인하는 것은?",
+        "options": [
+          "도금액의 냄새",
+          "로딩바의 길이",
+          "수소 기포가 과다한지 여부",
+          "은판의 색"
+        ],
+        "answerIndex": 2,
+        "explanation": "두께가 계산치보다 덜 나올 때는 실제 전류 효율(수소 기포 과다 여부), 치구·접점 접촉 저항, 양극 면적·배치를 함께 점검합니다."
+      },
+      {
+        "id": "d10q58",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "전류 효율이 100%에 가까울수록 무엇을 뜻하는가?",
+        "options": [
+          "도금이 안 된 것",
+          "전기를 낭비 없이 도금에 잘 쓴 것",
+          "전기를 많이 낭비한 것",
+          "수소가 많이 난 것"
+        ],
+        "answerIndex": 1,
+        "explanation": "전류 효율은 100%를 넘을 수 없고, 100%에 가까울수록 전기를 낭비 없이 도금에 쓴 것입니다."
+      },
+      {
+        "id": "d10q59",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "수소취성이 우려되는 소재는 도금 후 무엇을 확인하는가?",
+        "options": [
+          "베이킹(열처리) 기준",
+          "정류기 가격",
+          "pH 계측기 색",
+          "로딩바 무게"
+        ],
+        "answerIndex": 0,
+        "explanation": "강도 높은 강재는 수소가 스며들어 수소취성 위험이 커지므로, 도금 후 베이킹(열처리) 기준을 확인합니다."
+      },
+      {
+        "id": "d10q60",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "헐셀을 정기 실시·기록하는 목적은?",
+        "options": [
+          "도금액을 버리려고",
+          "정류기를 끄려고",
+          "은판을 늘리려고",
+          "도금액 상태 변화를 추적하려고"
+        ],
+        "answerIndex": 3,
+        "explanation": "헐셀은 정해진 조건으로 정기 실시해 액 상태를 기록하며 변화를 추적합니다."
+      },
+      {
+        "id": "d10q61",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "도금 두께가 계산치보다 실제로 덜 나오는 까닭은?",
+        "options": [
+          "은판이 두꺼워서",
+          "은이 전자 2개를 받아서",
+          "전류 효율이 100% 미만이라서",
+          "정류기가 너무 커서"
+        ],
+        "answerIndex": 2,
+        "explanation": "실제 은도금조에서는 전류 효율이 100%가 아니라 계산보다 조금 덜 나옵니다."
+      },
+      {
+        "id": "d10q62",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "전류밀도를 높이면 수소가 많이 나고 표면은 어떻게 되는가?",
+        "options": [
+          "수소취성이 사라진다",
+          "타고 구멍(핀홀·피트)이 생긴다",
+          "더 매끄러워진다",
+          "두께가 균일해진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "전류밀도가 높을수록 수소가 많이 나고 효율은 떨어집니다. 그래서 무작정 전류를 올리면 타고 구멍이 생깁니다."
+      },
+      {
+        "id": "d10q63",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은 5 μm를 1 A/dm²로, 효율이 80%로 떨어지면 90%일 때(약 9분)보다?",
+        "options": [
+          "더 오래 걸린다",
+          "더 짧게 걸린다",
+          "똑같다",
+          "도금이 안 된다"
+        ],
+        "answerIndex": 0,
+        "explanation": "전류 효율(%) = 실제 석출량 ÷ 이론 석출량 × 100입니다. 효율이 낮아지면 같은 두께를 얻는 데 시간이 더 듭니다."
+      },
+      {
+        "id": "d10q64",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "은 5 μm를 1 A/dm²로 입히려 한다. 이론(100%) 기준 약 8분인데 효율을 90%로 보면?",
+        "options": [
+          "약 8분",
+          "약 4분",
+          "약 38분",
+          "약 9분"
+        ],
+        "answerIndex": 3,
+        "explanation": "이론상 60분 × 5/38 ≒ 8분이고, 실제 효율을 90%로 보면 약 9분쯤 걸립니다."
+      },
+      {
+        "id": "d10q65",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "은 10 μm를 2 A/dm²로 입히려면 이론상(효율 100%) 약 몇 분 걸리는가?",
+        "options": [
+          "약 38분",
+          "약 60분",
+          "약 8분",
+          "약 16분"
+        ],
+        "answerIndex": 2,
+        "explanation": "은은 1 A/dm²·1시간에 약 38 μm입니다. 2 A/dm²면 같은 시간에 약 76 μm이므로 10 μm는 60분 × 10/76 ≒ 8분입니다."
+      },
+      {
+        "id": "d10q66",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "전류 효율 85%인 은도금조에서 100% 기준 이론 두께가 38 μm라면 실제 두께는?",
+        "options": [
+          "약 85 μm",
+          "약 32 μm",
+          "약 38 μm",
+          "약 45 μm"
+        ],
+        "answerIndex": 1,
+        "explanation": "전류 효율(%) = 실제 석출량 ÷ 이론 석출량 × 100입니다. 38 μm × 0.85 ≒ 32 μm입니다."
+      },
+      {
+        "id": "d10q67",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "전류 효율 저하가 일어나는 원인과 결과를 순서대로 바르게 설명한 것은?",
+        "options": [
+          "수소 가스(2H⁺ + 2e⁻ → H₂)로 전기가 새서 효율이 떨어지고, 같은 두께에 시간·전기가 더 들며 핀홀·수소취성 위험이 커진다",
+          "효율이 떨어지면 도금이 두 배로 빨라지고 품질이 좋아진다",
+          "효율이 떨어지는 원인은 은판이 두꺼워서다",
+          "효율이 떨어지면 수소가 전혀 안 난다"
+        ],
+        "answerIndex": 0,
+        "explanation": "일부 전기가 수소 이온을 환원시켜 수소 가스로 날아가(2H⁺ + 2e⁻ → H₂) 효율이 떨어집니다. 그러면 같은 두께에 시간과 전기가 더 들고, 기포 자리에 핀홀·피트가 생기며 수소취성 위험도 커집니다."
+      },
+      {
+        "id": "d10q68",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "헐셀 3신호를 바르게 짝지은 것은?",
+        "options": [
+          "고전류 쪽 검게 탐: 전류가 너무 낮음 / 저전류 쪽 흐림: 금속 이온이 넘침 / 가운데 좁아짐: 도금액이 깨끗함",
+          "셋 다 도금액이 깨끗하다는 신호",
+          "셋 다 정류기를 끄라는 신호",
+          "고전류 쪽 검게 탐: 전류가 너무 높거나 금속 이온·첨가제 부족 / 저전류 쪽 흐림·미도금: 금속 불순물 오염이나 광택제 밸런스 문제 / 중간 광택 구간 좁아짐: 첨가제 밸런스 붕괴"
+        ],
+        "answerIndex": 3,
+        "explanation": "헐셀 3신호는 ① 고전류밀도 쪽이 까맣게 타면 전류가 너무 높거나 금속 이온·첨가제 부족 ② 저전류밀도 쪽이 흐리거나 미도금이면 금속 불순물 오염·광택제 밸런스 문제 ③ 중간 광택 구간이 좁아지면 첨가제 밸런스 붕괴입니다."
+      },
+      {
+        "id": "d10q69",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "헐셀 시편을 뒤집어 세웠을 때 생기는 일과 대응으로 바르게 짝지은 것은?",
+        "options": [
+          "전류밀도가 두 배가 되므로 전원을 끈다",
+          "수소가 안 나오므로 그대로 해석한다",
+          "고·저전류 구간이 반대로 나오므로 방향을 확인한다",
+          "시편이 아예 도금되지 않으므로 버린다"
+        ],
+        "answerIndex": 2,
+        "explanation": "헐셀에서 고전류는 양극에 가까운 쪽입니다. 시편을 뒤집어 세우면 구간이 반대로 나오니 방향을 확인해야 합니다."
+      },
+      {
+        "id": "d10q70",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "전류밀도가 높을수록 전류 효율이 떨어지는 까닭은?",
+        "options": [
+          "금속 이온이 두 배로 늘기 때문",
+          "수소가 많이 나기 때문",
+          "은판이 빨리 녹기 때문",
+          "도금액이 얼기 때문"
+        ],
+        "answerIndex": 1,
+        "explanation": "전류밀도가 높을수록 수소가 많이 나고 효율은 떨어집니다. 그래서 무작정 전류를 올리면 타고 구멍이 생깁니다."
+      },
+      {
+        "id": "d10q71",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "은이 1 A/dm²로 1시간에 이론 38 μm까지 자라는 근거를 바르게 설명한 것은?",
+        "options": [
+          "은이 전자 1개로 환원되고(Ag⁺ + e⁻ → Ag) 밀도도 낮아 같은 전기량에서도 두껍게 자란다",
+          "은이 전자 2개를 받아 빨리 자란다",
+          "은의 밀도가 금속 중 가장 높아 두껍게 자란다",
+          "은은 전류를 통하지 않아 저절로 자란다"
+        ],
+        "answerIndex": 0,
+        "explanation": "은은 전자 1개(Ag⁺ + e⁻ → Ag)로 환원되고 밀도도 낮아, 같은 전기량에서도 두껍게 자랍니다."
+      },
+      {
+        "id": "d10q72",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "도금 두께가 계산치보다 덜 나올 때 점검할 세 가지와 그 의미를 바르게 묶은 것은?",
+        "options": [
+          "도금액 색, 제품 무게, 정류기 색",
+          "은판 가격, 로딩바 길이, pH 계측기 색",
+          "제품 냄새, 도금액 온도만, 시간만",
+          "실제 전류 효율(수소 기포 과다), 치구·접점 접촉 저항, 양극 면적·배치"
+        ],
+        "answerIndex": 3,
+        "explanation": "두께가 계산치보다 덜 나올 때는 정류기 표시값만 믿지 말고 ① 실제 전류 효율(수소 기포 과다 여부) ② 치구·접점 접촉 저항 ③ 양극 면적·배치 상태를 함께 점검합니다."
+      },
+      {
+        "id": "d10q73",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "헐셀을 ‘전류밀도 지도’라고 부르는 원리를 바르게 설명한 것은?",
+        "options": [
+          "전류를 일정하게 유지하기 때문",
+          "도금액을 여러 조로 나누기 때문",
+          "양극과 시편의 거리를 일정하게 기울여 거리 차이 → 전류밀도 차이를 만들기 때문",
+          "시편에 지도를 그려 넣기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "헐셀은 양극과 시편의 거리를 일정하게 기울여, 거리 차이 → 전류밀도 차이를 만들어 시편 위에 전류밀도 지도를 그립니다."
+      },
+      {
+        "id": "d10q74",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "헐셀에서 찾은 최적 광택 구간을 실제 제품 전류밀도로 환산하는 이유는?",
+        "options": [
+          "수소취성을 없애려고",
+          "양산에서 ‘이 ASD에서 광택이 나온다’는 기준을 잡기 위해서",
+          "헐셀 셀을 작게 만들려고",
+          "도금액을 아끼려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "헐셀에서 본 구간의 위치를 실제 제품의 전류밀도로 환산해 ‘이 ASD에서 광택이 나온다’는 양산 기준을 잡습니다."
+      },
+      {
+        "id": "d10q75",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "은도금 일지 작성과 통전 전기량(Ah/L) 관리의 목적을 바르게 묶은 것은?",
+        "options": [
+          "전류밀도·시간·전기량(Ah)·두께를 기록하고, Ah/L로 광택제·금속 보충과 욕 교체 주기를 잡는다",
+          "은판 가격만 기록하고 Ah/L는 보지 않는다",
+          "두께는 기록하지 않고 색만 본다",
+          "Ah/L는 작을수록 좋으므로 기록하지 않는다"
+        ],
+        "answerIndex": 0,
+        "explanation": "은도금 일지에 전류밀도·시간·전기량(Ah)·도금 두께를 기록하고, 통전 전기량(Ah/L)을 기준으로 광택제·금속 보충과 욕 교체 주기를 잡습니다."
+      },
+      {
+        "id": "d10q76",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "2 A를 2시간 흘려보냈다. 전기량과 그에 해당하는 전하량을 바르게 구한 것은?",
+        "options": [
+          "2 Ah = 7,200 C",
+          "4 Ah = 7,200 C",
+          "1 Ah = 3,600 C",
+          "4 Ah = 14,400 C"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기량(Ah) = 전류(A) × 시간(h) = 2 × 2 = 4 Ah이고, 1 Ah = 3,600 C이므로 4 × 3,600 = 14,400 C입니다."
+      },
+      {
+        "id": "d10q77",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "전류 효율이 100%를 넘을 수 없는 까닭은?",
+        "options": [
+          "도금액이 너무 맑기 때문",
+          "은판이 너무 두껍기 때문",
+          "넣은 전기 중 일부가 수소 가스로 새기 때문",
+          "정류기가 전기를 더 많이 주기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "넣은 전기 100%가 금속 석출에 쓰이지 않습니다. 일부가 물 속 수소 이온을 환원시켜 수소 가스로 날아가므로(2H⁺ + 2e⁻ → H₂) 효율은 100%를 넘을 수 없습니다."
+      },
+      {
+        "id": "d10q78",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "수소취성의 위험과 관리를 바르게 짝지은 것은?",
+        "options": [
+          "수소취성은 도금액을 얼리면 사라진다",
+          "강도 높은 강재에 수소가 스며들어 갑자기 깨질 위험이 커지므로 도금 후 베이킹(열처리) 기준을 확인한다",
+          "강재는 수소와 무관하므로 관리하지 않는다",
+          "수소취성이 생기면 은판이 녹는다"
+        ],
+        "answerIndex": 1,
+        "explanation": "강도 높은 강재는 수소가 스며들어 수소취성(수소 때문에 갑자기 깨지는 현상) 위험도 커지므로, 수소취성 우려 소재는 도금 후 베이킹(열처리) 기준을 확인합니다."
+      },
+      {
+        "id": "d10q79",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "헐셀을 정해진 조건(267 mL, 1 A, 5분, 25°C)으로 정기 실시·기록하는 까닭은?",
+        "options": [
+          "조건을 고정해야 같은 기준으로 액 상태 변화를 비교할 수 있기 때문",
+          "헐셀 셀이 비싸기 때문",
+          "은판을 아끼려고",
+          "정류기를 식히려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "헐셀은 정해진 조건으로 정기 실시해 액 상태를 기록합니다. 조건을 고정해야 결과를 같은 기준으로 비교하며 변화를 추적할 수 있습니다."
+      },
+      {
+        "id": "d10q80",
+        "day": 10,
+        "topic": "도금 두께·효율·헐셀",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "은도금 일지에 기록하는 ‘전기량(Ah)’은 무엇의 총량인가?",
+        "options": [
+          "전압 ÷ 거리",
+          "pH × 온도",
+          "면적 × 두께",
+          "전류 × 시간"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기량(Ah) = 전류(A) × 시간(h)의 총량입니다. 1 A를 1시간 흘려보내면 1 Ah입니다."
       }
     ]
   },
@@ -4987,6 +13287,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금층이 제품 표면에서 툭 벗겨지는 ‘박리(peeling)’의 가장 흔한 원인은?",
         "options": [
           "도금 시간이 너무 짧았기 때문",
@@ -5002,6 +13303,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금층 아래에 기름·수분·수소 가스가 갇혀 팽창하면서 물집처럼 솟아오르는 현상은?",
         "options": [
           "부풀음(블리스터, blistering)",
@@ -5017,6 +13319,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "탈지·수세 후 제품 표면에 물이 구슬처럼 맺히거나 갈라지는 ‘수막절단(water-break)’이 보이면 어떻게 해야 하는가?",
         "options": [
           "그대로 도금조에 넣는다",
@@ -5032,6 +13335,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "알칼리 탈지액이 충분히 헹궈지지 않은 채 산성 활성화조로 넘어가면 생기는 일은?",
         "options": [
           "물이 기름막으로 변한다",
@@ -5047,6 +13351,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "산세액이 시안화 은도금조로 섞여 들어갈 때 특히 위험한 점은?",
         "options": [
           "정류기 전압이 낮아진다",
@@ -5062,6 +13367,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "현장에서 수세 효율을 높이는 방식으로 가장 알맞은 것은?",
         "options": [
           "깨끗한 물이 출구 쪽으로 들어와 거꾸로 흐르는 다단 역류 수세와 마스킹 틈·파이프 내경 흔들기",
@@ -5077,6 +13383,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "‘활성화’ 공정이 하는 일은?",
         "options": [
           "표면에 산화막을 두껍게 입힌다",
@@ -5092,6 +13399,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "normal",
         "question": "과에칭으로 표면에 시커먼 찌꺼기(스멋, smut)가 남았을 때 생기기 쉬운 문제는?",
         "options": [
           "밀착력이 두 배로 좋아진다",
@@ -5107,6 +13415,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기 은도금에서 구리·동합금 위에 본도금 전에 짧게 먼저 입히는 얇은 밀착 기초층은?",
         "options": [
           "차폐판",
@@ -5122,6 +13431,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "은 스트라이크(Strike)를 넣을 때 함께 확인해야 할 것은?",
         "options": [
           "시편 투입 즉시 통전(활선 투입) 여부와 스트라이크 욕의 은 농도·유리시안 농도",
@@ -5137,6 +13447,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈(EN) 도금에서 경계부에 미세한 산화막이 남으면 생기는 일은?",
         "options": [
           "그 자리만 은이 두 배로 두껍게 입는다",
@@ -5152,6 +13463,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "실제 현장에서 박리가 평면 한가운데보다 ‘마스킹 테이프·왁스 경계부’에서 자주 시작되는 까닭이 아닌 것은?",
         "options": [
           "경계부의 전류 쏠림이나 액 흐름 막힘",
@@ -5167,6 +13479,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "박리 불량품의 벗겨진 뒷면에 모재가 그대로 반짝이며 드러났다면 의심할 원인은?",
         "options": [
           "스트라이크 욕 농도가 너무 높음",
@@ -5182,6 +13495,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "박리된 뒷면의 모재 위에 거무스름한 막(스멋)이 남아 있다면 의심할 원인은?",
         "options": [
           "과에칭 후 디소트(스멋 제거) 부족",
@@ -5197,6 +13511,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "은도금 아래 하지(구리·니켈)와 은 사이만 벗겨졌다면 의심할 원인은?",
         "options": [
           "마스킹 테이프를 너무 깨끗이 붙임",
@@ -5212,6 +13527,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "easy",
         "question": "활성화·수세를 마친 제품을 공기 중에 오래 두면 생기기 쉬운 문제는?",
         "options": [
           "표면이 저절로 은색이 된다",
@@ -5227,6 +13543,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈(EN)에 제품을 넣은 직후 기포가 표면에 고르게 올라오지 않는 부분은 무엇을 뜻하는가?",
         "options": [
           "정류기가 과열된 부분",
@@ -5242,6 +13559,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "both",
+        "difficulty": "normal",
         "question": "마스킹 테이프를 붙이기 전에 용제로 가볍게 닦아 건조하는 이유는?",
         "options": [
           "손기름·절삭유가 남아 있으면 액 속에서 테이프가 들뜨기 때문",
@@ -5257,6 +13575,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "both",
+        "difficulty": "normal",
         "question": "마스킹 테이프를 붙일 때 경계선을 따라 손톱·롤러로 꾹꾹 누르는 이유는?",
         "options": [
           "테이프를 빨리 떼려고",
@@ -5272,6 +13591,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "both",
+        "difficulty": "easy",
         "question": "복잡한 형상이나 대면적에 쓰는 ‘역마스킹’이란?",
         "options": [
           "도금액을 바르는 방법",
@@ -5287,6 +13607,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "normal",
         "question": "탈지액에 기름이 뜨거나 산세액 색·비중이 변했을 때 해야 할 일은?",
         "options": [
           "정류기 주파수를 바꾼다",
@@ -5302,6 +13623,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "normal",
         "question": "박리 불량 사진을 찍을 때 함께 남기면 원인 판별에 좋은 2장은?",
         "options": [
           "마스킹 경계부가 보이는 사진 1장과 벗겨진 안쪽(하지·모재 색)이 보이는 근접 1장",
@@ -5317,6 +13639,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "normal",
         "question": "수막절단(water-break) 검사는 어느 단계에서 하는가?",
         "options": [
           "도금 후 건조 단계에서 확인한다",
@@ -5332,6 +13655,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "normal",
         "question": "전기도금과 무전해 니켈 모두에서 ‘1순위 적’으로 부르는 것은?",
         "options": [
           "정류기 전압이 낮은 것",
@@ -5347,6 +13671,7 @@ window.PLATING_LESSONS = [
         "day": 11,
         "topic": "밀착·전처리·수세",
         "scope": "common",
+        "difficulty": "normal",
         "question": "‘도금의 80%는 전처리’라는 말이 뜻하는 것은?",
         "options": [
           "도금액은 중요하지 않다",
@@ -5356,6 +13681,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 1,
         "explanation": "박리·부풀음 같은 밀착 불량의 대부분은 전처리에서 시작됩니다. 깨끗한 탈지·수세·활성화가 좋은 도금의 첫걸음이에요."
+      },
+      {
+        "id": "d11q26",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "도금층이 제품 표면에서 툭 벗겨지는 현상의 영어 이름은?",
+        "options": [
+          "peeling",
+          "blistering",
+          "etching",
+          "pickling"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금층이 벗겨지는 현상은 박리(peeling)입니다. 얇은 기름막·산화막·마스킹 잔류물이 남아 금속끼리 결합하지 못할 때 생깁니다."
+      },
+      {
+        "id": "d11q27",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "기름·수분·수소 가스가 틈에서 팽창해 물집처럼 솟아오르는 현상의 영어 이름은?",
+        "options": [
+          "peeling",
+          "smut",
+          "strike",
+          "blistering"
+        ],
+        "answerIndex": 3,
+        "explanation": "부풀음은 블리스터(blistering)입니다. 도금층 아래 틈에서 기름·수분·수소 가스가 팽창하면 물집처럼 솟아오릅니다."
+      },
+      {
+        "id": "d11q28",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "과에칭 후 표면에 남는 시커먼 찌꺼기를 무엇이라고 하는가?",
+        "options": [
+          "징케이트",
+          "레벨러",
+          "스멋(smut)",
+          "스트라이크"
+        ],
+        "answerIndex": 2,
+        "explanation": "과에칭하면 표면이 거칠어지고 시커먼 찌꺼기(스멋, smut)가 생겨 오히려 박리가 납니다."
+      },
+      {
+        "id": "d11q29",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "과에칭 후 남은 스멋(smut)을 제거하는 공정을 무엇이라고 하는가?",
+        "options": [
+          "수막절단",
+          "디소트",
+          "징케이트",
+          "스트라이크"
+        ],
+        "answerIndex": 1,
+        "explanation": "모재 위에 거무스름한 막(스멋)이 남아 있으면 과에칭 후 디소트(스멋 제거) 부족이 원인입니다."
+      },
+      {
+        "id": "d11q30",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "은 스트라이크 점검에서 ‘시편 투입 즉시 통전’을 부르는 말은?",
+        "options": [
+          "활선 투입",
+          "역류 수세",
+          "전기 분해",
+          "에어 블로우"
+        ],
+        "answerIndex": 0,
+        "explanation": "은 스트라이크 점검에서는 시편 투입 즉시 통전(활선 투입) 여부와 스트라이크 욕의 은 농도·유리시안 농도를 확인합니다."
+      },
+      {
+        "id": "d11q31",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "깨끗한 물이 출구 쪽으로 들어와 거꾸로 흐르는 수세 방식을 무엇이라고 하는가?",
+        "options": [
+          "수막절단 검사",
+          "에어 블로우",
+          "역마스킹",
+          "다단 역류 수세"
+        ],
+        "answerIndex": 3,
+        "explanation": "깨끗한 물이 출구 쪽으로 들어와 거꾸로 흐르는 방식이 다단 역류 수세입니다."
+      },
+      {
+        "id": "d11q32",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "마스킹 틈·파이프 내경의 수세를 돕는 방법은?",
+        "options": [
+          "도금 시간 늘리기",
+          "수세를 생략하기",
+          "흔들기·에어 블로우",
+          "정류기 전압 올리기"
+        ],
+        "answerIndex": 2,
+        "explanation": "마스킹 틈·파이프 내경 수세가 안 되면 약품이 남으므로 흔들기와 에어 블로우를 병행합니다."
+      },
+      {
+        "id": "d11q33",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "박리 불량품의 벗겨진 뒷면과 모재 노출면을 자세히 보는 도구는?",
+        "options": [
+          "pH 계측기",
+          "루페",
+          "정류기",
+          "헐셀 셀"
+        ],
+        "answerIndex": 1,
+        "explanation": "불량품이 나오면 벗겨진 뒷면과 모재 노출면을 눈(루페)으로 바로 보면 원인을 빠르게 좁힐 수 있습니다."
+      },
+      {
+        "id": "d11q34",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금은 소재 금속과 도금 금속이 원자 단위에서 직접 손을 잡는 결합이다. 이것을 무엇이라고 하는가?",
+        "options": [
+          "금속 결합",
+          "이온 결합",
+          "수소 결합",
+          "기름막 결합"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금은 소재 금속과 도금 금속이 원자 단위에서 직접 손을 잡는 금속 결합입니다. 사이에 한 층만 끼어도 결합하지 못합니다."
+      },
+      {
+        "id": "d11q35",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "기름막 위에 얹혀 있기만 한 도금층은 어떻게 되는가?",
+        "options": [
+          "오히려 더 단단해진다",
+          "저절로 금속과 섞인다",
+          "두께가 두 배가 된다",
+          "툭 건드리거나 온도 변화를 겪으면 그대로 벗겨진다"
+        ],
+        "answerIndex": 3,
+        "explanation": "금속끼리 손을 잡지 못하고 기름막 위에 얹혀 있으면 툭 건드리거나 온도 변화·후가공을 겪을 때 그대로 벗겨집니다(박리)."
+      },
+      {
+        "id": "d11q36",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "탈지 후 수세에서 물이 표면에 매끄럽게 얇은 막으로 퍼지면 무엇을 뜻하는가?",
+        "options": [
+          "도금이 끝났다",
+          "정류기가 꺼졌다",
+          "기름이 제대로 제거됐다",
+          "기름이 아직 많이 남았다"
+        ],
+        "answerIndex": 2,
+        "explanation": "알칼리 탈지 후 수세하고 시편을 들어 올려 물이 매끄럽게 얇은 막으로 퍼지는지 봅니다. 퍼지면 기름이 제거된 것입니다."
+      },
+      {
+        "id": "d11q37",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다단 역류 수세에서 깨끗한 물이 들어오는 곳은?",
+        "options": [
+          "어느 곳이나 같다",
+          "출구 쪽",
+          "입구 쪽",
+          "가운데 조"
+        ],
+        "answerIndex": 1,
+        "explanation": "다단 역류 수세는 깨끗한 물이 출구 쪽으로 들어와 거꾸로 흐르는 방식입니다."
+      },
+      {
+        "id": "d11q38",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "활성화 공정 직후의 금속 표면을 비유한 표현은?",
+        "options": [
+          "갓 깎아 낸 싱싱한 금속 표면",
+          "기름이 덮인 표면",
+          "산화막이 두꺼운 표면",
+          "얼음이 덮인 표면"
+        ],
+        "answerIndex": 0,
+        "explanation": "산세·활성화로 얇은 산화막을 벗겨 ‘갓 깎아 낸 싱싱한 금속 표면’을 열어 줘야 도금이 제대로 붙습니다."
+      },
+      {
+        "id": "d11q39",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 구리·동합금 위에 바로 본도금하면 생기는 일은?",
+        "options": [
+          "도금이 더 단단해진다",
+          "구리가 은이 된다",
+          "아무 문제가 없다",
+          "치환 반응으로 은이 들뜬다"
+        ],
+        "answerIndex": 3,
+        "explanation": "구리·동합금 위에 바로 본도금하면 치환 반응으로 은이 들뜨기 때문에, 활성화 직후 은 스트라이크를 먼저 짧게 입힙니다."
+      },
+      {
+        "id": "d11q40",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈(EN)의 활성화/징케이트 조건이 달라지는 기준은?",
+        "options": [
+          "로딩바 길이",
+          "도금 시간",
+          "소재(스틸·알루미늄 등)",
+          "정류기 전압"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 소재(스틸·알루미늄 등)에 따라 활성화/징케이트 조건이 달라집니다."
+      },
+      {
+        "id": "d11q41",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "마스킹 테이프·왁스 경계부에서 박리가 잘 시작되는 세 이유 중 첫째는?",
+        "options": [
+          "경계부 온도가 항상 0°C라서",
+          "테이프를 붙이거나 떼는 과정에서 남은 점착제 잔류물",
+          "경계부에 은이 두껍게 쌓이는 성질",
+          "경계부가 너무 깨끗해서"
+        ],
+        "answerIndex": 1,
+        "explanation": "경계부 박리 이유 ①은 점착제 잔류물, ②는 테이프 단차 틈새에 갇힌 전처리액·수세수·공기방울, ③은 전류 쏠림(은도금)이나 액 흐름 막힘(EN)입니다."
+      },
+      {
+        "id": "d11q42",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "마스킹 경계부의 국부 조건 변화를 은도금과 무전해 니켈에서 바르게 짝지은 것은?",
+        "options": [
+          "은도금: 전류가 몰림 / 무전해 니켈: 액 흐름이 막힘",
+          "은도금: 액 흐름 막힘 / 무전해 니켈: 전류가 몰림",
+          "둘 다 전류가 몰림",
+          "둘 다 아무 변화가 없음"
+        ],
+        "answerIndex": 0,
+        "explanation": "경계부에서는 은도금은 전류가 몰리고, 무전해 니켈은 액 흐름이 막히는 국부 조건 변화가 생깁니다."
+      },
+      {
+        "id": "d11q43",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "마스킹 작업을 하기 전에 먼저 해야 하는 것은?",
+        "options": [
+          "도금",
+          "건조",
+          "헐셀 테스트",
+          "용제로 닦는 탈지"
+        ],
+        "answerIndex": 3,
+        "explanation": "마스킹 작업 전에는 손기름·절삭유가 남지 않게 용제로 가볍게 닦아 건조하는 탈지를 합니다."
+      },
+      {
+        "id": "d11q44",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "마스킹 테이프를 붙인 후 경계부에서 확인할 것은?",
+        "options": [
+          "무게",
+          "전압",
+          "들뜸",
+          "색깔"
+        ],
+        "answerIndex": 2,
+        "explanation": "마스킹 부착 후에는 경계부 들뜸을 확인하고, 수세 시 경계부를 잘 헹궈 내야 합니다."
+      },
+      {
+        "id": "d11q45",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수세 시 마스킹 경계부 헹굼이 핵심인 까닭은?",
+        "options": [
+          "테이프가 물에 녹아서",
+          "테이프 단차 틈새에 전처리액·수세수가 갇히기 때문",
+          "경계부가 가장 따뜻해서",
+          "경계부에는 은이 잘 붙어서"
+        ],
+        "answerIndex": 1,
+        "explanation": "테이프 단차 틈새에는 전처리액·수세수·공기방울이 갇히기 쉬워, 수세 시 경계부 헹굼이 핵심입니다."
+      },
+      {
+        "id": "d11q46",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "박리 불량품을 루페로 볼 때 먼저 보는 두 곳은?",
+        "options": [
+          "벗겨진 뒷면과 모재 노출면",
+          "정류기와 로딩바",
+          "도금액과 수세조",
+          "은판과 양극백"
+        ],
+        "answerIndex": 0,
+        "explanation": "불량품이 나오면 벗겨진 뒷면과 모재 노출면을 루페로 바로 보면 원인을 3분 안에 좁힐 수 있습니다."
+      },
+      {
+        "id": "d11q47",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은 스트라이크를 ‘짧게’ 입히는 까닭은?",
+        "options": [
+          "은을 아끼려고 두껍게 입히려고",
+          "도금을 안 하려고",
+          "치환 반응을 늘리려고",
+          "얇은 밀착 기초층만 먼저 얹으면 되기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "은 스트라이크(Strike)는 얇은 밀착 기초층입니다. 활성화 직후 짧게 먼저 입혀 치환 반응으로 은이 들뜨는 것을 막습니다."
+      },
+      {
+        "id": "d11q48",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "구리·동합금 위 치환 반응으로 은이 들뜨는 것을 막으려고 하는 것은?",
+        "options": [
+          "과에칭",
+          "에어 블로우",
+          "은 스트라이크",
+          "알칼리 탈지"
+        ],
+        "answerIndex": 2,
+        "explanation": "전기 은도금은 활성화 직후 은 스트라이크(얇은 밀착 기초층)를 먼저 짧게 입혀 치환 반응으로 은이 들뜨는 것을 막습니다."
+      },
+      {
+        "id": "d11q49",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수막절단(water-break)이 보이는 제품을 그대로 도금조에 넣으면?",
+        "options": [
+          "아무 문제가 없다",
+          "기름이 남은 채 도금되어 박리·부풀음 위험이 커진다",
+          "도금이 더 잘 붙는다",
+          "기름이 도금액을 깨끗하게 한다"
+        ],
+        "answerIndex": 1,
+        "explanation": "수막절단은 기름이 남았다는 뜻입니다. 다음 도금조로 넘기지 말고 재탈지해야 박리·부풀음을 막습니다."
+      },
+      {
+        "id": "d11q50",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "탈지가 충분했는지 물로 확인하는 현장 검사의 이름은?",
+        "options": [
+          "수막절단 검사(water-break)",
+          "헐셀 테스트",
+          "XRF 검사",
+          "적정 검사"
+        ],
+        "answerIndex": 0,
+        "explanation": "탈지 후 수세 시 물이 매끄럽게 얇은 막으로 퍼지는지 보는 것이 수막절단(water-break) 검사입니다."
+      },
+      {
+        "id": "d11q51",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "다단 역류 수세가 일반 수세보다 좋은 점은?",
+        "options": [
+          "물을 한 번만 쓴다",
+          "수세를 생략할 수 있다",
+          "약품이 더 많이 남는다",
+          "깨끗한 물이 출구 쪽에서 들어와 항상 깨끗하게 헹궈진다"
+        ],
+        "answerIndex": 3,
+        "explanation": "다단 역류 수세는 깨끗한 물이 출구 쪽으로 들어와 거꾸로 흐르므로, 항상 깨끗한 물로 헹궈지는 방식입니다."
+      },
+      {
+        "id": "d11q52",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "마스킹 테이프 점착제 잔류물이 ‘1순위 적’인 까닭은?",
+        "options": [
+          "도금액을 맑게 하기 때문",
+          "은판을 녹이기 때문",
+          "기름막처럼 금속끼리 직접 결합하는 것을 막기 때문",
+          "전류를 두 배로 만들기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "절삭유·손기름·방청유·마스킹 점착제 잔류물은 금속끼리 손을 잡지 못하게 막는 1순위 적입니다."
+      },
+      {
+        "id": "d11q53",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "박리 불량 사진을 남기는 목적은?",
+        "options": [
+          "은판을 아끼려고",
+          "원인이 전처리·마스킹 잔류물·스트라이크 중 무엇인지 빨리 좁히려고",
+          "사진을 많이 남기려고",
+          "보고서를 길게 쓰려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "마스킹 경계부 1장과 벗겨진 안쪽(하지·모재 색) 근접 1장을 남기면 원인을 훨씬 빨리 좁힐 수 있습니다."
+      },
+      {
+        "id": "d11q54",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "마스킹 경계부에서 박리가 잘 시작되는 세 이유 중 둘째는?",
+        "options": [
+          "테이프 단차 틈새에 갇힌 전처리액·수세수·공기방울",
+          "경계부 은이 두껍게 쌓임",
+          "경계부가 너무 깨끗함",
+          "경계부가 차가움"
+        ],
+        "answerIndex": 0,
+        "explanation": "경계부 박리 이유 ②는 테이프 단차 틈새에 갇힌 전처리액·수세수·공기방울입니다."
+      },
+      {
+        "id": "d11q55",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "기름을 녹여 떼어 내는 전처리 방법은?",
+        "options": [
+          "산세",
+          "에칭",
+          "디소트",
+          "알칼리 탈지"
+        ],
+        "answerIndex": 3,
+        "explanation": "절삭유·손기름·방청유·점착제 잔류물은 알칼리 탈지로 기름을 녹여 떼어 냅니다."
+      },
+      {
+        "id": "d11q56",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "스멋(smut)이 남은 제품에 해야 할 조치는?",
+        "options": [
+          "물만 뿌린다",
+          "정류기 전압을 올린다",
+          "과에칭을 막고 디소트로 스멋을 제거한다",
+          "그대로 도금한다"
+        ],
+        "answerIndex": 2,
+        "explanation": "과에칭하면 표면이 거칠어지고 스멋이 생겨 오히려 박리가 납니다. 과에칭을 막고 디소트로 스멋을 제거해야 합니다."
+      },
+      {
+        "id": "d11q57",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금층과 모재 사이에 기름·산화막이 단 1층 끼면?",
+        "options": [
+          "pH가 7이 된다",
+          "금속끼리 직접 결합하지 못해 밀착력이 무너진다",
+          "오히려 결합이 강해진다",
+          "두께가 두 배가 된다"
+        ],
+        "answerIndex": 1,
+        "explanation": "단 1층만 끼어 있어도 금속끼리 손을 잡지 못해 박리·부풀음이 생깁니다."
+      },
+      {
+        "id": "d11q58",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수세 시 마스킹 경계부에 흔들기·에어 블로우를 병행하는 목적은?",
+        "options": [
+          "틈새에 액이 남지 않게 하려고",
+          "테이프를 더 단단히 붙이려고",
+          "도금 두께를 늘리려고",
+          "정류기를 식히려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "테이프 틈새 액 잔류 방지를 위해 수세 시 흔들기·에어 블로우를 병행합니다."
+      },
+      {
+        "id": "d11q59",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "수세 후 도금조 투입까지 오래 방치되면 생기기 쉬운 원인은?",
+        "options": [
+          "마스킹 들뜸",
+          "스멋 과다",
+          "치환 은 생성",
+          "대기 중 재산화 및 건조 얼룩"
+        ],
+        "answerIndex": 3,
+        "explanation": "수세 후 도금조 투입까지 오래 방치되면 대기 중 재산화 및 건조 얼룩이 원인이 됩니다."
+      },
+      {
+        "id": "d11q60",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "전처리액 교체를 아끼면?",
+        "options": [
+          "은판이 녹는다",
+          "pH가 항상 7이 된다",
+          "기름·찌꺼기가 쌓여 불량이 계속된다",
+          "도금액이 저절로 깨끗해진다"
+        ],
+        "answerIndex": 2,
+        "explanation": "탈지액에 기름이 뜨거나 산세액 색·비중이 변하면 아끼지 말고 교체·여과해야 합니다."
+      },
+      {
+        "id": "d11q61",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 경계부 미세 산화막이 남는 까닭은?",
+        "options": [
+          "양극이 없어서",
+          "전처리·수세가 불충분해서",
+          "정류기 전압이 높아서",
+          "도금 시간이 짧아서"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈은 소재에 따라 활성화/징케이트 조건이 달라, 경계부 미세 산화막이 남으면 그 자리만 미도금·박리가 시작됩니다."
+      },
+      {
+        "id": "d11q62",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "박리 불량 원인을 좁히는 현장 대응을 작업 순서대로 바르게 묶은 것은?",
+        "options": [
+          "작업 전 용제 닦기 → 부착 후 경계부 들뜸 확인 → 수세 시 경계부 헹굼",
+          "도금 후 세척 → 탈지 생략 → 건조",
+          "정류기 점검만 → 도금 → 종료",
+          "마스킹 없이 도금만 한다"
+        ],
+        "answerIndex": 0,
+        "explanation": "마스킹 경계 관리는 작업 전 탈지(용제 닦기), 부착 후 경계부 들뜸 확인, 수세 시 경계부 헹굼이 핵심입니다."
+      },
+      {
+        "id": "d11q63",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈 투입 직후 기포가 올라오지 않는 곳에 대해 해야 할 일은?",
+        "options": [
+          "그대로 두면 기포가 나중에 올라온다",
+          "전류를 올린다",
+          "도금액을 식힌다",
+          "활성화 불량이므로 그 부분을 확인하고 재처리한다"
+        ],
+        "answerIndex": 3,
+        "explanation": "기포가 안 올라오는 곳은 활성화 불량(반응이 시작되지 않음)입니다. 확인하고 재처리해야 합니다."
+      },
+      {
+        "id": "d11q64",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "박리 불량품의 3분 원인 판별법 네 경우를 바르게 짝지은 것은?",
+        "options": [
+          "셋 다 도금액 온도 문제",
+          "셋 다 정류기 문제",
+          "모재가 반짝이며 드러남: 탈지·활성화 부족 또는 마스킹 잔류물 / 모재 위 거무스름한 막: 과에칭 후 디소트 부족 / 하지와 은 사이만 벗겨짐: 하지 부동태 또는 은 스트라이크 불량 / 수세 후 오래 방치: 대기 중 재산화·건조 얼룩",
+          "모재 반짝임: 스트라이크 불량 / 거무스름한 막: 스트라이크 불량 / 하지·은 사이: 전처리 불량 / 오래 방치: 스트라이크 불량"
+        ],
+        "answerIndex": 2,
+        "explanation": "① 모재가 반짝이며 드러나면 탈지·활성화 부족이나 마스킹 잔류물(전처리 불량), ② 거무스름한 막(스멋)은 과에칭 후 디소트 부족, ③ 하지와 은 사이만 벗겨지면 하지 표면 부동태 또는 은 스트라이크 불량, ④ 오래 방치됐다면 대기 중 재산화·건조 얼룩입니다."
+      },
+      {
+        "id": "d11q65",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "탈지액(알칼리)이 충분히 헹궈지지 않은 채 산성 활성화조로 넘어갈 때의 인과를 바르게 설명한 것은?",
+        "options": [
+          "아무 일도 일어나지 않는다",
+          "산과 알칼리가 중화되어 염(찌꺼기)이 표면에 남고 약액도 빠르게 망가져 밀착 불량을 부른다",
+          "산이 알칼리를 만나 도금이 더 잘 붙는다",
+          "중화 반응으로 수소 가스가 늘어 두께가 두꺼워진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "탈지액이 묻은 채 산성 활성화조로 넘어가면 산과 알칼리가 중화되어 염(찌꺼기)이 표면에 남고 약액도 빠르게 망가집니다."
+      },
+      {
+        "id": "d11q66",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "산세액이 알칼리성 시안화 은도금조로 섞여 들어갈 때 생기는 위험을 바르게 설명한 것은?",
+        "options": [
+          "유해 가스(HCN) 위험과 이상 반응이 생긴다",
+          "도금액이 더 맑아지고 좋아진다",
+          "은 농도가 저절로 맞춰진다",
+          "수소취성이 사라진다"
+        ],
+        "answerIndex": 0,
+        "explanation": "산세액이 알칼리성 시안화 은도금조로 넘어가면 유해 가스(HCN) 위험과 이상 반응이 생깁니다. 그래서 다단 역류 수세가 필수입니다."
+      },
+      {
+        "id": "d11q67",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "마스킹 경계부에서 박리가 자주 시작되는 세 가지 원인을 바르게 묶은 것은?",
+        "options": [
+          "경계부에 은이 저절로 두껍게 쌓이는 성질",
+          "경계부가 너무 깨끗해서",
+          "도금액 온도가 낮아서",
+          "점착제 잔류물, 테이프 단차 틈새에 갇힌 전처리액·수세수·공기방울, 경계부의 국부 조건 변화(전류 쏠림·액 흐름 막힘)"
+        ],
+        "answerIndex": 3,
+        "explanation": "① 테이프를 붙이거나 떼며 남은 점착제 잔류물 ② 테이프 단차 틈새에 갇힌 전처리액·수세수·공기방울 ③ 경계부의 전류 쏠림(은도금)이나 액 흐름 막힘(EN) 국부 조건 변화입니다."
+      },
+      {
+        "id": "d11q68",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "수막절단이 보인 제품을 다음 도금조로 넘기면 안 되는 까닭을 바르게 설명한 것은?",
+        "options": [
+          "정류기 전압이 낮아지기 때문",
+          "도금액 색이 변하기 때문",
+          "기름이 남아 금속끼리 직접 결합하지 못해 박리·부풀음으로 이어지기 때문",
+          "물이 도금액을 묽게 하기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "수막절단은 물이 구슬처럼 맺히거나 갈라져 기름이 아직 남았다는 뜻입니다. 이대로 도금하면 금속끼리 결합하지 못해 박리·부풀음이 생기므로 재탈지해야 합니다."
+      },
+      {
+        "id": "d11q69",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전기 은도금에서 은 스트라이크가 필요한 이유와 점검 항목을 바르게 짝지은 것은?",
+        "options": [
+          "pH를 낮추기 위해 / 탈지액의 냄새",
+          "구리·동합금 위 치환 반응으로 은이 들뜨는 것을 막기 위해 / 활선 투입 여부와 스트라이크 욕의 은 농도·유리시안 농도",
+          "은을 아끼기 위해 / 정류기의 색깔과 무게",
+          "도금 시간을 늘리기 위해 / 제품 무게와 정류기 전압"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기 은도금은 구리·동합금 위에 바로 본도금하면 치환 반응으로 은이 들뜨므로 활성화 직후 은 스트라이크를 먼저 짧게 입힙니다. 시편 투입 즉시 통전(활선 투입) 여부와 스트라이크 욕의 은 농도·유리시안 농도를 확인합니다."
+      },
+      {
+        "id": "d11q70",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈에서 경계부 미세 산화막이 남으면 생기는 일과 그 대비를 바르게 설명한 것은?",
+        "options": [
+          "그 자리만 미도금·박리가 시작되므로 소재에 맞는 활성화/징케이트 조건을 지켜야 한다",
+          "그 자리만 은이 두 배로 두껍게 입는다",
+          "도금액 전체가 얼어붙는다",
+          "아무 문제가 없다"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈은 소재(스틸·알루미늄 등)에 따라 활성화/징케이트 조건이 달라, 경계부에 미세 산화막이 남으면 그 자리만 미도금·박리가 시작됩니다."
+      },
+      {
+        "id": "d11q71",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "과에칭으로 스멋(smut)이 생기면 오히려 박리가 난다. 그 해결을 바르게 짝지은 것은?",
+        "options": [
+          "과에칭을 더 오래 한다",
+          "스멋 위에 바로 도금한다",
+          "정류기 전압을 올린다",
+          "과에칭을 막고 디소트(smut 제거)로 스멋을 벗긴다"
+        ],
+        "answerIndex": 3,
+        "explanation": "과에칭하면 표면이 거칠어지고 스멋이 생겨 오히려 박리가 납니다. 과에칭을 막고 디소트로 스멋을 제거해야 합니다."
+      },
+      {
+        "id": "d11q72",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "부풀음(블리스터, blistering)이 생기는 원리를 바르게 설명한 것은?",
+        "options": [
+          "정류기 전압이 낮아서 부풀어 오른다",
+          "은판이 녹아서 부풀어 오른다",
+          "도금층 아래 틈에 기름·수분·수소 가스가 갇혀 팽창하며 물집처럼 솟아오른다",
+          "도금층이 두꺼워서 저절로 부풀어 오른다"
+        ],
+        "answerIndex": 2,
+        "explanation": "기름·수분·수소 가스가 도금층 아래 틈에서 팽창하면 물집처럼 솟아오릅니다(부풀음/블리스터). 원인은 밀착을 막는 한 층입니다."
+      },
+      {
+        "id": "d11q73",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "다단 역류 수세의 원리와 마스킹 틈·파이프 내경 대응을 바르게 묶은 것은?",
+        "options": [
+          "수세 없이 바로 도금한다",
+          "깨끗한 물이 출구 쪽으로 들어와 거꾸로 흐르게 하고, 마스킹 틈·파이프 내경은 흔들기·에어 블로우로 헹군다",
+          "물을 한 번 담갔다 빼는 것으로 끝낸다",
+          "물을 한 달에 한 번 바꾼다"
+        ],
+        "answerIndex": 1,
+        "explanation": "다단 역류 수세는 깨끗한 물이 출구 쪽으로 들어와 거꾸로 흐르는 방식이고, 마스킹 틈·파이프 내경은 흔들기와 에어 블로우로 헹궈 내야 합니다."
+      },
+      {
+        "id": "d11q74",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "박리 불량 사진을 ‘마스킹 경계부 1장 + 벗겨진 안쪽 근접 1장’으로 남기는 까닭은?",
+        "options": [
+          "경계부(마스킹 잔류?)와 안쪽 하지·모재 색(전처리·스트라이크?)을 대조해 원인을 빨리 좁히려고",
+          "사진을 많이 남기려고",
+          "보고서를 길게 쓰려고",
+          "제품 가격을 적으려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "마스킹 경계부가 보이는 사진과 벗겨진 안쪽 하지/모재 색이 보이는 근접 사진을 함께 남기면, 원인이 전처리·탈지 불량인지, 마스킹 잔류물인지, 은 스트라이크 불량인지 훨씬 빨리 좁힐 수 있습니다."
+      },
+      {
+        "id": "d11q75",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "활성화·수세 끝난 제품을 공기 중에 오래 두면 생기는 문제와 예방을 바르게 짝지은 것은?",
+        "options": [
+          "도금이 더 잘 붙으므로 오래 둔다",
+          "표면이 저절로 은색이 되므로 그대로 둔다",
+          "아무 문제가 없으므로 방치한다",
+          "대기 중 재산화와 건조 얼룩이 생기므로 곧바로 다음 조(스트라이크/EN)에 투입한다"
+        ],
+        "answerIndex": 3,
+        "explanation": "활성화·수세 끝난 제품을 공기 중에 오래 두면 대기 중 재산화와 건조 얼룩으로 밀착이 나빠집니다. 곧바로 다음 조에 투입해야 합니다."
+      },
+      {
+        "id": "d11q76",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "전처리액 교체 기준 두 가지를 바르게 묶은 것은?",
+        "options": [
+          "산세액 냄새가 좋을 때 교체한다",
+          "제품이 무거울 때 교체한다",
+          "탈지액에 기름이 뜨거나 산세액의 색·비중이 변하면 교체·여과한다",
+          "탈지액이 맑을 때 교체한다"
+        ],
+        "answerIndex": 2,
+        "explanation": "탈지액에 기름이 뜨거나 산세액의 색·비중이 변하면 아끼지 말고 교체·여과해야 합니다."
+      },
+      {
+        "id": "d11q77",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "은 스트라이크를 짧게 입히고 시편을 투입 즉시 통전(활선 투입)하는 까닭은?",
+        "options": [
+          "도금액 온도를 낮추려고",
+          "치환 반응이 일어나기 전에 얇은 밀착 기초층을 빠르게 얹기 위해서",
+          "은을 아끼려고 오래 걸기 위해서",
+          "치환 반응을 늘리기 위해서"
+        ],
+        "answerIndex": 1,
+        "explanation": "은 스트라이크는 얇은 밀착 기초층입니다. 활성화 직후 투입 즉시 통전(활선 투입)해 치환 반응으로 은이 들뜨기 전에 짧게 입힙니다."
+      },
+      {
+        "id": "d11q78",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈에 제품을 넣은 직후 기포가 표면에 고르게 올라오지 않는 곳이 뜻하는 것과 원인은?",
+        "options": [
+          "활성화 불량(그 자리 도금 반응이 시작되지 않음) — 경계부 미세 산화막 등",
+          "도금이 아주 잘되는 곳 — 활성화가 완벽함",
+          "액이 너무 뜨거운 곳",
+          "정류기가 과열된 곳"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈은 투입 직후 반응 기포가 표면 전체에 고르게 올라오는지 육안 확인합니다. 기포가 안 올라오는 곳은 활성화 불량입니다."
+      },
+      {
+        "id": "d11q79",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "마스킹 테이프를 붙이기 전에 용제로 닦아 내는 것은?",
+        "options": [
+          "도금액",
+          "은 가루",
+          "산화막만",
+          "손기름·절삭유"
+        ],
+        "answerIndex": 3,
+        "explanation": "테이프 부착 전 손기름·절삭유가 남아 있으면 액 속에서 테이프가 들뜹니다. 용제로 가볍게 닦아 건조한 뒤 붙입니다."
+      },
+      {
+        "id": "d11q80",
+        "day": 11,
+        "topic": "밀착·전처리·수세",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "은도금 아래 하지(구리·니켈)와 은 사이만 벗겨졌을 때 의심할 원인과 대비를 바르게 짝지은 것은?",
+        "options": [
+          "과에칭 후 디소트 부족",
+          "대기 중 재산화·건조 얼룩",
+          "하지 표면의 부동태(산화) 또는 은 스트라이크 불량",
+          "탈지·활성화 부족 또는 마스킹 잔류물"
+        ],
+        "answerIndex": 2,
+        "explanation": "은도금 아래 하지와 은 사이만 벗겨지는 것은 하지 표면의 부동태(산화) 또는 은 스트라이크 불량을 의심합니다."
       }
     ]
   },
@@ -5401,6 +14606,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기도금에서 치구(랙)를 가장 잘 설명한 것은?",
         "options": [
           "제품을 매다는 옷걸이가 아니라 전류를 제품에 실어 나르는 전선 역할",
@@ -5416,6 +14622,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "치구 접점에 이전 도금 피막·왁스·기름이 끼거나 조임이 약하면 생기기 쉬운 문제는?",
         "options": [
           "도금이 더 균일해진다",
@@ -5431,6 +14638,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "은도금 치구의 몸체에 흔히 쓰는 재질과, 도금이 안 붙게 하는 처리는?",
         "options": [
           "유리에 종이 테이프",
@@ -5446,6 +14654,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "은도금 치구의 접점(팁)은 어떻게 관리해야 하는가?",
         "options": [
           "왁스로 덮어 둔다",
@@ -5461,6 +14670,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "접점이 닿는 자리(접점 마크)는 어떤 위치에 두어야 하는가?",
         "options": [
           "외관·기능에 영향 없는 비도금면이나 허용 위치",
@@ -5476,6 +14686,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "원통 파이프나 플랜지 모서리를 그대로 은도금하면 가장자리에 생기는 현상은?",
         "options": [
           "모서리만 은이 안 붙는다",
@@ -5491,6 +14702,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "차폐판(Shield)의 역할과 재질로 알맞은 것은?",
         "options": [
           "도금액을 거르는 필터",
@@ -5506,6 +14718,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "보조 음극(Thief / Robber)이 하는 일은?",
         "options": [
           "pH를 낮춘다",
@@ -5521,6 +14734,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "파이프 안쪽 깊은 곳(저전류부)에서 생기기 쉬운 문제는?",
         "options": [
           "은이 얇게 깔린다",
@@ -5536,6 +14750,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "both",
+        "difficulty": "easy",
         "question": "마스킹(테이프) 작업 순서로 가장 알맞은 것은?",
         "options": [
           "테이프 부착 → 용제로 문지르기 → 건조",
@@ -5551,6 +14766,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "both",
+        "difficulty": "easy",
         "question": "마스킹 테이프 밑에 공기가 갇히면 생기는 문제는?",
         "options": [
           "도금이 더 잘 붙는다",
@@ -5566,6 +14782,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈(EN)용 치구가 은도금 치구와 가장 크게 다른 점은?",
         "options": [
           "EN은 구리 치구만 쓴다",
@@ -5581,6 +14798,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈(EN)에서 금속(스틸·니켈 등) 치구를 그대로 쓰면 생기는 문제는?",
         "options": [
           "치구에도 니켈이 계속 도금돼 약품이 낭비되고, 떨어진 입자가 제품 거칠음·노듈의 원인이 된다",
@@ -5596,6 +14814,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈(EN)용 치구 재질과 관리 방법으로 알맞은 것은?",
         "options": [
           "은도금과 같은 구리 치구를 그대로",
@@ -5611,6 +14830,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈(EN)에서 파이프를 수평으로 걸면 생기기 쉬운 문제는?",
         "options": [
           "도금액이 얼어붙는다",
@@ -5626,6 +14846,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기도금 랙을 투입하고 통전한 직후 접점부가 뜨거워지거나 색이 변하면?",
         "options": [
           "정류기 전압을 더 올린다",
@@ -5641,6 +14862,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "은도금 랙을 투입하기 전에 접점 팁에서 확인할 것은?",
         "options": [
           "찌꺼기·절연 코팅 벗겨짐·스프링 장력",
@@ -5656,6 +14878,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "치구 접점이 제대로 물리지 않아 생기는 불량으로 알맞지 않은 것은?",
         "options": [
           "박리·미도금",
@@ -5671,6 +14894,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "반복해서 끝단(가장자리)이 타는 품번에 대한 대책으로 가장 알맞은 것은?",
         "options": [
           "도금 시간을 10배로 늘린다",
@@ -5686,6 +14910,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "both",
+        "difficulty": "normal",
         "question": "치구 수명 관리로 가장 알맞은 것은?",
         "options": [
           "치구가 낡을수록 더 좋다",
@@ -5701,6 +14926,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "both",
+        "difficulty": "normal",
         "question": "대형 파이프 치구를 새로 설계할 때 먼저 맞춰야 할 3가지로 가장 알맞은 것은?",
         "options": [
           "접점 밀착력(스프링·밴드 클램프 장력), 도금 후 마스킹 제거 용이성, 무전해/은도금 겸용 여부(접점 위치·내화학 재질)",
@@ -5716,6 +14942,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "치구 부위에 절연 코팅(졸·PVC 등)을 하는 이유는?",
         "options": [
           "치구를 무겁게 하려고",
@@ -5731,6 +14958,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "both",
+        "difficulty": "normal",
         "question": "마스킹 테이프를 뗀 뒤 확인해야 할 것은?",
         "options": [
           "테이프를 몇 번 감았는지",
@@ -5746,6 +14974,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "전기도금 치구에서 ‘스프링 장력’을 확인하는 이유는?",
         "options": [
           "정류기 전압을 높이기 위해서",
@@ -5761,6 +14990,7 @@ window.PLATING_LESSONS = [
         "day": 12,
         "topic": "치구·접점·마스킹",
         "scope": "silver",
+        "difficulty": "normal",
         "question": "차폐판과 보조 음극을 쓰는 궁극적인 목적은?",
         "options": [
           "모서리·끝단의 과도한 전류를 분산해 전체 도금 두께를 고르게 하려고",
@@ -5770,6 +15000,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 0,
         "explanation": "차폐판과 보조 음극은 가장자리에 몰리는 전류를 분산해, 파이프 전체의 도금 두께를 고르게 만들기 위한 장치입니다."
+      },
+      {
+        "id": "d12q26",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "전기도금에서 제품을 걸어 두는 치구(rack)의 다른 이름은?",
+        "options": [
+          "팁",
+          "실드",
+          "티프",
+          "랙"
+        ],
+        "answerIndex": 3,
+        "explanation": "치구는 랙(rack)이라고도 합니다. 제품을 매다는 옷걸이가 아니라 전류를 제품에 실어 나르는 전선입니다."
+      },
+      {
+        "id": "d12q27",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "은도금 치구에 도금이 안 붙게 감싸는 절연 코팅의 예는?",
+        "options": [
+          "왁스 테이프",
+          "황산",
+          "졸·PVC",
+          "은판"
+        ],
+        "answerIndex": 2,
+        "explanation": "치구 몸체는 구리·황동 등으로 만들고, 도금이 안 붙게 절연 코팅(졸·PVC 등)으로 감쌉니다."
+      },
+      {
+        "id": "d12q28",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "차폐판(Shield)의 재질은?",
+        "options": [
+          "강철판",
+          "비전도 플라스틱 판",
+          "은판",
+          "구리봉"
+        ],
+        "answerIndex": 1,
+        "explanation": "차폐판(Shield)은 비전도 플라스틱 판으로, 전류가 직통으로 몰리는 경로를 가려 줍니다."
+      },
+      {
+        "id": "d12q29",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "easy",
+        "question": "보조 음극(전류를 대신 받아 먹는 와이어·판)의 영어 이름은?",
+        "options": [
+          "Thief / Robber",
+          "Shield",
+          "Strike",
+          "Rack"
+        ],
+        "answerIndex": 0,
+        "explanation": "보조 음극은 Thief 또는 Robber라고 부릅니다. 가장자리 근처에서 과도한 전류를 대신 받아 먹어 두께를 고르게 합니다."
+      },
+      {
+        "id": "d12q30",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈(EN)용 치구로 흔히 쓰는 비전도·내열 플라스틱은?",
+        "options": [
+          "구리·황동",
+          "주석",
+          "납",
+          "PP/PTFE"
+        ],
+        "answerIndex": 3,
+        "explanation": "EN용 치구는 비전도·내열 플라스틱(PP/PTFE)이나 절연 코팅, 또는 주기적 질산 박리가 필수입니다."
+      },
+      {
+        "id": "d12q31",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈(EN) 금속 치구에 이상 석출된 니켈을 주기적으로 벗겨 내는 약품은?",
+        "options": [
+          "수산화나트륨",
+          "염화나트륨",
+          "질산",
+          "황산"
+        ],
+        "answerIndex": 2,
+        "explanation": "EN용 치구는 비전도·내열 플라스틱(PP/PTFE)이나 절연 코팅, 또는 주기적 질산 박리로 이상 석출을 관리합니다."
+      },
+      {
+        "id": "d12q32",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈(EN)에서 파이프·구멍 있는 부품을 거는 각도는?",
+        "options": [
+          "각도는 상관없다",
+          "수평이 아닌 경사 거치",
+          "항상 수평",
+          "거꾸로 세로"
+        ],
+        "answerIndex": 1,
+        "explanation": "EN 배치 각도는 파이프·구멍 있는 부품을 수평이 아닌 경사 거치로 해, 수소 기포 정체·미도금을 예방합니다."
+      },
+      {
+        "id": "d12q33",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "접점이 닿는 자리에 남는 자국을 무엇이라고 하는가?",
+        "options": [
+          "접점 마크",
+          "스멋",
+          "노듈",
+          "블리스터"
+        ],
+        "answerIndex": 0,
+        "explanation": "접점이 닿는 자리는 전류가 안 통해 얇거나 자국(접점 마크)이 남습니다. 그래서 외관·기능에 영향 없는 위치에 물려야 합니다."
+      },
+      {
+        "id": "d12q34",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기 은도금에서 전자는 정류기 → 치구 → ??? → 제품 표면 순서로 흐른다. 빈칸에 들어갈 것은?",
+        "options": [
+          "차폐판",
+          "양극백",
+          "보조 음극",
+          "접점"
+        ],
+        "answerIndex": 3,
+        "explanation": "전기 은도금에서는 정류기에서 온 전자가 치구 → 접점 → 제품 표면으로 흘러 들어가야 합니다."
+      },
+      {
+        "id": "d12q35",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "치구 접점이 헐겁거나 녹슬면 뜨거워지고 검게 그을리는 현상을 일상의 무엇에 비유했는가?",
+        "options": [
+          "냉장고 문",
+          "물컵",
+          "헐거운 멀티탭 플러그",
+          "깨끗한 새 전선"
+        ],
+        "answerIndex": 2,
+        "explanation": "멀티탭 플러그가 헐겁거나 녹이 슬면 그 자리가 뜨거워지고 검게 그을리듯, 도금조에서도 접점 불량이 과열·버닝으로 이어집니다."
+      },
+      {
+        "id": "d12q36",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "치구 몸체에 구리·황동 대신 스테인리스/티타늄을 결합하는 경우는?",
+        "options": [
+          "도금을 더 잘 붙게 하려고",
+          "강도가 필요할 때",
+          "전기가 더 잘 통하게 하려고",
+          "무게를 줄이려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "치구 몸체는 전기가 잘 통하는 구리·황동으로 만들고, 강도가 필요하면 스테인리스/티타늄을 결합합니다."
+      },
+      {
+        "id": "d12q37",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금 치구의 접점(팁)에 쌓여 청소해야 하는 것은?",
+        "options": [
+          "은 찌꺼기와 산화물",
+          "도금액 원액",
+          "왁스 코팅",
+          "구리 가루만"
+        ],
+        "answerIndex": 0,
+        "explanation": "접점(팁)은 매 공정 전후로 쌓인 은 찌꺼기와 산화물을 벗겨(박리·브러싱) 깨끗하게 유지해야 합니다."
+      },
+      {
+        "id": "d12q38",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금 치구 접점(팁)에 쌓인 은 찌꺼기·산화물을 벗겨 내는 방법은?",
+        "options": [
+          "절연 코팅",
+          "에칭",
+          "역마스킹",
+          "박리·브러싱"
+        ],
+        "answerIndex": 3,
+        "explanation": "접점(팁)은 매 공정 전후로 쌓인 은 찌꺼기와 산화물을 박리·브러싱으로 벗겨 깨끗하게 유지합니다."
+      },
+      {
+        "id": "d12q39",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "접점이 닿는 자리가 얇거나 자국이 남는 까닭은?",
+        "options": [
+          "도금액이 얼어서",
+          "은 농도가 높아서",
+          "접점이 닿는 자리는 전류가 안 통하기 때문",
+          "그 자리가 너무 뜨거워서"
+        ],
+        "answerIndex": 2,
+        "explanation": "접점이 닿는 자리는 전류가 안 통해 얇거나 접점 마크가 남습니다. 그래서 외관·기능에 영향 없는 비도금면이나 허용 위치에 물립니다."
+      },
+      {
+        "id": "d12q40",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "원통 파이프 안쪽 깊은 곳은 어떤 전류부로 불리는가?",
+        "options": [
+          "무전류부",
+          "저전류부",
+          "고전류부",
+          "과전류부"
+        ],
+        "answerIndex": 1,
+        "explanation": "파이프 안쪽 깊은 곳은 전기가 닿기 어려운 저전류부로 은도금이 얇게 깔립니다."
+      },
+      {
+        "id": "d12q41",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금에서 전기가 거리가 가깝고 뾰족한 모서리·가장자리로 몰리는 성질이 있기 때문에 생기는 곳은?",
+        "options": [
+          "양 끝단·날카로운 모서리의 과도금·버닝",
+          "파이프 안쪽의 두꺼운 은",
+          "제품 전체의 균일 도금",
+          "도금액의 냉각"
+        ],
+        "answerIndex": 0,
+        "explanation": "전기는 거리가 가깝고 뾰족한 모서리·가장자리로 몰려, 양 끝단과 날카로운 모서리에 은이 두껍게 뭉치는 과도금·버닝이 생깁니다."
+      },
+      {
+        "id": "d12q42",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "차폐판(Shield)이 가려 주는 것은?",
+        "options": [
+          "도금액의 흐름만",
+          "수소 기포",
+          "제품 무게",
+          "전류가 직통으로 몰리는 경로"
+        ],
+        "answerIndex": 3,
+        "explanation": "차폐판(Shield)은 비전도 플라스틱 판으로 전류가 직통으로 몰리는 경로를 가려 줍니다."
+      },
+      {
+        "id": "d12q43",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "보조 음극(Thief/Robber)은 어디에 두는가?",
+        "options": [
+          "도금조 바닥 가운데",
+          "양극백 안",
+          "가장자리 근처",
+          "파이프 안쪽 깊은 곳"
+        ],
+        "answerIndex": 2,
+        "explanation": "보조 음극은 가장자리 근처에 두어 과도한 전류가 분산되게 합니다."
+      },
+      {
+        "id": "d12q44",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "마스킹의 생명으로 꼽는 두 가지는?",
+        "options": [
+          "비싼 약품과 큰 전류",
+          "칼같이 선명한 경계와 빈틈없는 밀착",
+          "두꺼운 테이프와 무거운 왁스",
+          "높은 온도와 긴 시간"
+        ],
+        "answerIndex": 1,
+        "explanation": "마스킹은 칼같이 선명한 경계와 빈틈없는 밀착이 생명입니다."
+      },
+      {
+        "id": "d12q45",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "왁스 마스킹(역마스킹)에서 칼집을 내어 깔끔히 벗겨 내는 면은?",
+        "options": [
+          "도금할 면",
+          "도금하지 않을 면",
+          "치구 몸체",
+          "양극 표면"
+        ],
+        "answerIndex": 0,
+        "explanation": "복잡한 형상·대면적은 마스킹 왁스로 1차 코팅 후 도금할 면만 칼집을 내어 깔끔히 벗겨 냅니다."
+      },
+      {
+        "id": "d12q46",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "마스킹 경계 단차에서 남지 않게 주의해야 하는 것은?",
+        "options": [
+          "은 가루",
+          "수소 기포",
+          "구리 이온",
+          "왁스 찌꺼기"
+        ],
+        "answerIndex": 3,
+        "explanation": "경계 단차에 왁스 찌꺼기가 남지 않게 주의해야 합니다."
+      },
+      {
+        "id": "d12q47",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈(EN)에서는 접점에 전류를 흘릴 걱정이 없는 까닭은?",
+        "options": [
+          "전류가 아주 약하므로",
+          "접점이 금으로 되어 있어서",
+          "전기를 쓰지 않으므로",
+          "접점이 없으므로"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 전기를 쓰지 않으므로 접점에 전류를 흘릴 걱정은 없습니다. 대신 치구 표면에 니켈이 석출되지 않게 해야 합니다."
+      },
+      {
+        "id": "d12q48",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈 금속 치구에서 떨어져 나온 니켈 입자가 일으키는 제품 불량은?",
+        "options": [
+          "변색",
+          "거칠음·노듈(돌기)",
+          "두께 부족",
+          "박리"
+        ],
+        "answerIndex": 1,
+        "explanation": "금속 치구에 석출된 니켈이 오래 쓰면 떨어져 나와 제품 거칠음·노듈(돌기)의 원인이 됩니다."
+      },
+      {
+        "id": "d12q49",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈(EN)용 치구에 절연 코팅·질산 박리가 필요한 까닭은?",
+        "options": [
+          "치구 표면에 니켈이 이상 석출되지 않게 하려고",
+          "전기를 더 잘 통하게 하려고",
+          "치구를 가볍게 하려고",
+          "도금액 온도를 낮추려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "EN용 치구는 비전도·내열 플라스틱(PP/PTFE)이나 절연 코팅·주기적 질산 박리로 금속 표면 이상 석출을 막아야 합니다."
+      },
+      {
+        "id": "d12q50",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈(EN)에서 파이프를 비스듬히(경사지게) 거는 이유는?",
+        "options": [
+          "빨리 식히려고",
+          "전류를 잘 흐르게 하려고",
+          "무게를 줄이려고",
+          "수소 기포가 자연스럽게 위로 빠져나가게 하려고"
+        ],
+        "answerIndex": 3,
+        "explanation": "파이프 내경에 기포가 고이거나 액이 안 흐르면 미도금되므로, 경사지게 걸어 수소 기포가 자연스럽게 위로 빠져나가게 합니다."
+      },
+      {
+        "id": "d12q51",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 파이프 내경에 고여 미도금을 일으키는 기체는?",
+        "options": [
+          "질소 가스",
+          "수증기",
+          "수소 기포",
+          "산소 가스"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈 반응에서는 수소 기포가 생기는데, 파이프 내경에 기포가 고이면 그 부분만 미도금됩니다."
+      },
+      {
+        "id": "d12q52",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금 랙 투입 전에 접점 팁에서 확인할 주요 항목은?",
+        "options": [
+          "치구의 제조 연도",
+          "찌꺼기·절연 코팅 벗겨짐·스프링 장력",
+          "치구의 색깔",
+          "치구의 가격"
+        ],
+        "answerIndex": 1,
+        "explanation": "접점 점검(은도금): 랙 투입 전 접점 팁의 찌꺼기·절연 코팅 벗겨짐·스프링 장력 확인입니다."
+      },
+      {
+        "id": "d12q53",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "대형 파이프 치구를 새로 설계할 때 먼저 맞춰야 할 세 가지 중 첫째는?",
+        "options": [
+          "접점 밀착력(스프링·밴드 클램프 장력)",
+          "치구의 색깔",
+          "치구의 포장",
+          "치구의 브랜드"
+        ],
+        "answerIndex": 0,
+        "explanation": "대형 파이프 치구 설계 3요소는 ① 접점 밀착력(스프링·밴드 클램프 장력) ② 도금 후 마스킹 제거 용이성 ③ 무전해/은도금 겸용 여부입니다."
+      },
+      {
+        "id": "d12q54",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "대형 파이프 치구 설계 3요소 중 둘째는?",
+        "options": [
+          "정류기 가격",
+          "도금액 색",
+          "양극백 재질",
+          "도금 후 마스킹 제거 용이성"
+        ],
+        "answerIndex": 3,
+        "explanation": "3요소는 ① 접점 밀착력 ② 도금 후 마스킹 제거 용이성 ③ 무전해/은도금 겸용 여부(접점 위치·내화학 재질)입니다."
+      },
+      {
+        "id": "d12q55",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "대형 파이프 치구 설계 3요소 중 셋째는?",
+        "options": [
+          "배송 방식",
+          "제품 가격",
+          "무전해/은도금 겸용 여부(접점 위치·내화학 재질)",
+          "치구 무게"
+        ],
+        "answerIndex": 2,
+        "explanation": "3요소는 ① 접점 밀착력 ② 도금 후 마스킹 제거 용이성 ③ 무전해/은도금 겸용 여부(접점 위치·내화학 재질)입니다."
+      },
+      {
+        "id": "d12q56",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "치구 접점의 조임이 약하면 접촉 저항은 어떻게 되는가?",
+        "options": [
+          "0이 된다",
+          "확 올라간다",
+          "내려간다",
+          "변하지 않는다"
+        ],
+        "answerIndex": 1,
+        "explanation": "접점에 피막·왁스·기름이 끼거나 조임이 약하면 접촉 저항이 확 올라가 스파크와 국부 과열이 생깁니다."
+      },
+      {
+        "id": "d12q57",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "접점 불량으로 국부 과열이 생겨 표면이 검게 타는 현상을 무엇이라고 하는가?",
+        "options": [
+          "버닝",
+          "치환",
+          "블리스터",
+          "스멋"
+        ],
+        "answerIndex": 0,
+        "explanation": "접촉 저항 상승으로 스파크와 국부 과열이 생기면 버닝(검게 탐)이나 박리·미도금이 발생합니다."
+      },
+      {
+        "id": "d12q58",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금 치구 접점(팁)을 매 공정 전후로 청소해야 하는 까닭은?",
+        "options": [
+          "은을 아끼려고",
+          "치구가 무거워져서",
+          "도금액이 얼어서",
+          "쌓인 은 찌꺼기·산화물이 접촉 저항을 높이기 때문"
+        ],
+        "answerIndex": 3,
+        "explanation": "접점(팁)에 쌓인 은 찌꺼기와 산화물은 접촉 저항을 높입니다. 그래서 매 공정 전후로 박리·브러싱으로 청소합니다."
+      },
+      {
+        "id": "d12q59",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "차폐판(Shield)과 보조 음극(Thief) 중 전류를 '가려 주는' 쪽은?",
+        "options": [
+          "로딩바",
+          "정류기",
+          "차폐판(Shield)",
+          "보조 음극(Thief)"
+        ],
+        "answerIndex": 2,
+        "explanation": "차폐판은 전류가 직통으로 몰리는 경로를 가려 주고, 보조 음극은 가장자리 근처에서 과도한 전류를 대신 받아 먹습니다."
+      },
+      {
+        "id": "d12q60",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "차폐판과 보조 음극 중 전류를 '대신 받아 먹는' 쪽은?",
+        "options": [
+          "수세조",
+          "보조 음극(Thief/Robber)",
+          "차폐판(Shield)",
+          "양극백"
+        ],
+        "answerIndex": 1,
+        "explanation": "보조 음극(Thief/Robber)이 가장자리 근처에서 전류를 대신 받아 먹어 과도한 전류를 분산합니다."
+      },
+      {
+        "id": "d12q61",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "마스킹 테이프 아래 공기가 갇히지 않게 하는 방법은?",
+        "options": [
+          "경계선을 따라 손톱·롤러로 꾹꾹 누른다",
+          "테이프를 느슨하게 붙인다",
+          "물에 적신 채 붙인다",
+          "기름을 발라 붙인다"
+        ],
+        "answerIndex": 0,
+        "explanation": "경계선을 따라 손톱이나 롤러로 꾹꾹 눌러 공기가 갇히지 않게 합니다. 갇힌 공기가 열 팽창해 틈을 벌리고 액이 스며듭니다."
+      },
+      {
+        "id": "d12q62",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "마스킹 왁스(역마스킹)는 어떤 형상에 주로 쓰는가?",
+        "options": [
+          "작은 원통만",
+          "접점 팁만",
+          "양극 표면만",
+          "복잡한 형상이나 대면적"
+        ],
+        "answerIndex": 3,
+        "explanation": "복잡한 형상이나 대면적은 마스킹 왁스로 1차 코팅 후 도금할 면만 칼집을 내어 벗겨 냅니다."
+      },
+      {
+        "id": "d12q63",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금 치구 접점의 마모가 누적되면 어떻게 해야 하는가?",
+        "options": [
+          "기름을 발라 둔다",
+          "도금액을 더 붓는다",
+          "주기적으로 박리하거나 교체한다",
+          "그대로 영원히 쓴다"
+        ],
+        "answerIndex": 2,
+        "explanation": "치구 수명 관리: 은도금 접점 마모·EN 치구 이상 석출 누적 시 주기적 박리/교체를 합니다."
+      },
+      {
+        "id": "d12q64",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "전기도금 치구에서 전류를 제품에 전달하는 부위는?",
+        "options": [
+          "차폐판",
+          "접점(팁)",
+          "절연 코팅",
+          "치구 몸체 끝"
+        ],
+        "answerIndex": 1,
+        "explanation": "전기도금 치구는 전류를 제품에 실어 나르는 전선이고, 제품에 닿는 접점(팁)으로 전류를 전달합니다."
+      },
+      {
+        "id": "d12q65",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "치구 접점 불량이 불량으로 이어지는 인과를 바르게 설명한 것은?",
+        "options": [
+          "접점에 피막·기름이 끼거나 조임이 약함 → 접촉 저항 상승 → 스파크(아크)·국부 과열 → 버닝·박리·미도금",
+          "접점 불량 → 접촉 저항 하락 → 도금이 두 배로 두꺼워짐",
+          "접점 불량 → 도금액이 맑아짐",
+          "접점 불량 → 정류기 전압이 자동으로 낮아짐"
+        ],
+        "answerIndex": 0,
+        "explanation": "접점에 이전 도금 피막이나 왁스·기름이 끼거나 조임이 약하면 접촉 저항이 확 올라가 스파크(아크)가 튀고, 국부 과열로 버닝·박리·미도금이 발생합니다."
+      },
+      {
+        "id": "d12q66",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "차폐판(Shield)과 보조 음극(Thief/Robber)의 역할 차이를 바르게 설명한 것은?",
+        "options": [
+          "차폐판은 전류를 대신 먹고, 보조 음극은 경로를 가린다",
+          "둘 다 도금액을 여과한다",
+          "둘 다 정류기 역할을 한다",
+          "차폐판은 전류 직통 경로를 가리고, 보조 음극은 가장자리 근처에서 과도한 전류를 대신 받아 먹는다"
+        ],
+        "answerIndex": 3,
+        "explanation": "차폐판(비전도 플라스틱 판)은 전류가 직통으로 몰리는 경로를 가려 주고, 보조 음극은 가장자리 근처에서 과도한 전류를 대신 받아 먹어 두께를 고르게 합니다."
+      },
+      {
+        "id": "d12q67",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "원통 파이프를 그대로 은도금하면 끝단은 두껍고 안쪽은 얇아진다. 그 원인을 바르게 설명한 것은?",
+        "options": [
+          "끝단이 차갑기 때문",
+          "안쪽에 수소가 많기 때문",
+          "전기가 거리가 가깝고 뾰족한 모서리·가장자리로 몰리고, 안쪽 깊은 곳은 저전류부이기 때문",
+          "안쪽은 은 농도가 높기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "전기는 거리가 가깝고 뾰족한 모서리로 몰려 양 끝단에 과도금·버닝이 생기고, 파이프 안쪽 깊은 곳은 저전류부로 은이 얇게 깔립니다."
+      },
+      {
+        "id": "d12q68",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈에서 금속(스틸·니켈 등) 치구가 일으키는 두 가지 문제를 바르게 설명한 것은?",
+        "options": [
+          "치구가 수소를 모두 흡수한다",
+          "치구에도 니켈이 계속 도금돼 약품이 낭비되고, 떨어져 나온 입자가 제품 거칠음·노듈의 원인이 된다",
+          "치구에 전류가 흘러 스파크가 난다",
+          "치구가 도금액을 맑게 만든다"
+        ],
+        "answerIndex": 1,
+        "explanation": "EN에서 금속 치구는 니켈이 계속 석출돼 약품을 낭비하고, 오래 쓰면 떨어진 입자가 제품 거칠음·노듈(돌기)의 원인이 됩니다. 그래서 비전도·내열 플라스틱이나 절연 코팅·주기적 질산 박리가 필요합니다."
+      },
+      {
+        "id": "d12q69",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈(EN)용 치구의 재질과 관리 조합으로 바른 것은?",
+        "options": [
+          "비전도·내열 플라스틱(PP/PTFE) 또는 절연 코팅 + 주기적 질산 박리",
+          "구리 치구를 그대로 + 청소 없음",
+          "나무 치구 + 기름 코팅",
+          "종이 치구 + 물 세척만"
+        ],
+        "answerIndex": 0,
+        "explanation": "EN용 치구는 비전도·내열 플라스틱(PP/PTFE)이나 절연 코팅, 또는 주기적 질산 박리가 필수입니다."
+      },
+      {
+        "id": "d12q70",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "마스킹 테이프 작업의 순서와 이유를 바르게 묶은 것은?",
+        "options": [
+          "테이프 부착 → 용제로 문지르기 → 건조",
+          "기름 바르기 → 테이프 부착 → 그대로 도금",
+          "물에 적신 채 부착 → 공기 그대로 둠",
+          "용제로 닦아 건조(테이프 들뜸 방지) → 부착 → 경계선 압착(공기 제거) → 탈착 후 점착제·왁스 잔류물 검사"
+        ],
+        "answerIndex": 3,
+        "explanation": "① 부착 전 손기름·절삭유가 남으면 테이프가 들뜨므로 용제로 닦아 건조합니다. ② 경계선을 꾹꾹 눌러 공기를 제거합니다. ③ 탈착 후 점착제·왁스 잔류물을 검사합니다."
+      },
+      {
+        "id": "d12q71",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈에서 파이프를 수평으로 걸 때와 경사지게 걸 때의 차이를 바르게 설명한 것은?",
+        "options": [
+          "둘 다 차이가 없다",
+          "수평: 전류가 몰려 버닝 / 경사: 스파크가 난다",
+          "수평: 내경에 수소 기포가 고여 그 부분만 미도금 / 경사: 기포가 자연스럽게 위로 빠져나간다",
+          "수평: 도금이 더 균일 / 경사: 기포가 더 고인다"
+        ],
+        "answerIndex": 2,
+        "explanation": "파이프 내경에 기포가 고이거나 액이 안 흐르면 그 부분만 미도금되므로, 파이프를 비스듬히(경사지게) 걸어 수소 기포가 자연스럽게 위로 빠져나가게 합니다."
+      },
+      {
+        "id": "d12q72",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "은도금 치구와 무전해 니켈(EN) 치구의 가장 큰 차이를 바르게 설명한 것은?",
+        "options": [
+          "은도금 치구는 절연 코팅이 필요 없다",
+          "은도금 치구는 전류 통로(접점) 관리가 핵심이고, EN 치구는 전류가 없어 치구 표면 이상 석출 방지가 핵심이다",
+          "둘 다 접점에 전류를 흘려야 한다",
+          "EN 치구는 은도금 치구와 똑같이 관리하면 된다"
+        ],
+        "answerIndex": 1,
+        "explanation": "은도금 치구는 전류를 제품에 실어 나르는 전선이므로 접점 관리가 핵심이고, EN은 전기를 쓰지 않으므로 치구 표면에 니켈이 석출되지 않게 하는 것이 핵심입니다."
+      },
+      {
+        "id": "d12q73",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "접점을 반드시 외관·기능에 영향 없는 비도금면이나 허용 위치에 물려야 하는 까닭은?",
+        "options": [
+          "접점이 닿는 자리는 전류가 안 통해 얇거나 접점 마크가 남기 때문",
+          "그 자리가 더 두껍게 도금되기 때문",
+          "그 자리에 은판이 녹기 때문",
+          "그 자리가 얼기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "접점이 닿는 자리는 전류가 안 통해 얇거나 자국(접점 마크)이 남습니다. 그래서 외관·기능에 영향 없는 비도금면이나 허용 위치에 물립니다."
+      },
+      {
+        "id": "d12q74",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "마스킹 테이프 밑에 갇힌 공기가 문제를 일으키는 원리는?",
+        "options": [
+          "테이프를 더 단단하게 만든다",
+          "도금을 더 잘 붙게 한다",
+          "공기가 은으로 변한다",
+          "열을 받아 팽창하며 틈을 벌리고 약액이 스며든다"
+        ],
+        "answerIndex": 3,
+        "explanation": "테이프 밑에 갇힌 공기는 열을 받아 팽창하며 틈을 벌리고 약액이 스며들어 불량을 만듭니다."
+      },
+      {
+        "id": "d12q75",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "왁스 역마스킹에서 경계 단차에 주의해야 하는 것은?",
+        "options": [
+          "칼집을 내지 말아야 한다",
+          "공기를 많이 갇히게 해야 한다",
+          "왁스 찌꺼기가 남지 않게 해야 한다",
+          "왁스를 최대한 두껍게 발라야 한다"
+        ],
+        "answerIndex": 2,
+        "explanation": "복잡한 형상·대면적은 마스킹 왁스로 1차 코팅 후 도금할 면만 칼집을 내어 깔끔히 벗겨 냅니다. 경계 단차에 왁스 찌꺼기가 남지 않게 주의해야 합니다."
+      },
+      {
+        "id": "d12q76",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "보조 음극의 이름 Thief/Robber가 뜻하는 바를 가장 알맞게 설명한 것은?",
+        "options": [
+          "제품을 고정하는 볼트",
+          "가장자리 근처에서 과도한 전류를 대신 받아 먹는 와이어·판",
+          "전류를 막아 주는 비전도 판",
+          "도금액을 거르는 필터"
+        ],
+        "answerIndex": 1,
+        "explanation": "보조 음극(Thief/Robber)은 가장자리 근처에 두어 과도한 전류를 대신 받아 먹는 와이어·판입니다. 그래서 전체 두께가 한결 고르게 나옵니다."
+      },
+      {
+        "id": "d12q77",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "치구(랙)가 ‘단순한 옷걸이’가 아닌 까닭은?",
+        "options": [
+          "전류를 제품에 실어 나르는 전선이기 때문",
+          "제품을 예쁘게 보이게 하기 때문",
+          "도금액을 저장하기 때문",
+          "제품을 씻어 주기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "전기도금 치구(랙)는 제품을 그냥 매달아 두는 옷걸이가 아니라 전류를 제품에 실어 나르는 전선입니다."
+      },
+      {
+        "id": "d12q78",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "랙 투입 직후 통전 시 접점부가 뜨거워지거나 색이 변하면 어떻게 해야 하는가?",
+        "options": [
+          "그대로 도금을 계속한다",
+          "정류기 전압을 더 올린다",
+          "도금액을 더 붓는다",
+          "즉시 전류를 차단하고 접점을 다시 고정한다"
+        ],
+        "answerIndex": 3,
+        "explanation": "스파크·발열 감지: 투입 직후 통전 시 접점부가 뜨거워지거나 색이 변하면 즉시 전류를 차단 후 재고정합니다."
+      },
+      {
+        "id": "d12q79",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "치구 접점 불량의 원인 두 가지를 바르게 묶은 것은?",
+        "options": [
+          "도금액 온도가 낮음 / pH가 높음",
+          "은판이 큼 / 정류기 전압이 낮음",
+          "이전 도금 피막·왁스·기름이 끼임 / 조임 힘이 약함",
+          "접점이 너무 깨끗함 / 조임이 너무 셈"
+        ],
+        "answerIndex": 2,
+        "explanation": "접점에 이전 도금 피막이나 왁스·기름이 끼어 있거나 조임 힘이 약하면 접촉 저항이 확 올라가 스파크·버닝·박리·미도금이 발생합니다."
+      },
+      {
+        "id": "d12q80",
+        "day": 12,
+        "topic": "치구·접점·마스킹",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "은도금 치구 접점 불량과 EN 치구 이상 석출의 예방 관리를 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 접점에 전류를 흘려야 한다",
+          "은도금: 접점 팁 박리·브러싱과 스프링 장력 확인 / EN: 비전도·내열 플라스틱(PP/PTFE)과 절연 코팅, 주기적 질산 박리",
+          "은도금: 질산 박리 / EN: 스프링 장력 확인",
+          "둘 다 구리 치구를 그대로 쓴다"
+        ],
+        "answerIndex": 1,
+        "explanation": "은도금 치구는 접점(팁)을 박리·브러싱하고 스프링 장력을 확인하며, EN 치구는 비전도·내열 플라스틱이나 절연 코팅, 주기적 질산 박리로 이상 석출을 막습니다."
       }
     ]
   },
@@ -5815,6 +15925,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금조의 4대 기본 운전 조건을 바르게 묶은 것은?",
         "options": [
           "정류기·로딩바·은판·양극백",
@@ -5830,6 +15941,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금 중 제품 표면 바로 옆에 금속 이온이 먼저 소모되어 생기는 ‘이온 빈곤층’을 부르는 말은?",
         "options": [
           "절연층",
@@ -5845,6 +15957,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "교반(액을 움직여 주는 것)이 부족할 때 은도금에서 생기기 쉬운 문제는?",
         "options": [
           "은판이 녹지 않는다",
@@ -5860,6 +15973,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "en",
+        "difficulty": "easy",
         "question": "교반이 부족할 때 무전해 니켈(EN)에서 생기기 쉬운 문제는?",
         "options": [
           "수소 기포가 떨어지지 않아 피트(구멍)·백색 얼룩이 생긴다",
@@ -5875,6 +15989,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "시안화 은도금에서 공기 교반을 너무 세게 하면 생기는 문제는?",
         "options": [
           "도금액이 더 맑아지고 오래 간다",
@@ -5890,6 +16005,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금조에서 여과(Filtration)를 하는 이유는?",
         "options": [
           "은 농도를 높이기 위해서",
@@ -5905,6 +16021,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "easy",
         "question": "도금조 여과 필터로 흔히 쓰는 카트리지 규격과 권장 순환 횟수는?",
         "options": [
           "필터 없이 그대로 둔다",
@@ -5920,6 +16037,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "easy",
         "question": "여과기 필터의 ‘차압’(입구·출구 압력 차)이 평소보다 올라가면?",
         "options": [
           "필터가 막힌 신호이므로 바로 교체한다",
@@ -5935,6 +16053,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "easy",
         "question": "필터를 교체한 직후 확인해야 하는 것은?",
         "options": [
           "필터의 색깔",
@@ -5950,6 +16069,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈(EN)의 보통 운전 온도는?",
         "options": [
           "40~45°C",
@@ -5965,6 +16085,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈(EN) 온도가 93°C 이상으로 과열되거나 히터가 국부 과열되면 생기는 사고는?",
         "options": [
           "pH가 7로 고정된다",
@@ -5980,6 +16101,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "전기 은도금액의 보통 운전 온도 범위는?",
         "options": [
           "상온(20~30°C)",
@@ -5995,6 +16117,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "겨울철 아침에 은도금액이 너무 차가울 때 생기기 쉬운 문제는?",
         "options": [
           "도금액이 얼어서 더 잘된다",
@@ -6010,6 +16133,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "silver",
+        "difficulty": "easy",
         "question": "은도금액 온도가 너무 높을 때 생기는 문제는?",
         "options": [
           "전류가 전혀 흐르지 않는다",
@@ -6025,6 +16149,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "easy",
         "question": "온도계를 점검하는 방법으로 가장 알맞은 것은?",
         "options": [
           "손으로 만져 보기만 한다",
@@ -6040,6 +16165,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "en",
+        "difficulty": "easy",
         "question": "무전해 니켈 환원 반응이 진행될수록 pH는 어떻게 변하는가?",
         "options": [
           "부산물로 수소 이온(H⁺)이 쌓여 점점 산성 쪽으로 내려간다",
@@ -6055,6 +16181,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈액의 pH가 낮아지면 생기는 일로 가장 알맞은 것은?",
         "options": [
           "석출 속도가 빨라지고 P 함량이 줄어든다",
@@ -6070,6 +16197,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈액의 pH가 너무 높으면 생기기 쉬운 문제는?",
         "options": [
           "P 함량이 0이 된다",
@@ -6085,6 +16213,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "en",
+        "difficulty": "normal",
         "question": "무전해 니켈액의 pH를 올릴 때(암모니아수·탄산칼륨 등) 바른 방법은?",
         "options": [
           "pH 조정은 하지 않는다",
@@ -6100,6 +16229,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "normal",
         "question": "pH 미터기를 믿으려면 어떻게 관리해야 하는가?",
         "options": [
           "매일/매주 표준액으로 보정(Calibration)한다",
@@ -6115,6 +16245,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금조 액이 뿌옇게 변하거나, 거품이 과다하거나, 히터 주변에 기포가 폭주하면?",
         "options": [
           "그대로 도금을 계속한다",
@@ -6130,6 +16261,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "normal",
         "question": "교반을 하는 현장 방법으로 흔히 쓰는 것은?",
         "options": [
           "도금액 색 바꾸기",
@@ -6145,6 +16277,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금액에 떠다니는 미세 입자가 제품 표면에 달라붙은 채 도금이 덮이면 생기는 결함은?",
         "options": [
           "접점 마크가 사라짐",
@@ -6160,6 +16293,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "normal",
         "question": "‘약품 농도는 맞췄는데 오늘따라 거칠고 느리다’면 가장 먼저 확인할 3가지는?",
         "options": [
           "필터 차압·미세 기포, 실제 액온(센서 오차), pH 미터기 보정 상태",
@@ -6175,6 +16309,7 @@ window.PLATING_LESSONS = [
         "day": 13,
         "topic": "교반·여과·온도·pH",
         "scope": "common",
+        "difficulty": "normal",
         "question": "도금조를 ‘큰 화학 냄비’에 비유했을 때, 여과와 온도는 각각 무엇에 해당하는가?",
         "options": [
           "여과=젓는 주걱, 온도=간 맞추기",
@@ -6184,6 +16319,886 @@ window.PLATING_LESSONS = [
         ],
         "answerIndex": 3,
         "explanation": "교반=젓기, 여과=찌꺼기를 거르는 체, 온도=화력, pH=간(산도) 맞추기입니다. 하나만 틀어져도 불량이 생겨요."
+      },
+      {
+        "id": "d13q26",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "도금조를 냄비에 비유할 때 ‘교반’에 해당하는 것은?",
+        "options": [
+          "화력",
+          "간 맞추기",
+          "국이 눌어붙지 않게 젓는 것",
+          "찌꺼기를 거르는 체"
+        ],
+        "answerIndex": 2,
+        "explanation": "도금조는 거대한 화학 냄비와 같습니다. 교반은 국이 눌어붙지 않게 젓는 것, 여과는 체, 온도는 화력, pH는 간 맞추기입니다."
+      },
+      {
+        "id": "d13q27",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "도금조를 냄비에 비유할 때 ‘pH’에 해당하는 것은?",
+        "options": [
+          "체",
+          "간(산도) 맞추기",
+          "젓는 주걱",
+          "화력"
+        ],
+        "answerIndex": 1,
+        "explanation": "pH는 간(산도) 맞추기에 비유합니다. 교반은 젓기, 여과는 체, 온도는 화력입니다."
+      },
+      {
+        "id": "d13q28",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "여과 필터의 차압을 확인하는 계기는?",
+        "options": [
+          "압력계",
+          "온도계",
+          "pH 미터기",
+          "정류기"
+        ],
+        "answerIndex": 0,
+        "explanation": "여과 확인 항목에 필터 하우징 차압(압력계)이 있습니다."
+      },
+      {
+        "id": "d13q29",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈(EN)액의 pH 관리 범위는?",
+        "options": [
+          "pH 0~1",
+          "pH 9~10",
+          "pH 7",
+          "pH 4.5~4.9"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈은 보통 pH 4.5~4.9로 관리합니다. 환원 반응 부산물로 수소 이온(H⁺)이 쌓여 pH가 자연스럽게 내려갑니다."
+      },
+      {
+        "id": "d13q30",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈액의 pH를 올릴 때 쓰는 약품의 예는?",
+        "options": [
+          "과산화수소",
+          "에탄올",
+          "암모니아수·탄산칼륨",
+          "황산·염산"
+        ],
+        "answerIndex": 2,
+        "explanation": "pH를 올릴 때는 암모니아수나 탄산칼륨 등을 한 번에 붓지 말고 여과된 순환부에 조금씩 나눠 넣습니다."
+      },
+      {
+        "id": "d13q31",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "easy",
+        "question": "pH 미터기를 보정(Calibration)할 때 쓰는 것은?",
+        "options": [
+          "증류수만",
+          "표준액",
+          "사포",
+          "기름"
+        ],
+        "answerIndex": 1,
+        "explanation": "pH 미터기는 매일/매주 표준액으로 보정해야 믿을 수 있는 값을 줍니다."
+      },
+      {
+        "id": "d13q32",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "easy",
+        "question": "무전해 니켈 일일 온도 점검에서 확인하는 히터 관련 항목은?",
+        "options": [
+          "히터 스케일",
+          "히터 색깔",
+          "히터 가격",
+          "히터 브랜드"
+        ],
+        "answerIndex": 0,
+        "explanation": "일일 온도 점검에서는 제어기 표시값과 수동 온도계 교차 점검, 동절기 아침 예열 완료 여부, EN 히터 스케일 확인을 합니다."
+      },
+      {
+        "id": "d13q33",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "silver",
+        "difficulty": "easy",
+        "question": "시안화 은도금에서 과도한 공기 교반 시 대기에서 빨아들이는 기체는?",
+        "options": [
+          "O₂",
+          "N₂",
+          "H₂",
+          "CO₂"
+        ],
+        "answerIndex": 3,
+        "explanation": "시안화 은도금에서 과도한 공기 교반은 대기 중 CO₂를 빨아들여 탄산염이 빨리 쌓이고 액 분해가 빨라집니다."
+      },
+      {
+        "id": "d13q34",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금조 4대 조건 중 ‘화력’에 해당하는 것은?",
+        "options": [
+          "여과",
+          "pH",
+          "온도",
+          "교반"
+        ],
+        "answerIndex": 2,
+        "explanation": "도금조 4대 기본 운전 조건은 교반·여과·온도·pH이고, 냄비 비유에서 온도는 화력입니다."
+      },
+      {
+        "id": "d13q35",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 표면에 생겨 교반이 부족하면 안 떨어지는 기체는?",
+        "options": [
+          "수증기",
+          "수소 기포(H₂)",
+          "산소 기포",
+          "질소 기포"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈에서는 표면에서 생긴 수소 기포(H₂)가 교반이 부족하면 안 떨어져 피트(구멍)·백색 얼룩이 생깁니다."
+      },
+      {
+        "id": "d13q36",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "시안화 은도금에서 과도한 공기 교반으로 쌓이는 염은?",
+        "options": [
+          "탄산염",
+          "황산염",
+          "염화물",
+          "질산염"
+        ],
+        "answerIndex": 0,
+        "explanation": "과도한 공기 교반은 대기 중 CO₂를 빨아들여 탄산염이 빨리 쌓이고 분해가 빨라집니다."
+      },
+      {
+        "id": "d13q37",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "여과 필터를 교체한 직후 미세 기포가 생기면 일으키는 결함은?",
+        "options": [
+          "노듈",
+          "블리스터",
+          "변색",
+          "핀홀"
+        ],
+        "answerIndex": 3,
+        "explanation": "교체 후 펌프가 공기를 빨지 않는지(미세 기포 = 핀홀 원인) 반드시 확인해야 합니다."
+      },
+      {
+        "id": "d13q38",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈 온도가 2~3℃만 낮아져도 생기는 일은?",
+        "options": [
+          "자가분해가 일어난다",
+          "pH가 오른다",
+          "석출 속도가 확 떨어진다",
+          "도금이 두 배로 빨라진다"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 2~3℃만 낮아져도 석출 속도가 확 떨어집니다. 온도가 곧 ‘속도 엔진’입니다."
+      },
+      {
+        "id": "d13q39",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈 히터 표면이 국부 과열되면 생기는 사고는?",
+        "options": [
+          "pH가 7로 고정된다",
+          "탱크 벽·바닥에 니켈이 우르르 붙는 자가분해(폭주)",
+          "도금이 균일해진다",
+          "액이 맑아진다"
+        ],
+        "answerIndex": 1,
+        "explanation": "온도 93℃ 이상 과열이나 히터 표면 국부 과열은 탱크 벽·바닥에 니켈이 우르르 붙는 자가분해(폭주)를 일으킵니다."
+      },
+      {
+        "id": "d13q40",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "겨울철 아침 은도금액의 예열 완료 여부를 확인하는 것은 어느 점검 항목인가?",
+        "options": [
+          "일일 온도 점검",
+          "교반 점검",
+          "여과 점검",
+          "pH 점검"
+        ],
+        "answerIndex": 0,
+        "explanation": "일일 온도 점검에서 제어기 표시값과 수동 온도계를 교차 점검하고, 특히 동절기 아침 예열 완료 여부를 확인합니다."
+      },
+      {
+        "id": "d13q41",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈 pH를 조정한 뒤 다시 측정하기까지 기다리는 시간은?",
+        "options": [
+          "즉시(0분)",
+          "1시간",
+          "하루",
+          "10~15분"
+        ],
+        "answerIndex": 3,
+        "explanation": "pH를 올릴 때는 여과된 순환부에 조금씩 나눠 넣고 10~15분 뒤 재측정합니다."
+      },
+      {
+        "id": "d13q42",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "pH를 확인하는 시점으로 가장 알맞은 것은?",
+        "options": [
+          "일주일에 한 번",
+          "보정 없이 눈으로",
+          "작업 전·중",
+          "작업 후 한 번만"
+        ],
+        "answerIndex": 2,
+        "explanation": "pH 확인은 작업 전·중에 보정된 미터기로 측정합니다."
+      },
+      {
+        "id": "d13q43",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 pH를 소량 분할 보정한 후 해야 하는 것은?",
+        "options": [
+          "물 붓기",
+          "안정화 대기",
+          "바로 도금 시작",
+          "정류기 끄기"
+        ],
+        "answerIndex": 1,
+        "explanation": "EN은 소량 분할 보정 후 안정화를 기다려야 합니다."
+      },
+      {
+        "id": "d13q44",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "교반 확인 항목으로 알맞은 것은?",
+        "options": [
+          "펌프 순환 유량·노즐 막힘 여부",
+          "필터 교체 주기",
+          "제어기 표시값",
+          "pH 표준액"
+        ],
+        "answerIndex": 0,
+        "explanation": "교반 확인: 펌프 순환 유량·노즐 막힘 여부를 확인합니다."
+      },
+      {
+        "id": "d13q45",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈 교반 확인에서 함께 보는 것은?",
+        "options": [
+          "과도한 공기 유입",
+          "탄산염 농도",
+          "광택 구간",
+          "기포 배출 상태"
+        ],
+        "answerIndex": 3,
+        "explanation": "EN 교반 확인에서는 기포 배출 상태를 보고, 은도금은 과도한 공기 유입을 확인합니다."
+      },
+      {
+        "id": "d13q46",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "여과 확인 항목으로 알맞은 것은?",
+        "options": [
+          "pH 표준액",
+          "음극 요동",
+          "필터 교체 주기 기록",
+          "노즐 막힘 여부"
+        ],
+        "answerIndex": 2,
+        "explanation": "여과 확인: 필터 하우징 차압(압력계)·미세 기포 유무·필터 교체 주기 기록입니다."
+      },
+      {
+        "id": "d13q47",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "교반 노즐이 막히면 생기는 일은?",
+        "options": [
+          "은판이 녹는다",
+          "펌프 순환 유량이 떨어져 교반이 약해진다",
+          "필터 차압이 내려간다",
+          "pH가 오른다"
+        ],
+        "answerIndex": 1,
+        "explanation": "교반 확인에서 노즐 막힘 여부를 보는 까닭은, 노즐이 막히면 순환 유량이 떨어져 교반이 약해지기 때문입니다."
+      },
+      {
+        "id": "d13q48",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "silver",
+        "difficulty": "normal",
+        "question": "은도금 교반 확인에서 주의하는 것은?",
+        "options": [
+          "과도한 공기 유입",
+          "기포 배출 상태",
+          "히터 스케일",
+          "필터 차압"
+        ],
+        "answerIndex": 0,
+        "explanation": "은도금은 과도한 공기 유입을 확인합니다. 시안화 은도금은 과도한 공기 교반이 탄산염을 빨리 쌓이게 합니다."
+      },
+      {
+        "id": "d13q49",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "도금조 4대 기본 운전 조건 중 하나만 틀어져도 어떻게 되는가?",
+        "options": [
+          "약품이 저절로 맞춰진다",
+          "아무 문제가 없다",
+          "불량이 줄어든다",
+          "약품이 멀쩡한데도 불량이 줄줄이 터진다"
+        ],
+        "answerIndex": 3,
+        "explanation": "교반·여과·온도·pH 4가지 중 하나만 틀어져도 약품이 멀쩡한데 피트·노듈·버닝·미도금 같은 불량이 줄줄이 터집니다."
+      },
+      {
+        "id": "d13q50",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "‘피트(pit)’를 바르게 설명한 것은?",
+        "options": [
+          "겉면의 검은 때",
+          "접점 자국",
+          "바늘구멍 같은 구멍 결함",
+          "오돌토돌한 돌기"
+        ],
+        "answerIndex": 2,
+        "explanation": "피트는 바늘구멍 같은 구멍 결함입니다. 교반 부족으로 수소 기포가 떨어지지 않거나 미세 기포가 들어올 때 생깁니다."
+      },
+      {
+        "id": "d13q51",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "‘노듈(nodule)’을 바르게 설명한 것은?",
+        "options": [
+          "검은 때",
+          "오돌토돌한 돌기 결함",
+          "바늘구멍 구멍",
+          "얇은 박리"
+        ],
+        "answerIndex": 1,
+        "explanation": "노듈은 오돌토돌한 돌기 결함입니다. 미세 부유물이 표면에 달라붙은 채 도금이 덮이면 생깁니다."
+      },
+      {
+        "id": "d13q52",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "제품 표면 바로 옆의 ‘이온 빈곤층(확산층)’이 생기는 원인은?",
+        "options": [
+          "도금이 진행되며 표면 바로 옆 금속 이온이 먼저 소모되기 때문",
+          "도금액이 얼기 때문",
+          "정류기 전압이 낮기 때문",
+          "필터가 막히기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "도금이 진행되면 제품 표면 바로 옆의 금속 이온(Ag⁺, Ni²⁺)이 먼저 소모되어 이온 빈곤층(확산층)이 생깁니다."
+      },
+      {
+        "id": "d13q53",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "확산층에 신선한 금속 이온을 공급해 주는 것은?",
+        "options": [
+          "여과",
+          "온도",
+          "pH",
+          "교반"
+        ],
+        "answerIndex": 3,
+        "explanation": "교반으로 액을 움직여 제품 표면 확산층에 신선한 금속 이온을 공급합니다."
+      },
+      {
+        "id": "d13q54",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "표준액으로 보정하지 않은 pH 미터기를 믿으면?",
+        "options": [
+          "pH가 저절로 맞는다",
+          "측정이 더 빨라진다",
+          "측정값이 실제와 달라 pH를 잘못 맞출 수 있다",
+          "항상 정확하다"
+        ],
+        "answerIndex": 2,
+        "explanation": "pH 미터기는 매일/매주 표준액으로 보정해야 믿을 수 있습니다. 보정하지 않으면 측정값을 믿을 수 없습니다."
+      },
+      {
+        "id": "d13q55",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "normal",
+        "question": "은도금 중 제품 표면에 이온 빈곤층이 생겼다. 이때 해야 할 것은?",
+        "options": [
+          "여과기를 끈다",
+          "교반으로 신선한 금속 이온을 공급한다",
+          "온도를 매우 높인다",
+          "전류를 끈다"
+        ],
+        "answerIndex": 1,
+        "explanation": "액을 안 움직이면 은도금에서는 이온이 모자라 거칠음·버닝·두께 편차가 생기므로, 교반으로 신선한 이온을 공급해야 합니다."
+      },
+      {
+        "id": "d13q56",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈 중 표면에 수소 기포가 달라붙어 피트가 생겼다. 가장 먼저 개선할 것은?",
+        "options": [
+          "교반으로 기포를 떼어 낸다",
+          "온도를 100℃로 올린다",
+          "pH를 14로 올린다",
+          "필터를 끈다"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈에서는 교반이 부족하면 수소 기포(H₂)가 안 떨어져 피트·백색 얼룩이 생깁니다. 교반으로 기포를 떼어 내야 합니다."
+      },
+      {
+        "id": "d13q57",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "여과 순환을 멈추면 생기기 쉬운 것은?",
+        "options": [
+          "도금이 더 매끄러워짐",
+          "pH가 7로 고정",
+          "은판이 녹지 않음",
+          "미세 부유물이 표면에 붙어 노듈·거칠음"
+        ],
+        "answerIndex": 3,
+        "explanation": "공중 먼지·랙 찌꺼기·양극 슬라임·EN 분해 입자가 표면에 붙은 채 도금이 덮이면 노듈·거칠음이 됩니다. 그래서 연속 여과가 필요합니다."
+      },
+      {
+        "id": "d13q58",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "무전해 니켈에서 온도를 ‘속도 엔진’이라고 부르는 까닭은?",
+        "options": [
+          "온도가 pH를 고정하기 때문",
+          "온도가 여과를 대신하기 때문",
+          "온도가 석출 속도를 크게 좌우하기 때문",
+          "온도가 전류를 만들기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈은 온도가 곧 석출 속도(‘속도 엔진’)입니다. 2~3℃만 낮아져도 석출 속도가 확 떨어집니다."
+      },
+      {
+        "id": "d13q59",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "온도에 특히 민감해 2~3℃만 낮아져도 석출 속도가 확 떨어지는 도금은?",
+        "options": [
+          "탈지",
+          "무전해 니켈(EN)",
+          "전기 은도금",
+          "산세"
+        ],
+        "answerIndex": 1,
+        "explanation": "무전해 니켈(EN)은 온도에 특히 민감해 2~3℃만 낮아져도 석출 속도가 확 떨어집니다."
+      },
+      {
+        "id": "d13q60",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "4대 기본 조건이 흔들릴 때 생기는 불량의 예를 바르게 묶은 것은?",
+        "options": [
+          "피트·노듈·버닝·미도금",
+          "광택 향상과 균일 두께",
+          "도금액 청정",
+          "pH 7 고정"
+        ],
+        "answerIndex": 0,
+        "explanation": "교반·여과·온도·pH 중 하나만 틀어져도 피트(바늘구멍)·노듈(돌기)·버닝·미도금 같은 불량이 줄줄이 터집니다."
+      },
+      {
+        "id": "d13q61",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "음극 흔들기(요동)를 하는 목적은?",
+        "options": [
+          "정류기 전압을 높이려고",
+          "은판을 녹이려고",
+          "pH를 낮추려고",
+          "교반하여 표면에 신선한 이온을 공급하고 기포를 떼어 낸다"
+        ],
+        "answerIndex": 3,
+        "explanation": "현장에서는 펌프 액 순환과 음극 흔들기(요동)를 기본 교반 방법으로 씁니다."
+      },
+      {
+        "id": "d13q62",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "여과가 걸러 내는 미세 입자 중 양극에서 생기는 것은?",
+        "options": [
+          "랙 찌꺼기",
+          "공중 먼지",
+          "양극 슬라임",
+          "EN 분해 입자"
+        ],
+        "answerIndex": 2,
+        "explanation": "여과는 공중 먼지, 랙 찌꺼기, 양극 슬라임, EN 분해 입자 같은 미세 부유물을 걸러 냅니다."
+      },
+      {
+        "id": "d13q63",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "normal",
+        "question": "여과가 걸러 내는 미세 입자 중 무전해 니켈에서 생기는 것은?",
+        "options": [
+          "공중 먼지",
+          "EN 분해 입자",
+          "양극 슬라임",
+          "랙 찌꺼기"
+        ],
+        "answerIndex": 1,
+        "explanation": "여과는 공중 먼지, 랙 찌꺼기, 양극 슬라임, EN 분해 입자 같은 미세 부유물을 걸러 냅니다."
+      },
+      {
+        "id": "d13q64",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "normal",
+        "question": "여과 필터 하우징 차압(압력계)을 일일 점검에 넣는 까닭은?",
+        "options": [
+          "필터가 막히는 신호를 빨리 발견하려고",
+          "pH를 측정하려고",
+          "온도를 재려고",
+          "교반 속도를 재려고"
+        ],
+        "answerIndex": 0,
+        "explanation": "차압이 평소보다 올라가면 막힌 신호이므로 바로 교체해야 합니다. 그래서 차압(압력계)을 일일 점검에 넣습니다."
+      },
+      {
+        "id": "d13q65",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "교반이 부족할 때 은도금과 무전해 니켈에서 생기는 불량을 바르게 짝지은 것은?",
+        "options": [
+          "은도금: 피트·백색 얼룩 / EN: 거칠음·두께 편차",
+          "둘 다 탄산염이 쌓인다",
+          "둘 다 자가분해가 일어난다",
+          "은도금: 이온이 모자라 거칠음·버닝·두께 편차 / EN: 수소 기포가 안 떨어져 피트·백색 얼룩"
+        ],
+        "answerIndex": 3,
+        "explanation": "액을 안 움직이면 은도금에서는 이온이 모자라 거칠음·버닝·두께 편차가, 무전해 니켈에서는 표면에서 생긴 수소 기포(H₂)가 안 떨어져 피트(구멍)·백색 얼룩이 생깁니다."
+      },
+      {
+        "id": "d13q66",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "시안화 은도금에서 공기 교반을 너무 세게 하면 안 되는 까닭은?",
+        "options": [
+          "은 이온이 두 배로 늘기 때문",
+          "수소 기포가 생기지 않기 때문",
+          "대기 중 CO₂를 빨아들여 탄산염이 빨리 쌓이고 분해가 빨라지기 때문",
+          "도금액이 얼기 때문"
+        ],
+        "answerIndex": 2,
+        "explanation": "시안화 은도금에서 과도한 공기 교반은 대기 중 CO₂를 빨아들여 탄산염이 빨리 쌓이고 분해가 빨라지니 주의해야 합니다."
+      },
+      {
+        "id": "d13q67",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "미세 부유물이 노듈·거칠음을 만드는 과정을 바르게 설명한 것은?",
+        "options": [
+          "미세 입자가 전류를 차단한다",
+          "먼지·랙 찌꺼기·양극 슬라임·EN 분해 입자가 표면에 달라붙은 채 도금이 덮이면 오돌토돌한 돌기가 된다",
+          "미세 입자가 표면을 닦아 매끄럽게 만든다",
+          "미세 입자가 pH를 낮춘다"
+        ],
+        "answerIndex": 1,
+        "explanation": "공중 먼지, 랙 찌꺼기, 양극 슬라임, EN 분해 입자 같은 미세 알갱이가 제품 표면에 달라붙은 채 도금이 덮이면 오돌토돌한 노듈(돌기)·거칠음이 됩니다. 그래서 여과가 필요합니다."
+      },
+      {
+        "id": "d13q68",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "both",
+        "difficulty": "hard",
+        "question": "여과 필터의 차압이 평소보다 올라갔을 때의 조치와 그 후 확인을 바르게 묶은 것은?",
+        "options": [
+          "바로 교체하고, 교체 후 펌프가 공기를 빨지 않는지(미세 기포) 확인한다",
+          "그대로 두면 더 잘 여과된다",
+          "도금액을 더 붓고 전류를 올린다",
+          "차압은 관계없으므로 무시한다"
+        ],
+        "answerIndex": 0,
+        "explanation": "차압(입구·출구 압력 차)이 평소보다 올라가면 막힌 신호이므로 바로 교체합니다. 교체 후에는 펌프가 공기를 빨아들이지 않는지(미세 기포 = 핀홀 원인) 반드시 확인합니다."
+      },
+      {
+        "id": "d13q69",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈 온도가 너무 낮을 때와 과열·국부 과열일 때의 결과를 바르게 짝지은 것은?",
+        "options": [
+          "낮음: 자가분해 / 과열: 석출 속도가 떨어짐",
+          "둘 다 아무 문제 없다",
+          "둘 다 pH가 7이 된다",
+          "낮음: 석출 속도가 확 떨어짐 / 과열·국부 과열: 탱크 벽·바닥에 니켈이 우르르 붙는 자가분해(폭주)"
+        ],
+        "answerIndex": 3,
+        "explanation": "무전해 니켈은 2~3℃만 낮아져도 석출 속도가 확 떨어지고, 93℃ 이상 과열이나 히터 표면 국부 과열은 탱크 벽·바닥에 니켈이 우르르 붙는 자가분해(폭주)를 일으킵니다."
+      },
+      {
+        "id": "d13q70",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "silver",
+        "difficulty": "hard",
+        "question": "전기 은도금액이 너무 차가울 때와 너무 뜨거울 때의 결과를 바르게 짝지은 것은?",
+        "options": [
+          "둘 다 도금이 안 된다",
+          "둘 다 자가분해가 난다",
+          "차가움: 전도도가 떨어져 버닝·무광 / 뜨거움: 광택제 소모가 빨라진다",
+          "차가움: 광택제 소모 촉진 / 뜨거움: 전도도 상승으로 무광"
+        ],
+        "answerIndex": 2,
+        "explanation": "은도금액은 보통 상온(20~30℃)에서 관리합니다. 겨울철 아침에 너무 차가우면 전도도가 떨어져 버닝·무광이 나오고, 너무 뜨거우면 광택제 소모가 빨라집니다."
+      },
+      {
+        "id": "d13q71",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈 환원 반응이 진행될수록 pH가 내려가는 원인과 그 결과를 바르게 설명한 것은?",
+        "options": [
+          "pH는 반응과 무관하다",
+          "부산물 수소 이온(H⁺)이 쌓여 pH가 내려가고, 석출 속도가 느려지며 도금층 속 인(P) 함량이 올라간다",
+          "부산물 수소 이온이 줄어 pH가 올라간다",
+          "pH가 내려가면 속도가 빨라지고 P 함량이 줄어든다"
+        ],
+        "answerIndex": 1,
+        "explanation": "환원 반응이 진행될수록 부산물로 수소 이온(H⁺)이 계속 쌓여 pH가 자연스럽게 떨어집니다. pH가 낮아지면 석출 속도가 느려지고 도금층 속 인(P) 함량이 올라갑니다."
+      },
+      {
+        "id": "d13q72",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "여과가 부족할 때와 교반이 부족할 때 나타나는 불량을 바르게 짝지은 것은?",
+        "options": [
+          "여과 부족: 미세 입자가 붙어 노듈·거칠음 / 교반 부족: 은은 거칠음·버닝·두께 편차, EN은 피트·백색 얼룩",
+          "여과 부족: 피트·백색 얼룩 / 교반 부족: 노듈",
+          "둘 다 탄산염이 쌓인다",
+          "둘 다 자가분해가 일어난다"
+        ],
+        "answerIndex": 0,
+        "explanation": "여과가 부족하면 미세 부유물이 표면에 붙어 노듈·거칠음이 생기고, 교반이 부족하면 은도금은 거칠음·버닝·두께 편차, EN은 피트·백색 얼룩이 생깁니다."
+      },
+      {
+        "id": "d13q73",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈 pH를 올릴 때 바른 방법과 그 이유를 바르게 설명한 것은?",
+        "options": [
+          "한 번에 다 붓고 바로 측정한다",
+          "액 밖에 부어 넣는다",
+          "pH는 조정하지 않는다",
+          "여과된 순환부에 조금씩 나눠 넣고 10~15분 뒤 재측정한다 — 한 번에 붓지 않아야 액이 안정하다"
+        ],
+        "answerIndex": 3,
+        "explanation": "pH를 올릴 때(암모니아수/탄산칼륨 등)는 한 번에 붓지 말고 여과된 순환부에 조금씩 나눠 넣고 10~15분 뒤 재측정합니다."
+      },
+      {
+        "id": "d13q74",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈 pH 저하가 이어지는 인과 사슬을 바르게 설명한 것은?",
+        "options": [
+          "pH 저하 → 속도 상승 + P 함량 하락",
+          "pH와 반응 속도·P 함량은 무관",
+          "환원 반응 부산물 H⁺ 축적 → pH 하락 → 석출 속도 저하 + 도금층 인(P) 함량 상승",
+          "H⁺ 축적 → pH 상승 → 속도 저하"
+        ],
+        "answerIndex": 2,
+        "explanation": "무전해 니켈 환원 반응이 진행될수록 부산물 H⁺가 쌓여 pH가 내려갑니다. pH가 낮아지면 석출 속도가 느려지고 도금층 속 인(P) 함량이 올라갑니다."
+      },
+      {
+        "id": "d13q75",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "4대 기본 조건(교반·여과·온도·pH)이 흔들릴 때 나타나는 불량을 바르게 연결한 것은?",
+        "options": [
+          "4대 조건은 불량과 무관",
+          "교반 부족: 피트·두께 편차·거칠음 / 여과 부족: 노듈·거칠음 / EN 온도 과열: 자가분해",
+          "교반 부족: 액이 맑아짐 / 여과 부족: 두께가 두 배",
+          "온도 과열: 도금이 안 됨 / pH: 관계없음"
+        ],
+        "answerIndex": 1,
+        "explanation": "교반 부족은 은도금에서 거칠음·버닝·두께 편차, EN에서 피트·백색 얼룩을, 여과 부족은 노듈·거칠음을, EN 온도 과열은 자가분해(폭주)를 일으킵니다."
+      },
+      {
+        "id": "d13q76",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "온도계를 탱크 한쪽 표시값만 믿지 않고 교차 측정하는 까닭은?",
+        "options": [
+          "센서 오차 등으로 실제 액온과 다를 수 있기 때문",
+          "온도계가 비싸기 때문",
+          "탱크가 커서",
+          "수동 온도계를 쓰면 공짜라서"
+        ],
+        "answerIndex": 0,
+        "explanation": "온도계는 탱크 한쪽만 믿지 말고 수동 온도계로 교차 측정합니다. 센서 오차로 실제 액온과 다를 수 있기 때문입니다."
+      },
+      {
+        "id": "d13q77",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "pH 미터기 보정(Calibration)의 주기와 의미를 바르게 설명한 것은?",
+        "options": [
+          "한 번 맞추면 평생 그대로 쓴다",
+          "보정 없이 눈으로 본다",
+          "물에만 헹궈 쓴다",
+          "매일/매주 표준액으로 보정한다 — 보정해야 측정값을 믿을 수 있다"
+        ],
+        "answerIndex": 3,
+        "explanation": "pH 미터기는 매일/매주 표준액으로 보정(Calibration)해야 믿을 수 있습니다."
+      },
+      {
+        "id": "d13q78",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "common",
+        "difficulty": "hard",
+        "question": "도금조 이상 징후 세 가지와 대응을 바르게 묶은 것은?",
+        "options": [
+          "거품 과다 → 물을 부어 넘친다",
+          "히터 주변 기포 폭주 → 전류를 최대로 올린다",
+          "액이 뿌옇게 변함·거품 과다·히터 주변 기포 폭주 → 투입 중단 후 원인 확인",
+          "액이 뿌옇게 변함 → 그대로 계속 도금"
+        ],
+        "answerIndex": 2,
+        "explanation": "액이 뿌옇게 변함·거품 과다·히터 주변 기포 폭주 시 투입 중단 후 원인을 확인합니다."
+      },
+      {
+        "id": "d13q79",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈 일일 점검에서 히터 스케일을 확인하는 까닭은?",
+        "options": [
+          "pH를 낮추려고",
+          "히터에 니켈이 붙는 스케일을 확인해 과열·자가분해를 예방하려고",
+          "히터 가격을 알려고",
+          "전류를 측정하려고"
+        ],
+        "answerIndex": 1,
+        "explanation": "일일 온도 점검에서 제어기 표시값과 수동 온도계 교차 점검, 동절기 아침 예열 완료 여부와 함께 EN 히터 스케일을 확인합니다."
+      },
+      {
+        "id": "d13q80",
+        "day": 13,
+        "topic": "교반·여과·온도·pH",
+        "scope": "en",
+        "difficulty": "hard",
+        "question": "무전해 니켈 pH가 낮아져 인(P) 함량이 올라가면 왜 문제인가?",
+        "options": [
+          "P 함량에 따라 피막 경도·내식성이 달라지기 때문",
+          "P가 은판을 녹이기 때문",
+          "P가 전류를 막기 때문",
+          "P가 없어야 두께가 나오기 때문"
+        ],
+        "answerIndex": 0,
+        "explanation": "무전해 니켈 피막의 인(P) 함량은 경도·내식성을 바꿉니다. pH가 낮아지면 P 함량이 올라가므로 pH를 pH 4.5~4.9로 관리합니다."
       }
     ]
   }
