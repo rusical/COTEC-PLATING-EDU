@@ -1,4 +1,5 @@
-/* 생산4팀 도금교육 — app.js (v1.5.0)
+/* 생산4팀 도금교육 — app.js (v1.5.1)
+ * v1.5.1: 관리자 PIN 잠금 유지 localStorage 전환 — 창·탭·앱을 닫았다 열어도 관리자 인증 유지, 🔒 잠금 버튼 시 즉시 해제
  * v1.5.0: 누적 시험 엔진(월간 10문항 [신규 70% / 기존 30%], 6월 상반기·12월 연간 통합 30문항, 해가 바뀌어도 누적 유지),
  *         응시자별 문제 완전 비중복 배정(서버 assign + LockService / 로컬 폴백, 부족 시 명확 경고),
  *         개인별 점수 변동(▲▼)·약한 부분 분석(단원/주제별 정답률 TOP 3), 2년 48회차 로드맵, 문제은행 375문항·13회차
@@ -830,13 +831,14 @@
   // ------------------------------------------------------------------ admin PIN lock
   function adminToken() { return 'ok:' + ADMIN_PIN_HASH.slice(0, 24); }
   function readAdminSession() {
-    try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === adminToken(); } catch (e) { return false; }
+    // v1.5.1: localStorage로 유지 — 창·탭·앱을 닫았다 다시 열어도 관리자 잠금 해제 상태 유지 (🔒 잠금 시 즉시 해제)
+    try { return localStorage.getItem(ADMIN_SESSION_KEY) === adminToken(); } catch (e) { return false; }
   }
   function writeAdminSession(on) {
     state.adminUnlocked = !!on;
     try {
-      if (on) sessionStorage.setItem(ADMIN_SESSION_KEY, adminToken());
-      else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      if (on) localStorage.setItem(ADMIN_SESSION_KEY, adminToken());
+      else localStorage.removeItem(ADMIN_SESSION_KEY);
     } catch (e) {}
   }
   function verifyAdminPin(pin) {

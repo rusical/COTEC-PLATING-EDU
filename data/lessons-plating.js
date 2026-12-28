@@ -1,6 +1,6 @@
 /* TEAM 4 EDU — 학습 자료 + 문제은행 + 2년 48회차 로드맵 (자동 생성: 2026-12-28) */
 window.PLATING_META = {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "built": "2026-12-28",
   "title": "TEAM 4 EDU",
   "totalLessons": 13,
