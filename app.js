@@ -1,4 +1,7 @@
-/* 생산4팀 도금교육 — app.js (v1.6.0)
+/* 생산4팀 도금교육 — app.js (v1.6.1)
+ * v1.6.1: 디자인 레이어만 — TEAM 4 오로라 글래스 OS 테마 통일(aurora-edu.css: 오로라 메쉬·프로스티드 유리 카드·유리 칩·
+ *         둥근 사각(풀라운드 알약 0)·macOS 입력칸·Noto Sans KR 굵게 · 라이트 #EEF3FF / 다크 #0D111C).
+ *         문항·시험·출제·시트 API·관리자 인증 로직 100% 보존(Code.gs 변경 없음).
  * v1.6.0: 문제은행 1,040문항(13회차 × 80) · 난이도 3단계 배정(쉬움 30% · 보통 50% · 어려움 20%) —
  *         월간 정기 10문항 = 쉬움 3 · 보통 5 · 어려움 2 / 6월·12월 통합 30문항 = 쉬움 9 · 보통 15 · 어려움 6
  *         (라인별 출제 범위 · 신규 70% / 기존 30% 규칙 위에 겹쳐 배정). 시험 중에는 난이도를 숨기고
@@ -87,7 +90,7 @@
   var LINES = ['라인장', '은도금', '무전해', '기타'];
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var MONTH_COLORS = ['#0f9d50', '#1f6fd0', '#f59e0b', '#8b5cf6', '#c62828', '#22b366', '#64748b', '#d946ef'];
-  var CHART_FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  var CHART_FONT = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
   var OPT_MARKS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   // ---- v1.4.1 자동 오픈 스케줄 상수 (한국 시간 KST = UTC+9 기준) ----
@@ -839,7 +842,7 @@
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1117' : '#0f9d50');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0D111C' : '#EEF3FF');
     return theme;
   }
   function initThemeSync() {
